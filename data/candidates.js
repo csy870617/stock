@@ -7,8 +7,8 @@ window.CANDIDATES = {
  "screenAsOf": "2026-11-29",
  "screenFresh": true,
  "beta": {
-  "korea": 0.76,
-  "us": 0.9
+  "korea": 0.77,
+  "us": 0.89
  },
  "groups": {
   "korea|core": {
@@ -704,7 +704,7 @@ window.CANDIDATES = {
       },
       {
        "k": "tpcut",
-       "msg": "컨센서스 목표가 14일 새 -14.2% 하향 — 논거 확인",
+       "msg": "컨센서스 목표가 14일 새 -15.5% 하향 — 논거 확인",
        "fresh": false
       }
      ],
