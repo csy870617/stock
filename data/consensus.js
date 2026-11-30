@@ -2,9 +2,17 @@
 // key "<country>:<ticker>" → {code 네이버 코드, mean 평균 목표가, high, low, date 집계 기준일, recomm 투자의견 평균(5=강력매수)}
 window.STOCK_CONSENSUS = {
  "asOf": "2026-11-30",
- "builtAt": "2026-11-30T09:19:18.394Z",
+ "builtAt": "2026-11-30T19:41:01.562Z",
  "source": "네이버 증권 consensusInfo(한국 FnGuide·미국 LSEG 집계)",
  "items": {
+  "korea:005930": {
+   "code": "005930",
+   "mean": 458182,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
   "korea:105560": {
    "code": "105560",
    "mean": 219380,
@@ -13,13 +21,13 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
-  "korea:000810": {
-   "code": "000810",
-   "mean": 743250,
+  "korea:207940": {
+   "code": "207940",
+   "mean": 1946431,
    "high": null,
    "low": null,
    "date": "2026-11-27",
-   "recomm": 3.94
+   "recomm": 4
   },
   "korea:055550": {
    "code": "055550",
@@ -37,33 +45,17 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
-  "korea:005930": {
-   "code": "005930",
-   "mean": 458182,
+  "korea:000810": {
+   "code": "000810",
+   "mean": 743250,
    "high": null,
    "low": null,
    "date": "2026-11-27",
-   "recomm": 4
+   "recomm": 3.94
   },
-  "korea:207940": {
-   "code": "207940",
-   "mean": 1946431,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
-  "korea:009540": {
-   "code": "009540",
-   "mean": 437688,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
-  "korea:068270": {
-   "code": "068270",
-   "mean": 297500,
+  "korea:029780": {
+   "code": "029780",
+   "mean": 56500,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -85,9 +77,17 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
-  "korea:029780": {
-   "code": "029780",
-   "mean": 56500,
+  "korea:068270": {
+   "code": "068270",
+   "mean": 297500,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
+  "korea:009540": {
+   "code": "009540",
+   "mean": 437688,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -101,9 +101,9 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 3.93
   },
-  "korea:035900": {
-   "code": "035900",
-   "mean": 56368,
+  "korea:139130": {
+   "code": "139130",
+   "mean": 23067,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -125,9 +125,9 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 3.89
   },
-  "korea:139130": {
-   "code": "139130",
-   "mean": 23067,
+  "korea:035900": {
+   "code": "035900",
+   "mean": 56368,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -141,9 +141,9 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 3.8
   },
-  "korea:001040": {
-   "code": "001040",
-   "mean": 161556,
+  "korea:267260": {
+   "code": "267260",
+   "mean": 837889,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -157,25 +157,9 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
-  "korea:012750": {
-   "code": "012750",
-   "mean": 118333,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
   "korea:086790": {
    "code": "086790",
    "mean": 166333,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
-  "korea:267260": {
-   "code": "267260",
-   "mean": 837889,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -189,6 +173,22 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
+  "korea:012750": {
+   "code": "012750",
+   "mean": 118333,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
+  "korea:001040": {
+   "code": "001040",
+   "mean": 161556,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
   "korea:267250": {
    "code": "267250",
    "mean": 248500,
@@ -196,6 +196,14 @@ window.STOCK_CONSENSUS = {
    "low": null,
    "date": "2026-11-27",
    "recomm": 3.83
+  },
+  "korea:267270": {
+   "code": "267270",
+   "mean": 144000,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
   },
   "korea:005830": {
    "code": "005830",
@@ -213,14 +221,6 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 3.83
   },
-  "korea:267270": {
-   "code": "267270",
-   "mean": 144000,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
   "korea:241560": {
    "code": "241560",
    "mean": 78429,
@@ -237,17 +237,17 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
-  "korea:298040": {
-   "code": "298040",
-   "mean": 3441176,
+  "korea:066570": {
+   "code": "066570",
+   "mean": 243235,
    "high": null,
    "low": null,
    "date": "2026-11-27",
    "recomm": 4
   },
-  "korea:086280": {
-   "code": "086280",
-   "mean": 308278,
+  "korea:298040": {
+   "code": "298040",
+   "mean": 3441176,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -261,14 +261,6 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
-  "korea:066570": {
-   "code": "066570",
-   "mean": 243235,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
   "korea:018260": {
    "code": "018260",
    "mean": 285200,
@@ -277,25 +269,17 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
+  "korea:086280": {
+   "code": "086280",
+   "mean": 308278,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
   "korea:005490": {
    "code": "005490",
    "mean": 466111,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
-  "korea:010120": {
-   "code": "010120",
-   "mean": 260500,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
-  "korea:103590": {
-   "code": "103590",
-   "mean": 113250,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -317,9 +301,25 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
+  "korea:103590": {
+   "code": "103590",
+   "mean": 113250,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
   "korea:047050": {
    "code": "047050",
    "mean": 88933,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
+  "korea:010120": {
+   "code": "010120",
+   "mean": 260500,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -333,33 +333,9 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
-  "korea:042700": {
-   "code": "042700",
-   "mean": 240000,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
   "korea:095340": {
    "code": "095340",
    "mean": 214286,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
-  "korea:064400": {
-   "code": "064400",
-   "mean": 98538,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
-  },
-  "korea:271560": {
-   "code": "271560",
-   "mean": 176545,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -373,9 +349,41 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
+  "korea:064400": {
+   "code": "064400",
+   "mean": 98538,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
   "korea:000100": {
    "code": "000100",
    "mean": 117500,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
+  "korea:042700": {
+   "code": "042700",
+   "mean": 240000,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
+  "korea:271560": {
+   "code": "271560",
+   "mean": 176545,
+   "high": null,
+   "low": null,
+   "date": "2026-11-27",
+   "recomm": 4
+  },
+  "korea:033780": {
+   "code": "033780",
+   "mean": 247600,
    "high": null,
    "low": null,
    "date": "2026-11-27",
@@ -397,13 +405,13 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-27",
    "recomm": 4
   },
-  "korea:033780": {
-   "code": "033780",
-   "mean": 247600,
-   "high": null,
-   "low": null,
-   "date": "2026-11-27",
-   "recomm": 4
+  "us:MSFT": {
+   "code": "MSFT.O",
+   "mean": 630.42,
+   "high": 870,
+   "low": 440,
+   "date": "2026-11-26",
+   "recomm": 4.32
   },
   "us:V": {
    "code": "V",
@@ -421,30 +429,6 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 4.11
   },
-  "us:MSFT": {
-   "code": "MSFT.O",
-   "mean": 630.42,
-   "high": 870,
-   "low": 440,
-   "date": "2026-11-26",
-   "recomm": 4.32
-  },
-  "us:GOOGL": {
-   "code": "GOOGL.O",
-   "mean": 392.43,
-   "high": 500,
-   "low": 300,
-   "date": "2026-11-26",
-   "recomm": 4.15
-  },
-  "us:AVGO": {
-   "code": "AVGO.O",
-   "mean": 507.65,
-   "high": 663,
-   "low": 215.88,
-   "date": "2026-11-26",
-   "recomm": 4.24
-  },
   "us:NVDA": {
    "code": "NVDA.O",
    "mean": 239.29,
@@ -460,6 +444,14 @@ window.STOCK_CONSENSUS = {
    "low": 600,
    "date": "2026-11-26",
    "recomm": 4.16
+  },
+  "us:GOOGL": {
+   "code": "GOOGL.O",
+   "mean": 392.43,
+   "high": 500,
+   "low": 300,
+   "date": "2026-11-26",
+   "recomm": 4.15
   },
   "us:UBER": {
    "code": "UBER.K",
@@ -477,13 +469,13 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 4.35
   },
-  "us:DUK": {
-   "code": "DUK",
-   "mean": 134.71,
-   "high": 145,
-   "low": 121,
+  "us:AVGO": {
+   "code": "AVGO.O",
+   "mean": 507.65,
+   "high": 663,
+   "low": 215.88,
    "date": "2026-11-26",
-   "recomm": 3.65
+   "recomm": 4.24
   },
   "us:KO": {
    "code": "KO",
@@ -492,14 +484,6 @@ window.STOCK_CONSENSUS = {
    "low": 81.54,
    "date": "2026-11-26",
    "recomm": 4
-  },
-  "us:JNJ": {
-   "code": "JNJ",
-   "mean": 280.77,
-   "high": 320,
-   "low": 191.31,
-   "date": "2026-11-26",
-   "recomm": 3.89
   },
   "us:VZ": {
    "code": "VZ",
@@ -525,13 +509,21 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 4.04
   },
-  "us:TSLA": {
-   "code": "TSLA.O",
-   "mean": 399.11,
-   "high": 550,
-   "low": 24.86,
+  "us:DUK": {
+   "code": "DUK",
+   "mean": 134.71,
+   "high": 145,
+   "low": 121,
    "date": "2026-11-26",
    "recomm": 3.65
+  },
+  "us:JNJ": {
+   "code": "JNJ",
+   "mean": 280.77,
+   "high": 320,
+   "low": 191.31,
+   "date": "2026-11-26",
+   "recomm": 3.89
   },
   "us:MU": {
    "code": "MU.O",
@@ -541,21 +533,13 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 4.22
   },
-  "us:CI": {
-   "code": "CI",
-   "mean": 341.41,
-   "high": 400,
-   "low": 297,
+  "us:TSLA": {
+   "code": "TSLA.O",
+   "mean": 399.11,
+   "high": 550,
+   "low": 24.86,
    "date": "2026-11-26",
-   "recomm": 3.89
-  },
-  "us:LLY": {
-   "code": "LLY",
-   "mean": 1460.23,
-   "high": 1700,
-   "low": 940,
-   "date": "2026-11-26",
-   "recomm": 4.38
+   "recomm": 3.65
   },
   "us:AAPL": {
    "code": "AAPL.O",
@@ -565,6 +549,14 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 3.69
   },
+  "us:CI": {
+   "code": "CI",
+   "mean": 341.41,
+   "high": 400,
+   "low": 297,
+   "date": "2026-11-26",
+   "recomm": 3.89
+  },
   "us:MDT": {
    "code": "MDT",
    "mean": 108.57,
@@ -573,21 +565,13 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 3.97
   },
-  "us:AMP": {
-   "code": "AMP",
-   "mean": 547.73,
-   "high": 638,
-   "low": 447,
+  "us:LLY": {
+   "code": "LLY",
+   "mean": 1460.23,
+   "high": 1700,
+   "low": 940,
    "date": "2026-11-26",
-   "recomm": 3.47
-  },
-  "us:PNC": {
-   "code": "PNC",
-   "mean": 259.85,
-   "high": 285,
-   "low": 182,
-   "date": "2026-11-26",
-   "recomm": 3.92
+   "recomm": 4.38
   },
   "us:IREN": {
    "code": "IREN.O",
@@ -597,13 +581,21 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 4
   },
-  "us:MTB": {
-   "code": "MTB",
-   "mean": 246.07,
-   "high": 294,
-   "low": 198,
+  "us:GS": {
+   "code": "GS",
+   "mean": 1045.75,
+   "high": 1250,
+   "low": 875,
    "date": "2026-11-26",
-   "recomm": 3.27
+   "recomm": 3.42
+  },
+  "us:PNC": {
+   "code": "PNC",
+   "mean": 259.85,
+   "high": 285,
+   "low": 182,
+   "date": "2026-11-26",
+   "recomm": 3.92
   },
   "us:DVN": {
    "code": "DVN",
@@ -613,37 +605,21 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 4.2
   },
-  "us:GS": {
-   "code": "GS",
-   "mean": 1045.75,
-   "high": 1250,
-   "low": 875,
+  "us:AMP": {
+   "code": "AMP",
+   "mean": 547.73,
+   "high": 638,
+   "low": 447,
    "date": "2026-11-26",
-   "recomm": 3.42
+   "recomm": 3.47
   },
-  "us:SO": {
-   "code": "SO",
-   "mean": 96.99,
-   "high": 115,
-   "low": 74,
+  "us:MTB": {
+   "code": "MTB",
+   "mean": 246.07,
+   "high": 294,
+   "low": 198,
    "date": "2026-11-26",
-   "recomm": 3.29
-  },
-  "us:TJX": {
-   "code": "TJX",
-   "mean": 164.97,
-   "high": 190,
-   "low": 127.5,
-   "date": "2026-11-26",
-   "recomm": 4
-  },
-  "us:ANET": {
-   "code": "ANET.K",
-   "mean": 246.86,
-   "high": 291,
-   "low": 201.73,
-   "date": "2026-11-26",
-   "recomm": 4.29
+   "recomm": 3.27
   },
   "us:GD": {
    "code": "GD",
@@ -652,6 +628,14 @@ window.STOCK_CONSENSUS = {
    "low": 320,
    "date": "2026-11-26",
    "recomm": 3.67
+  },
+  "us:SO": {
+   "code": "SO",
+   "mean": 96.99,
+   "high": 115,
+   "low": 74,
+   "date": "2026-11-26",
+   "recomm": 3.29
   },
   "us:WEC": {
    "code": "WEC",
@@ -669,29 +653,21 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 3.71
   },
-  "us:CB": {
-   "code": "CB",
-   "mean": 364.54,
-   "high": 425,
-   "low": 127.42,
+  "us:TJX": {
+   "code": "TJX",
+   "mean": 164.97,
+   "high": 190,
+   "low": 127.5,
    "date": "2026-11-26",
-   "recomm": 3.48
+   "recomm": 4
   },
-  "us:ECL": {
-   "code": "ECL",
-   "mean": 338.93,
-   "high": 385,
-   "low": 270,
+  "us:ANET": {
+   "code": "ANET.K",
+   "mean": 246.86,
+   "high": 291,
+   "low": 201.73,
    "date": "2026-11-26",
-   "recomm": 4.15
-  },
-  "us:TMO": {
-   "code": "TMO",
-   "mean": 747.74,
-   "high": 830,
-   "low": 571.2,
-   "date": "2026-11-26",
-   "recomm": 4.13
+   "recomm": 4.29
   },
   "us:GILD": {
    "code": "GILD.O",
@@ -709,6 +685,30 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 3.2
   },
+  "us:CB": {
+   "code": "CB",
+   "mean": 364.54,
+   "high": 425,
+   "low": 127.42,
+   "date": "2026-11-26",
+   "recomm": 3.48
+  },
+  "us:TMO": {
+   "code": "TMO",
+   "mean": 747.74,
+   "high": 830,
+   "low": 571.2,
+   "date": "2026-11-26",
+   "recomm": 4.13
+  },
+  "us:ECL": {
+   "code": "ECL",
+   "mean": 338.93,
+   "high": 385,
+   "low": 270,
+   "date": "2026-11-26",
+   "recomm": 4.15
+  },
   "us:RSG": {
    "code": "RSG",
    "mean": 258.31,
@@ -716,46 +716,6 @@ window.STOCK_CONSENSUS = {
    "low": 212.16,
    "date": "2026-11-26",
    "recomm": 3.86
-  },
-  "us:CTAS": {
-   "code": "CTAS.O",
-   "mean": 219.14,
-   "high": 250,
-   "low": 181,
-   "date": "2026-11-26",
-   "recomm": 3.57
-  },
-  "us:FAST": {
-   "code": "FAST.O",
-   "mean": 49.63,
-   "high": 60,
-   "low": 37,
-   "date": "2026-11-26",
-   "recomm": 3.11
-  },
-  "us:VRT": {
-   "code": "VRT",
-   "mean": 318.1,
-   "high": 416,
-   "low": 187,
-   "date": "2026-11-26",
-   "recomm": 4.06
-  },
-  "us:ORLY": {
-   "code": "ORLY.O",
-   "mean": 105.8,
-   "high": 122,
-   "low": 92,
-   "date": "2026-11-26",
-   "recomm": 4.07
-  },
-  "us:ADP": {
-   "code": "ADP.O",
-   "mean": 306.83,
-   "high": 365,
-   "low": 250,
-   "date": "2026-11-26",
-   "recomm": 3.33
   },
   "us:CSCO": {
    "code": "CSCO.O",
@@ -765,6 +725,46 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 3.9
   },
+  "us:CTAS": {
+   "code": "CTAS.O",
+   "mean": 219.14,
+   "high": 250,
+   "low": 181,
+   "date": "2026-11-26",
+   "recomm": 3.57
+  },
+  "us:VRT": {
+   "code": "VRT",
+   "mean": 318.1,
+   "high": 416,
+   "low": 187,
+   "date": "2026-11-26",
+   "recomm": 4.06
+  },
+  "us:ADP": {
+   "code": "ADP.O",
+   "mean": 306.83,
+   "high": 365,
+   "low": 250,
+   "date": "2026-11-26",
+   "recomm": 3.33
+  },
+  "us:FAST": {
+   "code": "FAST.O",
+   "mean": 49.63,
+   "high": 60,
+   "low": 37,
+   "date": "2026-11-26",
+   "recomm": 3.11
+  },
+  "us:ORLY": {
+   "code": "ORLY.O",
+   "mean": 105.8,
+   "high": 122,
+   "low": 92,
+   "date": "2026-11-26",
+   "recomm": 4.07
+  },
   "us:TEL": {
    "code": "TEL",
    "mean": 255.97,
@@ -773,14 +773,6 @@ window.STOCK_CONSENSUS = {
    "date": "2026-11-26",
    "recomm": 4.05
   },
-  "us:DXCM": {
-   "code": "DXCM.O",
-   "mean": 97.76,
-   "high": 120,
-   "low": 75,
-   "date": "2026-11-26",
-   "recomm": 4.33
-  },
   "us:RMD": {
    "code": "RMD",
    "mean": 263.5,
@@ -788,6 +780,14 @@ window.STOCK_CONSENSUS = {
    "low": 210,
    "date": "2026-11-26",
    "recomm": 3.44
+  },
+  "us:DXCM": {
+   "code": "DXCM.O",
+   "mean": 97.76,
+   "high": 120,
+   "low": 75,
+   "date": "2026-11-26",
+   "recomm": 4.33
   },
   "us:DG": {
    "code": "DG",
