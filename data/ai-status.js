@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-11-30T19:45:35.298Z",
+  "at": "2026-11-30T22:44:20.457Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,57 +18,57 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-11-30T19:47:01.718Z",
+  "at": "2026-11-30T22:48:06.170Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 100,
   "fetched": 100,
-  "called": 90,
-  "lines": 66,
+  "called": 56,
+  "lines": 61,
   "usage": {
-   "calls": 90,
-   "input": 136963,
-   "output": 5292,
+   "calls": 56,
+   "input": 94259,
+   "output": 3521,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.016
+   "usd": 0.011
   }
  },
  "daily": {
-  "at": "2026-11-28T02:55:44.024Z",
-  "T": "2026-11-27",
+  "at": "2026-11-30T22:45:51.516Z",
+  "T": "2026-11-30",
   "basis": {
-   "kr": "2026-11-27",
-   "us": "2026-11-27"
+   "kr": "2026-11-30",
+   "us": "2026-11-30"
   },
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-11-30T19:47:01.643Z",
+   "at": "2026-11-30T22:48:06.068Z",
    "basis": {
     "kr": "2026-11-30",
-    "us": "2026-11-27"
+    "us": "2026-11-30"
    },
    "items": {
     "market": {
-     "sig": "코스피가 11/30 증권시장안정펀드 첫 증액 결정과 외국인 반도체 매수로#u6thyr",
+     "sig": "11/30 코스피는 증안펀드 가동으로 6.21% 폭등했고, 나스닥은 AI#47fjsj",
      "basis": {
       "kr": "2026-11-30",
-      "us": "2026-11-27"
+      "us": "2026-11-30"
      }
     },
     "liquidity": {
-     "sig": "두 나라 모두 단기 유동성 여건은 부정적이다 — 미국은 돈의 흐름이 5년#7fdug3",
+     "sig": "두 나라 모두 단기 유동성은 부정이다. 미국은 돈의 흐름이 5년 하위 1#tjzzs8",
      "basis": {
       "kr": "2026-11-30",
-      "us": "2026-11-27"
+      "us": "2026-11-30"
      }
     },
     "indexNotes": {
-     "sig": "하락세 속 반등 시도 — 6.21% 급등에도 구름 아래·전환선<기준선, #1cj71ua",
+     "sig": "하락세 — 일목 구름 아래, 전환선<기준선이고 머리 위 매물이 79%이며#1objq7u",
      "basis": {
       "kr": "2026-11-30",
-      "us": "2026-11-27"
+      "us": "2026-11-30"
      }
     },
     "topPicks": {
@@ -81,31 +81,29 @@ window.AI_STATUS = {
    }
   },
   "inputs": {
-   "market": "1gamfu2",
-   "indexNotes": "1l0aols"
+   "market": "4znq30",
+   "indexNotes": "1ic5z7e"
   },
   "wrote": [
    "liquidity",
    "indexNotes",
-   "market",
-   "topPicks"
+   "market"
   ],
   "sig": {
-   "liquidity": "두 나라 모두 단기 유동성 여건은 부정적이다 — 미국은 돈의 흐름이 5년#ydsztz",
-   "indexNotes": "하락세 속 반등 시도 — 구름 아래·전환선<기준선, 머리위 매물 86%,#1askxvb",
-   "market": "미국·한국 증시가 11/27 동반 급반등했다. 반일장 미국은 AI·반도체#vdunf4",
+   "liquidity": "두 나라 모두 단기 유동성은 부정이다. 미국은 돈의 흐름이 5년 하위 1#tjzzs8",
+   "indexNotes": "하락세 — 일목 구름 아래, 전환선<기준선이고 머리 위 매물이 79%이며#1objq7u",
+   "market": "11/30 코스피는 증안펀드 가동으로 6.21% 폭등했고, 나스닥은 AI#47fjsj",
    "topPicks": "주식 수를 연 2.9% 줄이고 배당을 이어 가는 주주환원 쪽과 예상 이익#lnh1tv"
   },
-  "sources": 36,
+  "sources": 35,
   "usage": {
    "calls": 2,
-   "input": 347512,
-   "output": 16830,
+   "input": 144494,
+   "output": 13499,
    "cacheRead": 0,
    "searches": 6,
-   "usd": 1.727
+   "usd": 0.848
   },
-  "checkedAt": "2026-11-30T19:47:01.643Z",
-  "skipped": "오늘(2026-11-30) 몫이 이미 최신 — 루틴 세션이 작성"
+  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes"
  }
 };
