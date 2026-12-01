@@ -451,7 +451,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "tpcut",
-       "msg": "컨센서스 목표가 14일 새 -14.9% 하향 — 논거 확인",
+       "msg": "컨센서스 목표가 14일 새 -16% 하향 — 논거 확인",
        "fresh": false
       }
      ],
