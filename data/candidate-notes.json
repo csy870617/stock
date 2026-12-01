@@ -1284,16 +1284,18 @@
     },
     "us|growth": {
       "UBER": {
-        "verdict": "형식",
-        "note": "5년 이익 변동이 성장 주제 건전성 문턱을 넘었다 — 그 창에 적자→흑자 전환과 2024·2025년 법인세 평가충당금 환입 일회성 이익이 들어 있어서다. 영업이익은 2025년 99%, 2026년 3분기 EBIT는 35% 늘었다.",
-        "asOf": "2026-11-14",
+        "verdict": "실질",
+        "note": "단·중·장기 신호가 모두 하락세로 추세 붕괴 — 11-29 점검에서 장기 신호가 매도로 바뀌면 실질로 보기로 한 조건이 채워졌다. 3분기 총거래액 +20%·4분기 +18~22% 가이던스로 사업은 성장 중이지만 매출 성장이 4분기 연속 둔화했고 연간 조정 EPS 추정이 내려갔으며, 하락은 로보택시 경쟁 우려와 모빌리티 운전자 공급 부족에서 나왔다. 5년 이익 변동 주제 미달(형식)은 그대로다.",
+        "asOf": "2026-12-01",
+        "since": "2026-12-01",
         "flags": [
+          "trend",
           "earn",
           "theme"
         ],
         "sources": [
-          "https://www.sec.gov/Archives/edgar/data/1543151/000154315125000004/uberq424earningspressrelea.htm",
-          "https://www.businesswire.com/news/home/20260204947622/en/Uber-Announces-Results-for-Fourth-Quarter-and-Full-Year-2025"
+          "https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Announces-Results-for-Third-Quarter-2026/default.aspx",
+          "https://finance.yahoo.com/news/uber-stock-drops-6-4-212034149.html"
         ]
       },
       "NVDA": {

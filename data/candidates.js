@@ -698,6 +698,28 @@ window.CANDIDATES = {
    "eligible": 69,
    "defects": [
     {
+     "ticker": "UBER",
+     "name": "Uber Technologies",
+     "state": "결격",
+     "flags": [
+      {
+       "k": "trend",
+       "msg": "추세 붕괴(단·중·장기 모두 매도 이하)",
+       "fresh": false
+      },
+      {
+       "k": "theme",
+       "msg": "주제 기준 미달 — 이익 변동 큼(주제 안 상위 10%)",
+       "fresh": false
+      }
+     ],
+     "note": "단·중·장기 신호가 모두 하락세로 추세 붕괴 — 11-29 점검에서 장기 신호가 매도로 바뀌면 실질로 보기로 한 조건이 채워졌다. 3분기 총거래액 +20%·4분기 +18~22% 가이던스로 사업은 성장 중이지만 매출 성장이 4분기 연속 둔화했고 연간 조정 EPS 추정이 내려갔으며, 하락은 로보택시 경쟁 우려와 모빌리티 운전자 공급 부족에서 나왔다. 5년 이익 변동 주제 미달(형식)은 그대로다.",
+     "judged": "2026-12-01",
+     "verdict": "실질",
+     "since": "2026-12-01",
+     "age": 0
+    },
+    {
      "ticker": "NVDA",
      "name": "NVIDIA",
      "state": "감시",
@@ -727,21 +749,6 @@ window.CANDIDATES = {
      "judged": "2026-10-22",
      "verdict": "형식",
      "by": "ai"
-    },
-    {
-     "ticker": "UBER",
-     "name": "Uber Technologies",
-     "state": "감시",
-     "flags": [
-      {
-       "k": "theme",
-       "msg": "주제 기준 미달 — 이익 변동 큼(주제 안 상위 10%)",
-       "fresh": false
-      }
-     ],
-     "note": "5년 이익 변동이 성장 주제 건전성 문턱을 넘었다 — 그 창에 적자→흑자 전환과 2024·2025년 법인세 평가충당금 환입 일회성 이익이 들어 있어서다. 영업이익은 2025년 99%, 2026년 3분기 EBIT는 35% 늘었다.",
-     "judged": "2026-11-14",
-     "verdict": "형식"
     }
    ],
    "list": [
@@ -1211,6 +1218,8 @@ window.CANDIDATES = {
    }
   },
   "us|growth|UBER": {
+   "trend": "2026-12-01",
+   "tvf": "1iet1mr",
    "scheme": "keys",
    "theme": {
     "ex:sroaTop": "-"
@@ -1262,9 +1271,9 @@ window.CANDIDATES = {
  },
  "summary": {
   "review": 0,
-  "defect": 0,
-  "watch": 24,
-  "untried": 0,
+  "defect": 1,
+  "watch": 23,
+  "untried": 1,
   "dup": 0,
   "long": 0
  }
