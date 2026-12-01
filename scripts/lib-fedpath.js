@@ -57,7 +57,9 @@ async function fedPath(today) {
   const meetings = FOMC.filter((d) => d >= today);
   if (!meetings.length) return null;
   const months = [];
-  for (let k = 0; k <= MONTHS_AHEAD; k++) months.push(addMonth(ym(today), k));
+  // 앞 달(k = -1)도 받는다 — 월초엔 방금 만기된 앞 달 월물의 마지막 가격이 그 달 평균 금리다. 이게 없으면 이번 달·다음 달에
+  // 모두 회의가 있는 달(예: 12/9·1/27)의 1일에 회의 전 금리를 이번 달 평균(인상분 포함)으로 잡아 '동결 100%'가 됐다(2026-12-01).
+  for (let k = -1; k <= MONTHS_AHEAD; k++) months.push(addMonth(ym(today), k));
   const quotes = {};
   for (const m of months) quotes[m] = await lastClose(symOf(m));
   const avg = (m) => (quotes[m] ? 100 - quotes[m].px : null);
