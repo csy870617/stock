@@ -698,28 +698,6 @@ window.CANDIDATES = {
    "eligible": 69,
    "defects": [
     {
-     "ticker": "UBER",
-     "name": "Uber Technologies",
-     "state": "결격",
-     "flags": [
-      {
-       "k": "trend",
-       "msg": "추세 붕괴(단·중·장기 모두 매도 이하)",
-       "fresh": false
-      },
-      {
-       "k": "theme",
-       "msg": "주제 기준 미달 — 이익 변동 큼(주제 안 상위 10%)",
-       "fresh": false
-      }
-     ],
-     "note": "단·중·장기 신호가 모두 하락세로 추세 붕괴 — 11-29 점검에서 장기 신호가 매도로 바뀌면 실질로 보기로 한 조건이 채워졌다. 3분기 총거래액 +20%·4분기 +18~22% 가이던스로 사업은 성장 중이지만 매출 성장이 4분기 연속 둔화했고 연간 조정 EPS 추정이 내려갔으며, 하락은 로보택시 경쟁 우려와 모빌리티 운전자 공급 부족에서 나왔다. 5년 이익 변동 주제 미달(형식)은 그대로다.",
-     "judged": "2026-12-01",
-     "verdict": "실질",
-     "since": "2026-12-01",
-     "age": 0
-    },
-    {
      "ticker": "NVDA",
      "name": "NVIDIA",
      "state": "감시",
@@ -752,6 +730,24 @@ window.CANDIDATES = {
     }
    ],
    "list": [
+    {
+     "ticker": "CDNS",
+     "name": "Cadence Design Systems",
+     "status": "검증 통과",
+     "note": "3분기 매출 +22%·핵심 EDA +20%, 연간 가이던스 세 차례 상향, 3년 평균 ROIC 41%·FCF 마진 30%·순현금. 헥사곤 인수(30% 주식 지급)로 2026년 자산 증가·GAAP 이익 정체, β 1.70·반도체 노출로 그룹 쏠림을 키운다.",
+     "asOf": "2026-12-01",
+     "why": "3년 매출 연평균 14.1% · FCF 마진 30% · 3년 평균 ROIC 41%",
+     "url": "https://m.stock.naver.com/worldstock/stock/CDNS.O/total"
+    },
+    {
+     "ticker": "FTNT",
+     "name": "Fortinet",
+     "status": "보류",
+     "note": "3분기 매출 +20%·billings +29%였지만 제품 성장이 52%→37%로 꺾이고 서비스 가이던스를 낮췄다 — 제품 교체 주기 정점 우려, 컨센서스 보유 의견. 4분기 제품 성장과 2027 가이던스 확인 필요.",
+     "asOf": "2026-12-01",
+     "why": "3년 매출 연평균 15.5% · FCF 마진 32.7%",
+     "url": "https://m.stock.naver.com/worldstock/stock/FTNT.O/total"
+    },
     {
      "ticker": "SCCO",
      "name": "Southern Copper",
@@ -821,20 +817,6 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "3년 매출 연평균 1.7% · FCF 마진 5.7% · 3년 평균 ROIC 12.2%",
      "url": "https://m.stock.naver.com/worldstock/stock/CEG.O/total"
-    },
-    {
-     "ticker": "VLO",
-     "name": "Valero Energy",
-     "status": "검증 대기",
-     "why": "3년 매출 연평균 -11.4% · 3년 평균 ROIC 16.1%",
-     "url": "https://m.stock.naver.com/worldstock/stock/VLO/total"
-    },
-    {
-     "ticker": "CAT",
-     "name": "Caterpillar",
-     "status": "검증 대기",
-     "why": "3년 매출 연평균 4.4% · FCF 마진 13.2% · 3년 평균 ROIC 21.5%",
-     "url": "https://m.stock.naver.com/worldstock/stock/CAT/total"
     }
    ]
   },
@@ -1217,14 +1199,6 @@ window.CANDIDATES = {
     "ex:sroaTop": "-"
    }
   },
-  "us|growth|UBER": {
-   "trend": "2026-12-01",
-   "tvf": "1iet1mr",
-   "scheme": "keys",
-   "theme": {
-    "ex:sroaTop": "-"
-   }
-  },
   "us|value|GM": {
    "scheme": "keys",
    "theme": {
@@ -1271,9 +1245,9 @@ window.CANDIDATES = {
  },
  "summary": {
   "review": 0,
-  "defect": 1,
+  "defect": 0,
   "watch": 23,
-  "untried": 1,
+  "untried": 0,
   "dup": 0,
   "long": 0
  }

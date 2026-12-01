@@ -413,13 +413,6 @@ window.STOCK_QUOTES = {
    "close": 378.32,
    "closeDate": "2026-12-01"
   },
-  "UBER": {
-   "price": 65.96,
-   "date": "2026-12-01",
-   "changePct": 0.2,
-   "close": 65.96,
-   "closeDate": "2026-12-01"
-  },
   "GM": {
    "price": 85.62,
    "date": "2026-12-01",
@@ -699,6 +692,13 @@ window.STOCK_QUOTES = {
    "changePct": 2.8,
    "close": 84.82,
    "closeDate": "2026-12-01"
+  },
+  "ABNB": {
+   "price": 184.54,
+   "date": "2026-12-01",
+   "changePct": 3.6,
+   "close": 184.54,
+   "closeDate": "2026-12-01"
   }
  },
  "indices": {
@@ -709,7 +709,7 @@ window.STOCK_QUOTES = {
    "changePct": 1.2,
    "close": 5284.58,
    "closeDate": "2026-12-01",
-   "at": "2026-12-01T22:14:42Z"
+   "at": "2026-12-01T22:24:18Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -718,7 +718,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.8,
    "close": 7404.2,
    "closeDate": "2026-12-01",
-   "at": "2026-12-01T22:14:42Z"
+   "at": "2026-12-01T22:24:18Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -727,7 +727,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.4,
    "close": 218.59,
    "closeDate": "2026-12-01",
-   "at": "2026-12-01T22:14:43Z"
+   "at": "2026-12-01T22:24:18Z"
   }
  }
 };
