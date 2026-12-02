@@ -2,43 +2,46 @@
 // 앱은 이 파일이 있으면 우선 표시하고 baseline 을 병기, 없으면 baseline 을 게이지로 쓴다.
 window.LIQUIDITY_DATA = {
  "asOf": "2026-12-02",
- "headline": "두 나라 모두 단기 유동성은 부정이다. 미국은 돈의 흐름이 5년 하위 18%에 금리 인상 기대가 커지고 있고, 한국은 예탁금·신용융자가 3개월 새 크게 줄었다.",
- "headlineUS": "흐름 점수 -0.49(5년 하위 18%)에 달러 3개월 +5.1%, 10년물 5% 돌파가 겹쳐 단기 부정이다. 신용 스프레드가 보통 수준에 머물러 중기는 신중이다.",
- "headlineKR": "외국인 3일 연속 순매수에도 예탁금 3개월 -12.1%, 신용융자 -25.8%로 개인 자금이 빠지고 있어 단기 부정이다. 흐름 점수가 5년 중간(48%)이라 중기는 신중이다.",
+ "headline": "두 나라 모두 단기 유동성은 부정이다 — 미국은 돈의 흐름이 5년 하위 18%에 금리 인상 기대가 커지고, 한국은 예탁금·신용융자가 3개월 새 크게 줄었다.",
+ "headlineUS": "흐름 점수 -0.49로 5년 하위 18%에 있고, 달러·금융여건이 돈을 빼는 쪽이다. 12/9 인상 확률 88%로 긴축 기대가 커지는 국면이다.",
+ "headlineKR": "투자자예탁금이 3개월 -12.1%, 신용융자가 -25.8%로 개인 자금이 빠지는 중이다. 한국은행도 11월 금리를 올렸고 추가 인상 기대가 남아 있다.",
  "us": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "흐름 점수 -0.49로 5년 중 하위 18% 위치이며, 검증상 하위 3분의 1 구간의 다음 12개월 평균 초과수익(+9.9%)은 상위 구간(+14.6%)보다 낮았다.",
-   "금융여건지수가 3개월 +0.098 악화돼 신용 경고 1/4가 켜졌고, 달러인덱스 3개월 +5.1%도 유동성을 빨아들이는 쪽이다.",
-   "연방기금선물은 12/9 인상(+25bp 89%)과 2027년 4월까지 실효금리 4.61%를 반영하고, 10년물은 5.05%다.",
-   "신용 스프레드 1.56%p(3개월 +2bp)와 연준 순유동성 5.83조 달러(3개월 +0.9%)가 보통 수준이라 중기는 baseline(부정)보다 한 단계 높은 신중으로 본다."
+   "흐름 점수 -0.49는 최근 5년 하위 18% 위치이고, 과거 하위 3분의 1에서는 다음 12개월 평균 초과수익이 +9.9%로 중간·상위(+13.6%·+14.6%)보다 낮았다.",
+   "금융여건지수가 3개월 +0.098 나빠져 신용 경고 1/4이 켜졌고, 달러인덱스는 3개월 +5.1%로 돈을 빼는 쪽이다.",
+   "연방기금선물은 12/9 인상 확률 88%, 2027년 4월 기대 금리 4.6%(현재 실효 3.88%)를 반영하고 10년물은 5.05%다.",
+   "중기를 baseline(부정)보다 한 단계 높은 신중으로 본 근거는 연준 순유동성 5.83조 달러(3개월 +0.9%)와 신용 스프레드 1.56%p(3개월 +2bp)가 아직 보통 수준이라는 점이다."
   ]
  },
  "korea": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "투자자예탁금 87.7조원은 3개월 -12.1%로, 검증상 예탁금이 줄어든 하위 3분의 1 구간은 다음 3개월 코스피 초과수익 평균이 -1.9%였다.",
-   "신용융자 24.4조원은 3개월 -25.8%로 크게 줄어 개인 레버리지 자금이 빠진 상태다.",
-   "외국인은 최근 5일 +3.2조원 순매수했지만 60일로는 -48.6조원 순매도다.",
-   "원/달러 3개월 -3.3%와 회사채 스프레드 0.68%p(3개월 -2bp)가 받쳐 흐름 점수는 -0.08로 5년 중간(48%)이고, 이에 중기는 baseline(부정)보다 높은 신중이다."
+   "투자자예탁금 87.7조원(3개월 -12.1%)으로, 과거 예탁금 증가 하위 3분의 1에서는 다음 3개월 코스피 초과수익이 평균 -1.9%였다.",
+   "신용융자 24.4조원(3개월 -25.8%)도 빠지는 쪽이고, 외국인은 60일 47조6,480억원 순매도 뒤 최근 5일 5조9,451억원 순매수로 돌아섰다.",
+   "중기를 baseline(부정)보다 높은 신중으로 본 근거는 흐름 점수 -0.07(5년 중 50% 위치), 원/달러 3개월 -3.3%(들어옴), 회사채 스프레드 0.68%p(3개월 -2bp)다.",
+   "한국은행 기준금리는 3.25%이고 시장은 1년 안 약 1.7회분 인상(기대 3.68%)을 반영한다."
   ]
  },
- "nextCheck": "금요일 미국 11월 고용, 12/9 FOMC 인상 폭, 코스피 5,104·나스닥 24,544 지지 유지 여부를 확인한다.",
+ "nextCheck": "12/4 미국 11월 고용과 12/9 FOMC 인상 폭, 코스피가 5,096 아래로 내려가는지와 투자자예탁금 추이를 확인한다.",
  "sources": [
-  "https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html",
-  "https://finscans.com/news/2026/12/02/dollar-rallies-to-104692-and-10-year-yield-hits-5032-on",
-  "https://www.newspim.com/news/view/20261201000999",
-  "https://m.news.nate.com/view/20261201n26944"
+  "https://247wallst.com/investing/2026/12/01/traders-now-see-the-fed-hiking-rates-in-december-and-again-in-january/",
+  "https://stocknow.ai/en/breaking-news/rf4a589w923x1pcjyfhbeq6z/us-market-wrap-tech-rebound-continues-as-strong-us-data-leads-dollar-and-yields",
+  "https://thenationalnews.com/business/economy/2026/11/29/us-fed-enters-quiet-period-as-policymakers-see-inflation-broadening",
+  "https://www.gukjenews.com/news/articleView.html?idxno=3770107"
  ],
  "policyNews": {
   "asOf": "2026-12-02",
   "us": {
    "stance": "매파",
-   "note": "연방기금선물은 12/9 FOMC 0.25%p 인상 확률 89%, 0.5%p 11%를 반영한다. JOLTS·ISM 발표 뒤 시장은 12개월 안 연준 긴축 폭을 약 77bp에서 86bp로 높였다.",
+   "note": "연준은 12/10까지 블랙아웃 기간이며, 10월 동결 때 위원 2명이 0.25%p 인상을 주장하며 반대했다. 금리선물은 12/9 0.25%p 인상 88.4%, 0.5%p 인상 11.6%를 반영하고 1월 추가 인상까지 가격에 넣고 있다.",
    "sources": [
-    "https://finscans.com/news/2026/12/02/dollar-rallies-to-104692-and-10-year-yield-hits-5032-on"
+    "https://thenationalnews.com/business/economy/2026/11/29/us-fed-enters-quiet-period-as-policymakers-see-inflation-broadening",
+    "https://kalkine.com/news/general-news/how-the-feds-october-split-vote-set-the-stage-for-an-expected-december-hike",
+    "https://www.tradingview.com/news/cnbctv:94ed17062094b:0/",
+    "https://247wallst.com/investing/2026/12/01/traders-now-see-the-fed-hiking-rates-in-december-and-again-in-january/"
    ]
   },
   "korea": {
