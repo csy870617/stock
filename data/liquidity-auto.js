@@ -42,113 +42,113 @@ window.LIQUIDITY_AUTO = {
   "meetings": [
    {
     "date": "2026-12-09",
-    "rate": 4.162,
-    "stepBp": 28.1,
-    "cumBp": 28.1,
+    "rate": 4.155,
+    "stepBp": 27.4,
+    "cumBp": 27.4,
     "outcomes": [
      {
       "n": 1,
-      "p": 88
+      "p": 90
      },
      {
       "n": 2,
-      "p": 12
+      "p": 10
      }
     ]
    },
    {
     "date": "2027-01-27",
-    "rate": 4.33,
-    "stepBp": 16.8,
-    "cumBp": 45,
+    "rate": 4.335,
+    "stepBp": 18,
+    "cumBp": 45.5,
     "outcomes": [
      {
       "n": 2,
-      "p": 80
+      "p": 82
      },
      {
       "n": 1,
-      "p": 20
+      "p": 18
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.518,
+    "rate": 4.523,
     "stepBp": 18.8,
-    "cumBp": 63.8,
+    "cumBp": 64.3,
     "outcomes": [
      {
       "n": 3,
-      "p": 55
+      "p": 57
      },
      {
       "n": 2,
-      "p": 45
+      "p": 43
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.59,
-    "stepBp": 7.2,
-    "cumBp": 71,
+    "rate": 4.605,
+    "stepBp": 8.2,
+    "cumBp": 72.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 84
+      "p": 90
      },
      {
       "n": 2,
-      "p": 16
+      "p": 10
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.69,
+    "rate": 4.705,
     "stepBp": 10,
-    "cumBp": 81,
+    "cumBp": 82.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 76
+      "p": 70
      },
      {
       "n": 4,
-      "p": 24
+      "p": 30
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.71,
-    "stepBp": 2,
-    "cumBp": 83,
+    "rate": 4.735,
+    "stepBp": 3,
+    "cumBp": 85.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 68
+      "p": 58
      },
      {
       "n": 4,
-      "p": 32
+      "p": 42
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.74,
-    "stepBp": 3,
-    "cumBp": 86,
+    "rate": 4.745,
+    "stepBp": 1,
+    "cumBp": 86.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 56
+      "p": 54
      },
      {
       "n": 4,
-      "p": 44
+      "p": 46
      }
     ]
    }
