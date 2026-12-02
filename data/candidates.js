@@ -36,7 +36,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 80위 — 상위 60 안이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 81위 — 상위 60 안이어야 한다",
        "fresh": false
       }
      ],
@@ -79,7 +79,7 @@ window.CANDIDATES = {
      "note": "우량 수익성·시총 순위(59위) 충족. 시장 민감도가 매우 낮아(일간 β 0.15) 밴드 하단의 한국 편성 β 를 밴드 밖으로 낮춰 지금은 편입 불가.",
      "asOf": "2026-11-17",
      "why": "3년 평균 ROIC 19.5% · 매출 성장 36.1% · 주식 수 연 0%",
-     "near": "정체성 조건 미달: 시총 순위 66위 — 상위 60 안이어야 한다",
+     "near": "정체성 조건 미달: 시총 순위 65위 — 상위 60 안이어야 한다",
      "url": "https://m.stock.naver.com/domestic/stock/003230/total"
     },
     {
@@ -283,7 +283,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 254위 — 상위 200 안이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 256위 — 상위 200 안이어야 한다",
        "fresh": false
       }
      ],
@@ -298,7 +298,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.5% · FCF/시총 0.5% — 둘 중 하나가 문턱(6.2% · 6.2%) 이상이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.6% · FCF/시총 0.5% — 둘 중 하나가 문턱(6.2% · 6.2%) 이상이어야 한다",
        "fresh": false
       }
      ],
@@ -324,7 +324,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.4% · FCF/시총 5.3% — 둘 중 하나가 문턱(6.2% · 6.2%) 이상이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.5% · FCF/시총 5.4% — 둘 중 하나가 문턱(6.2% · 6.2%) 이상이어야 한다",
        "fresh": false
       }
      ],
@@ -340,7 +340,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "3분기 연결 매출·영업이익 증가는 재확인했지만 컨센서스 목표가가 날짜 지난 집계 두 곳뿐이고 증권사 리포트를 특정하지 못했다.",
      "asOf": "2026-11-20",
-     "why": "EBIT/EV 14.4% · FCF/시총 25% · 매출 성장 8.5%",
+     "why": "EBIT/EV 14.2% · FCF/시총 24.6% · 매출 성장 8.5%",
      "url": "https://m.stock.naver.com/domestic/stock/002790/total"
     },
     {
@@ -349,43 +349,43 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "편의점·슈퍼·홈쇼핑 개선으로 상반기 영업이익이 늘었지만 작년 3분기 높은 기저를 넘는지 3분기 실적 확인이 필요하다.",
      "asOf": "2026-11-04",
-     "why": "EBIT/EV 6.8% · FCF/시총 41.9% · 매출 성장 3.3%",
-     "near": "정체성 조건 미달: 시총 순위 222위 — 상위 200 안이어야 한다",
+     "why": "EBIT/EV 6.7% · FCF/시총 41.4% · 매출 성장 3.3%",
+     "near": "정체성 조건 미달: 시총 순위 220위 — 상위 200 안이어야 한다",
      "url": "https://m.stock.naver.com/domestic/stock/007070/total"
     },
     {
      "ticker": "012330",
      "name": "현대모비스",
      "status": "검증 대기",
-     "why": "EBIT/EV 9.9% · FCF/시총 10.3% · 매출 성장 6.8%",
+     "why": "EBIT/EV 10% · FCF/시총 10.4% · 매출 성장 6.8%",
      "url": "https://m.stock.naver.com/domestic/stock/012330/total"
     },
     {
      "ticker": "033780",
      "name": "KT&G",
      "status": "검증 대기",
-     "why": "EBIT/EV 7% · FCF/시총 -0.3% · 매출 성장 11.4%",
+     "why": "EBIT/EV 6.9% · FCF/시총 -0.3% · 매출 성장 11.4%",
      "url": "https://m.stock.naver.com/domestic/stock/033780/total"
     },
     {
      "ticker": "181710",
      "name": "NHN",
      "status": "검증 대기",
-     "why": "EBIT/EV 5.7% · FCF/시총 15.3% · 매출 성장 2.4%",
+     "why": "EBIT/EV 5.8% · FCF/시총 15.6% · 매출 성장 2.4%",
      "url": "https://m.stock.naver.com/domestic/stock/181710/total"
     },
     {
      "ticker": "021240",
      "name": "코웨이",
      "status": "검증 대기",
-     "why": "EBIT/EV 9.8% · FCF/시총 -2.8% · 매출 성장 15.2%",
+     "why": "EBIT/EV 9.6% · FCF/시총 -2.7% · 매출 성장 15.2%",
      "url": "https://m.stock.naver.com/domestic/stock/021240/total"
     },
     {
      "ticker": "006260",
      "name": "LS",
      "status": "검증 대기",
-     "why": "EBIT/EV 6.4% · FCF/시총 -14.5% · 매출 성장 15.7%",
+     "why": "EBIT/EV 6.4% · FCF/시총 -14.4% · 매출 성장 15.7%",
      "url": "https://m.stock.naver.com/domestic/stock/006260/total"
     },
     {
@@ -397,19 +397,19 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/domestic/stock/024110/total"
     },
     {
-     "ticker": "003550",
-     "name": "LG",
-     "status": "검증 대기",
-     "why": "EBIT/EV 6.2% · FCF/시총 6.2% · 매출 성장 1.1%",
-     "url": "https://m.stock.naver.com/domestic/stock/003550/total"
-    },
-    {
      "ticker": "003690",
      "name": "코리안리",
      "status": "검증 대기",
-     "why": "EBIT/EV 22.4% · 매출 성장 -3.6%",
+     "why": "EBIT/EV 22.3% · 매출 성장 -3.6%",
      "cap": "금융 상한",
      "url": "https://m.stock.naver.com/domestic/stock/003690/total"
+    },
+    {
+     "ticker": "000990",
+     "name": "DB하이텍",
+     "status": "검증 대기",
+     "why": "EBIT/EV 7.6% · FCF/시총 6.4% · 매출 성장 23.5%",
+     "url": "https://m.stock.naver.com/domestic/stock/000990/total"
     },
     {
      "ticker": "279570",
@@ -596,7 +596,7 @@ window.CANDIDATES = {
    ]
   },
   "us|core": {
-   "eligible": 57,
+   "eligible": 58,
    "defects": [
     {
      "ticker": "GOOGL",
@@ -644,18 +644,18 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/APP.O/total"
     },
     {
-     "ticker": "LOW",
-     "name": "Lowe's Companies",
-     "status": "검증 대기",
-     "why": "3년 평균 ROIC 38.7% · 매출 성장 3.1% · 주식 수 연 -1.4%",
-     "url": "https://m.stock.naver.com/worldstock/stock/LOW/total"
-    },
-    {
      "ticker": "DELL",
      "name": "Dell Technologies",
      "status": "검증 대기",
      "why": "3년 평균 ROIC 29% · 매출 성장 18.8% · 주식 수 연 -5%",
      "url": "https://m.stock.naver.com/worldstock/stock/DELL.K/total"
+    },
+    {
+     "ticker": "LOW",
+     "name": "Lowe's Companies",
+     "status": "검증 대기",
+     "why": "3년 평균 ROIC 38.7% · 매출 성장 3.1% · 주식 수 연 -1.4%",
+     "url": "https://m.stock.naver.com/worldstock/stock/LOW/total"
     },
     {
      "ticker": "XOM",
@@ -686,18 +686,18 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/COP/total"
     },
     {
+     "ticker": "CAT",
+     "name": "Caterpillar",
+     "status": "검증 대기",
+     "why": "3년 평균 ROIC 21.5% · 매출 성장 4.3% · 주식 수 연 -3.5%",
+     "url": "https://m.stock.naver.com/worldstock/stock/CAT/total"
+    },
+    {
      "ticker": "BRK.A",
      "name": "Berkshire Hathaway Class A",
      "status": "검증 대기",
      "why": "매출 성장 -1%",
      "url": "https://m.stock.naver.com/worldstock/stock/BRKa/total"
-    },
-    {
-     "ticker": "HD",
-     "name": "The Home Depot",
-     "status": "검증 대기",
-     "why": "3년 평균 ROIC 31.9% · 매출 성장 3.2% · 주식 수 연 0.2%",
-     "url": "https://m.stock.naver.com/worldstock/stock/HD/total"
     }
    ]
   },
@@ -784,18 +784,18 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/GEV/total"
     },
     {
-     "ticker": "DELL",
-     "name": "Dell Technologies",
-     "status": "검증 대기",
-     "why": "3년 매출 연평균 3.5% · FCF 마진 7.5% · 3년 평균 ROIC 29%",
-     "url": "https://m.stock.naver.com/worldstock/stock/DELL.K/total"
-    },
-    {
      "ticker": "ETN",
      "name": "Eaton",
      "status": "검증 대기",
      "why": "3년 매출 연평균 9.8% · FCF 마진 12.9%",
      "url": "https://m.stock.naver.com/worldstock/stock/ETN/total"
+    },
+    {
+     "ticker": "DELL",
+     "name": "Dell Technologies",
+     "status": "검증 대기",
+     "why": "3년 매출 연평균 3.5% · FCF 마진 7.5% · 3년 평균 ROIC 29%",
+     "url": "https://m.stock.naver.com/worldstock/stock/DELL.K/total"
     },
     {
      "ticker": "MRVL",
@@ -819,16 +819,16 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/AME/total"
     },
     {
-     "ticker": "CEG",
-     "name": "Constellation Energy",
+     "ticker": "ADI",
+     "name": "Analog Devices",
      "status": "검증 대기",
-     "why": "3년 매출 연평균 1.7% · FCF 마진 5.7% · 3년 평균 ROIC 12.2%",
-     "url": "https://m.stock.naver.com/worldstock/stock/CEG.O/total"
+     "why": "3년 매출 연평균 -2.8% · FCF 마진 38.8% · 3년 평균 ROIC 5.7%",
+     "url": "https://m.stock.naver.com/worldstock/stock/ADI.O/total"
     }
    ]
   },
   "us|value": {
-   "eligible": 77,
+   "eligible": 78,
    "defects": [
     {
      "ticker": "GM",
@@ -868,8 +868,8 @@ window.CANDIDATES = {
      "status": "검증 통과",
      "note": "1분기(FY27) 매출 30% 증가(추가 1주 제외 26%)·비GAAP EPS 66% 증가, 연간 매출·EPS 가이던스 상향. 하반기 성장 둔화 전망과 잉여현금흐름 감소·매출총이익률 하락이 리스크다.",
      "asOf": "2026-11-04",
-     "why": "EBIT/EV 4.8% · FCF/시총 5.3% · 매출 성장 5.4%",
-     "near": "정체성 조건 미달: 시총 순위 412위 — 상위 400 안이어야 한다",
+     "why": "EBIT/EV 5.2% · FCF/시총 5.7% · 매출 성장 5.4%",
+     "near": "정체성 조건 미달: 시총 순위 427위 — 상위 400 안이어야 한다",
      "url": "https://m.stock.naver.com/worldstock/stock/NTAP.O/total"
     },
     {
@@ -878,7 +878,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "2분기 조정 EPS 5% 증가·연간 EPS 가이던스 유지. 동일점 매출 증가가 거의 멈춰 연간 동일점 매출 가이던스를 낮췄다 — 다음 분기 동일점 매출 회복 확인 필요.",
      "asOf": "2026-11-04",
-     "why": "EBIT/EV 3.7% · FCF/시총 8.8% · 매출 성장 0.4%",
+     "why": "EBIT/EV 3.6% · FCF/시총 8.7% · 매출 성장 0.4%",
      "url": "https://m.stock.naver.com/worldstock/stock/KR/total"
     },
     {
@@ -899,14 +899,14 @@ window.CANDIDATES = {
      "ticker": "AZO",
      "name": "AutoZone",
      "status": "검증 대기",
-     "why": "EBIT/EV 6% · FCF/시총 3.5% · 매출 성장 2.4%",
+     "why": "EBIT/EV 6.1% · FCF/시총 3.5% · 매출 성장 2.4%",
      "url": "https://m.stock.naver.com/worldstock/stock/AZO/total"
     },
     {
      "ticker": "UNH",
      "name": "UnitedHealth Incorporated",
      "status": "검증 대기",
-     "why": "EBIT/EV 5.2% · FCF/시총 5.1% · 매출 성장 11.8%",
+     "why": "EBIT/EV 5.1% · FCF/시총 5% · 매출 성장 11.8%",
      "url": "https://m.stock.naver.com/worldstock/stock/UNH/total"
     },
     {
@@ -934,21 +934,21 @@ window.CANDIDATES = {
      "ticker": "SYY",
      "name": "Sysco",
      "status": "검증 대기",
-     "why": "EBIT/EV 5.9% · FCF/시총 4.9% · 매출 성장 3.9%",
+     "why": "EBIT/EV 5.9% · FCF/시총 4.8% · 매출 성장 3.9%",
      "url": "https://m.stock.naver.com/worldstock/stock/SYY/total"
     },
     {
      "ticker": "SCHW",
      "name": "The Charles Schwab",
      "status": "검증 대기",
-     "why": "FCF/시총 5.4% · 매출 성장 22%",
+     "why": "FCF/시총 5.5% · 매출 성장 22%",
      "url": "https://m.stock.naver.com/worldstock/stock/SCHW.K/total"
     },
     {
      "ticker": "CVS",
      "name": "CVS Health",
      "status": "검증 대기",
-     "why": "EBIT/EV 3% · FCF/시총 7.5% · 매출 성장 7.8%",
+     "why": "EBIT/EV 2.9% · FCF/시총 7.2% · 매출 성장 7.8%",
      "url": "https://m.stock.naver.com/worldstock/stock/CVS/total"
     }
    ]
@@ -963,7 +963,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달: 배당수익률 2.2% — 2.5% 이상이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달: 배당수익률 2.3% — 2.5% 이상이어야 한다",
        "fresh": false
       }
      ],
@@ -1044,15 +1044,22 @@ window.CANDIDATES = {
      "ticker": "WMB",
      "name": "The Williams Companies",
      "status": "검증 대기",
-     "why": "배당 비감소 10년 · 배당성향 93.3% · 배당 3.1%",
+     "why": "배당 비감소 10년 · 배당성향 93.3% · 배당 3%",
      "url": "https://m.stock.naver.com/worldstock/stock/WMB/total"
     },
     {
      "ticker": "UNH",
      "name": "UnitedHealth Incorporated",
      "status": "검증 대기",
-     "why": "배당 비감소 9년 · 배당성향 65.7% · 배당 2.6%",
+     "why": "배당 비감소 9년 · 배당성향 65.7% · 배당 2.7%",
      "url": "https://m.stock.naver.com/worldstock/stock/UNH/total"
+    },
+    {
+     "ticker": "TFC",
+     "name": "Truist Financial",
+     "status": "검증 대기",
+     "why": "배당 비감소 9년 · 배당성향 53.7% · 배당 4.4%",
+     "url": "https://m.stock.naver.com/worldstock/stock/TFC/total"
     },
     {
      "ticker": "AEE",
@@ -1069,6 +1076,20 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/SYY/total"
     },
     {
+     "ticker": "TM",
+     "name": "TOYOTA MOTOR CORPORATION",
+     "status": "검증 대기",
+     "why": "배당성향 74.1% · 배당 2.9%",
+     "url": "https://m.stock.naver.com/worldstock/stock/TM/total"
+    },
+    {
+     "ticker": "VALE",
+     "name": "Vale S.A.",
+     "status": "검증 대기",
+     "why": "배당 비감소 1년 · 배당성향 19.9% · 배당 9.3%",
+     "url": "https://m.stock.naver.com/worldstock/stock/VALE.K/total"
+    },
+    {
      "ticker": "KDP",
      "name": "Keurig Dr Pepper",
      "status": "검증 대기",
@@ -1076,32 +1097,11 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/KDP.O/total"
     },
     {
-     "ticker": "VALE",
-     "name": "Vale S.A.",
-     "status": "검증 대기",
-     "why": "배당 비감소 1년 · 배당성향 19.9% · 배당 9.2%",
-     "url": "https://m.stock.naver.com/worldstock/stock/VALE.K/total"
-    },
-    {
-     "ticker": "TFC",
-     "name": "Truist Financial",
-     "status": "검증 대기",
-     "why": "배당 비감소 9년 · 배당성향 53.7% · 배당 4.4%",
-     "url": "https://m.stock.naver.com/worldstock/stock/TFC/total"
-    },
-    {
      "ticker": "AEP",
      "name": "American Electric Power",
      "status": "검증 대기",
-     "why": "배당 비감소 9년 · 배당성향 56.1% · 배당 3.1%",
+     "why": "배당 비감소 9년 · 배당성향 56.1% · 배당 3%",
      "url": "https://m.stock.naver.com/worldstock/stock/AEP.O/total"
-    },
-    {
-     "ticker": "SCCO",
-     "name": "Southern Copper",
-     "status": "검증 대기",
-     "why": "배당 비감소 1년 · 배당성향 57.3% · 배당 2.9%",
-     "url": "https://m.stock.naver.com/worldstock/stock/SCCO.K/total"
     }
    ]
   }

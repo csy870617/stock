@@ -5,21 +5,21 @@ window.LIQUIDITY_AUTO = {
  "asOf": "2026-12-02",
  "note": "Yahoo 시장지표 기반 자동 baseline(금리·일드커브·VIX·HY신용·달러·원달러·코스피). 거시 이벤트·내러티브는 미반영 — 온디맨드 유동성이 보정.",
  "inputs": {
-  "us10y": "5.05",
-  "curve": "0.85",
+  "us10y": "5.08",
+  "curve": "0.86",
   "vix": "19.3",
   "hyg20": "-0.8",
   "dxy": "104.7",
   "usdkrw": "1324"
  },
  "us": {
-  "shortTerm": "부정",
+  "shortTerm": "신중",
   "midTerm": "부정",
-  "shortScore": -0.5,
+  "shortScore": -0.29,
   "midScore": -0.78,
   "drivers": [
-   "10Y 추세 (−2)",
    "일드커브 (+2)",
+   "10Y 추세 (−1)",
    "HY 신용(20d) (−1)",
    "달러 추세 (−1)"
   ]
@@ -58,97 +58,97 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-01-27",
-    "rate": 4.335,
-    "stepBp": 18,
-    "cumBp": 45.5,
+    "rate": 4.34,
+    "stepBp": 18.5,
+    "cumBp": 46,
     "outcomes": [
      {
       "n": 2,
-      "p": 82
+      "p": 84
      },
      {
       "n": 1,
-      "p": 18
+      "p": 16
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.523,
+    "rate": 4.528,
     "stepBp": 18.8,
-    "cumBp": 64.3,
+    "cumBp": 64.8,
     "outcomes": [
      {
       "n": 3,
-      "p": 57
+      "p": 59
      },
      {
       "n": 2,
-      "p": 43
+      "p": 41
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.605,
-    "stepBp": 8.2,
-    "cumBp": 72.5,
+    "rate": 4.615,
+    "stepBp": 8.7,
+    "cumBp": 73.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 90
+      "p": 94
      },
      {
       "n": 2,
-      "p": 10
+      "p": 6
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.705,
-    "stepBp": 10,
-    "cumBp": 82.5,
+    "rate": 4.722,
+    "stepBp": 10.7,
+    "cumBp": 84.2,
     "outcomes": [
      {
       "n": 3,
-      "p": 70
+      "p": 63
      },
      {
       "n": 4,
-      "p": 30
+      "p": 37
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.735,
-    "stepBp": 3,
-    "cumBp": 85.5,
+    "rate": 4.75,
+    "stepBp": 2.8,
+    "cumBp": 87,
     "outcomes": [
      {
       "n": 3,
-      "p": 58
+      "p": 52
      },
      {
       "n": 4,
-      "p": 42
+      "p": 48
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.745,
-    "stepBp": 1,
-    "cumBp": 86.5,
+    "rate": 4.77,
+    "stepBp": 2,
+    "cumBp": 89,
     "outcomes": [
      {
-      "n": 3,
-      "p": 54
+      "n": 4,
+      "p": 56
      },
      {
-      "n": 4,
-      "p": 46
+      "n": 3,
+      "p": 44
      }
     ]
    }
@@ -180,32 +180,32 @@ window.LIQUIDITY_AUTO = {
  "rateModel": {
   "validatedAt": "2026-10-20",
   "us": {
-   "asOf": "2026-11-30",
+   "asOf": "2026-12-01",
    "policy": 3.89,
    "forecasts": [
     {
      "h": 3,
-     "rate": 4.38,
-     "chg": 0.49,
+     "rate": 4.39,
+     "chg": 0.5,
      "rmse": 0.33,
      "noChangeRmse": 0.47,
-     "market": 4.21
+     "market": 4.22
     },
     {
      "h": 6,
-     "rate": 4.77,
-     "chg": 0.88,
+     "rate": 4.79,
+     "chg": 0.9,
      "rmse": 0.52,
      "noChangeRmse": 0.86,
-     "market": 4.36
+     "market": 4.37
     },
     {
      "h": 12,
-     "rate": 5.13,
-     "chg": 1.24,
+     "rate": 5.24,
+     "chg": 1.35,
      "rmse": 1.08,
      "noChangeRmse": 1.53,
-     "market": 4.64
+     "market": 4.69
     }
    ],
    "taylor": {
