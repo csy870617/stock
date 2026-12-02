@@ -1495,11 +1495,17 @@
         ]
       },
       "MTB": {
-        "verdict": "없음",
-        "note": "3분기 조정 EPS 컨센서스 상회·자사주 매입으로 희석 EPS 증가, 대출 증가, 배당 유지",
-        "asOf": "2026-10-20",
+        "verdict": "형식",
+        "note": "시총 순위가 상위 450 밖(452위)으로 밀렸다 — 기준선과 2계단 차이로 주가 변동에 따른 경계 이탈이다. 최근 분기 매출 -0.5%·순이익 -2.9%로 사업 악화 신호는 없고 11월 배당 20% 인상도 이어졌다.",
+        "asOf": "2026-12-02",
         "flags": [
-          "earn"
+          "theme"
+        ],
+        "by": "ai",
+        "sources": [
+          "https://www.investing.com/equities/m-t-bank-corp",
+          "https://kalkine.com/news/dividend/mt-bank-nysemtb-stock-20-dividend-increase-to-usd-180-ahead-of-the-december-1-ex-date",
+          "https://www.securities.io/m-and-t-bank-corporation-raises-quarterly-dividend-20-to-1-80/"
         ]
       },
       "LMT": {
