@@ -8,18 +8,18 @@ window.LIQUIDITY_AUTO = {
   "us10y": "5.08",
   "curve": "0.86",
   "vix": "18.4",
-  "hyg20": "-0.8",
+  "hyg20": "-1.5",
   "dxy": "104.8",
   "usdkrw": "1327"
  },
  "us": {
-  "shortTerm": "신중",
+  "shortTerm": "부정",
   "midTerm": "부정",
-  "shortScore": -0.29,
+  "shortScore": -0.5,
   "midScore": -0.78,
   "drivers": [
+   "10Y 추세 (−2)",
    "일드커브 (+2)",
-   "10Y 추세 (−1)",
    "HY 신용(20d) (−1)",
    "달러 추세 (−1)"
   ]
@@ -58,88 +58,72 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-01-27",
-    "rate": 4.335,
-    "stepBp": 18,
-    "cumBp": 45.5,
+    "rate": 4.345,
+    "stepBp": 19,
+    "cumBp": 46.5,
     "outcomes": [
      {
       "n": 2,
-      "p": 82
+      "p": 86
      },
      {
       "n": 1,
-      "p": 18
+      "p": 14
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.523,
+    "rate": 4.533,
     "stepBp": 18.8,
-    "cumBp": 64.3,
+    "cumBp": 65.3,
     "outcomes": [
      {
       "n": 3,
-      "p": 57
+      "p": 61
      },
      {
       "n": 2,
-      "p": 43
+      "p": 39
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.6,
-    "stepBp": 7.7,
-    "cumBp": 72,
+    "rate": 4.62,
+    "stepBp": 8.7,
+    "cumBp": 74,
     "outcomes": [
      {
       "n": 3,
-      "p": 88
+      "p": 96
      },
      {
       "n": 2,
-      "p": 12
+      "p": 4
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.707,
-    "stepBp": 10.7,
-    "cumBp": 82.7,
+    "rate": 4.72,
+    "stepBp": 10,
+    "cumBp": 84,
     "outcomes": [
      {
       "n": 3,
-      "p": 69
+      "p": 64
      },
      {
       "n": 4,
-      "p": 31
+      "p": 36
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.73,
-    "stepBp": 2.3,
-    "cumBp": 85,
-    "outcomes": [
-     {
-      "n": 3,
-      "p": 60
-     },
-     {
-      "n": 4,
-      "p": 40
-     }
-    ]
-   },
-   {
-    "date": "2027-09-15",
     "rate": 4.75,
-    "stepBp": 2,
+    "stepBp": 3,
     "cumBp": 87,
     "outcomes": [
      {
@@ -151,16 +135,32 @@ window.LIQUIDITY_AUTO = {
       "p": 48
      }
     ]
+   },
+   {
+    "date": "2027-09-15",
+    "rate": 4.78,
+    "stepBp": 3,
+    "cumBp": 90,
+    "outcomes": [
+     {
+      "n": 4,
+      "p": 60
+     },
+     {
+      "n": 3,
+      "p": 40
+     }
+    ]
    }
   ],
   "source": "CBOT 연방기금금리 선물(ZQ, 야후) — 월물 가격으로 회의별 기대 금리를 푼 값(CME FedWatch 방식)"
  },
  "bok": {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "base": 3.25,
   "call": 3.239,
   "cd91": 3.42,
-  "y1": 3.73,
+  "y1": 3.711,
   "y2": 3.786,
   "y3": 3.767,
   "exp3m": {
@@ -170,17 +170,17 @@ window.LIQUIDITY_AUTO = {
    "label": "3개월 동결 기대"
   },
   "exp12m": {
-   "rate": 3.68,
-   "chg": 0.43,
+   "rate": 3.661,
+   "chg": 0.411,
    "sd": 0.17,
-   "label": "1년 인상 기대 — 기간 평균 금리가 지금보다 인상 약 1.7회분 높다"
+   "label": "1년 인상 기대 — 기간 평균 금리가 지금보다 인상 약 1.6회분 높다"
   },
   "source": "네이버 증권 — 한국은행 기준금리·콜·CD 91일·국고채 1~3년. 기대 금리 = 시장 금리 − 과거 평균 기간 프리미엄(CD 0.18%p·국고 1년 0.05%p)"
  },
  "rateModel": {
   "validatedAt": "2026-10-20",
   "us": {
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-02",
    "policy": 3.89,
    "forecasts": [
     {
@@ -193,19 +193,19 @@ window.LIQUIDITY_AUTO = {
     },
     {
      "h": 6,
-     "rate": 4.79,
-     "chg": 0.9,
+     "rate": 4.81,
+     "chg": 0.92,
      "rmse": 0.52,
      "noChangeRmse": 0.86,
-     "market": 4.37
+     "market": 4.38
     },
     {
      "h": 12,
-     "rate": 5.24,
-     "chg": 1.35,
+     "rate": 5.3,
+     "chg": 1.41,
      "rmse": 1.08,
      "noChangeRmse": 1.53,
-     "market": 4.69
+     "market": 4.72
     }
    ],
    "taylor": {

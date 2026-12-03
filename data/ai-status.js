@@ -2,84 +2,77 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-03T08:09:56.591Z",
+  "at": "2026-12-03T21:52:22.105Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
-  "pending": 1,
-  "judged": 1,
-  "items": [
-   {
-    "g": "korea|dividend",
-    "t": "030200",
-    "name": "KT",
-    "verdict": "형식"
-   }
-  ],
+  "pending": 0,
+  "judged": 0,
+  "items": [],
   "usage": {
-   "calls": 2,
-   "input": 25897,
-   "output": 1210,
+   "calls": 0,
+   "input": 0,
+   "output": 0,
    "cacheRead": 0,
-   "searches": 3,
-   "usd": 0.064
+   "searches": 0,
+   "usd": 0
   }
  },
  "news": {
-  "at": "2026-12-03T08:14:08.989Z",
+  "at": "2026-12-03T21:56:27.103Z",
   "model": "claude-haiku-5-5",
   "ok": true,
-  "stocks": 99,
-  "fetched": 99,
-  "called": 82,
+  "stocks": 98,
+  "fetched": 98,
+  "called": 85,
   "lines": 79,
   "usage": {
-   "calls": 82,
-   "input": 137237,
-   "output": 5866,
+   "calls": 85,
+   "input": 133036,
+   "output": 5409,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.017
+   "usd": 0.016
   }
  },
  "daily": {
-  "at": "2026-12-03T08:11:39.953Z",
+  "at": "2026-12-03T21:53:51.357Z",
   "T": "2026-12-03",
   "basis": {
    "kr": "2026-12-03",
-   "us": "2026-12-02"
+   "us": "2026-12-03"
   },
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-03T08:14:08.907Z",
+   "at": "2026-12-03T21:56:27.026Z",
    "basis": {
     "kr": "2026-12-03",
-    "us": "2026-12-02"
+    "us": "2026-12-03"
    },
    "items": {
     "market": {
-     "sig": "코스피·코스닥이 외국인·기관 동반 순매수로 3%대 올랐고, 미국은 다우가#1mej3l3",
+     "sig": "미국은 고용 지표 호조 속 혼조, 한국은 반도체 대형주와 외국인·기관 동#h3w5tl",
      "basis": {
       "kr": "2026-12-03",
-      "us": "2026-12-02"
+      "us": "2026-12-03"
      }
     },
     "liquidity": {
-     "sig": "미국은 돈의 흐름이 5년 하위 17%에 금리 인상 기대가 겹치고, 한국은#1rz4voc",
+     "sig": "미국은 돈의 흐름이 5년 하위 15%에 금리 인상 기대가 겹치고, 한국은#jpct0u",
      "basis": {
       "kr": "2026-12-03",
-      "us": "2026-12-02"
+      "us": "2026-12-03"
      }
     },
     "indexNotes": {
-     "sig": "하락세 — 일봉 구름 아래·전환선<기준선이며 저항 5,548 바로 아래에#qi2pfq",
+     "sig": "하락세 — 일목 구름 아래·전환선<기준선이고 이번 상승은 반등 시도다. #9jmg07",
      "basis": {
       "kr": "2026-12-03",
-      "us": "2026-12-02"
+      "us": "2026-12-03"
      }
     },
     "topPicks": {
-     "sig": "3년 매출 연 +20.7%, 3분기 영업이익 +33.9%로 성장 점수 만#1i03jqh",
+     "sig": "증권사 예상 이익 성장 +16.3%와 1~3분기 누적 보험손익 +9.8%#1johckj",
      "basis": {
       "kr": "2026-12-03",
       "us": "2026-12-02"
@@ -88,29 +81,29 @@ window.AI_STATUS = {
    }
   },
   "inputs": {
-   "market": "2e3uir",
-   "indexNotes": "m8qx7p"
+   "market": "1lvpw2l",
+   "indexNotes": "r85wv7"
   },
   "wrote": [
    "liquidity",
    "indexNotes",
-   "market",
-   "topPicks"
+   "market"
   ],
   "sig": {
-   "liquidity": "미국은 돈의 흐름이 5년 하위 17%에 금리 인상 기대가 겹치고, 한국은#1rz4voc",
-   "indexNotes": "하락세 — 일봉 구름 아래·전환선<기준선이며 저항 5,548 바로 아래에#qi2pfq",
-   "market": "코스피·코스닥이 외국인·기관 동반 순매수로 3%대 올랐고, 미국은 다우가#1mej3l3",
+   "liquidity": "미국은 돈의 흐름이 5년 하위 15%에 금리 인상 기대가 겹치고, 한국은#jpct0u",
+   "indexNotes": "하락세 — 일목 구름 아래·전환선<기준선이고 이번 상승은 반등 시도다. #9jmg07",
+   "market": "미국은 고용 지표 호조 속 혼조, 한국은 반도체 대형주와 외국인·기관 동#h3w5tl",
    "topPicks": "3년 매출 연 +20.7%, 3분기 영업이익 +33.9%로 성장 점수 만#1i03jqh"
   },
   "sources": 40,
   "usage": {
    "calls": 2,
-   "input": 420584,
-   "output": 14430,
+   "input": 321145,
+   "output": 14148,
    "cacheRead": 0,
    "searches": 6,
-   "usd": 1.971
-  }
+   "usd": 1.568
+  },
+  "note": "새 종가로 세션 문장 갱신: market, indexNotes"
  }
 };
