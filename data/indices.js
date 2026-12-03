@@ -3,7 +3,7 @@
 // 거시 유동성 '게이지 등급'은 판단 영역이라 data/liquidity.js 에서 온디맨드로 남는다.
 window.INDEX_TA = {
  "asOf": "2026-12-03",
- "builtAt": "2026-12-03T21:47:44Z",
+ "builtAt": "2026-12-03T22:15:38Z",
  "note": "기술적 지표는 Yahoo 일봉에서 매일 자동 계산(LLM 토큰 0). 이동평균(SMA·EMA)과 오실레이터(RSI·MACD·스토캐스틱·CCI·Williams %R·ADX·모멘텀)를 종합 투표한 5단계 신호 — 단기=일봉, 중기=주봉, 장기=월봉 3기간.",
  "indices": [
   {
@@ -20,12 +20,12 @@ window.INDEX_TA = {
     "signal": "중립",
     "sigFlow": "매도",
     "sigMtf": "중립",
-    "scoreMtf": -0.040336832783965174,
-    "scoreFlow": -0.43194267755591415,
+    "scoreMtf": -0.040333753356760246,
+    "scoreFlow": -0.4319404132321911,
     "flow": {
      "ma": -0.32,
      "ichimoku": -1,
-     "volume": -0.1437707102236565,
+     "volume": -0.1437616529287643,
      "osc": 0
     },
     "metrics": [
@@ -57,12 +57,12 @@ window.INDEX_TA = {
     "signal": "매수",
     "sigFlow": "매수",
     "sigMtf": "매수",
-    "scoreMtf": 0.3096491034336533,
-    "scoreFlow": 0.18478937777066193,
+    "scoreMtf": 0.30965371442618234,
+    "scoreFlow": 0.1847961381487175,
     "flow": {
      "ma": 0.13666666666666666,
      "ichimoku": 0.35,
-     "volume": 0.30515751108264777,
+     "volume": 0.3051845525948701,
      "osc": -0.25
     },
     "metrics": [
@@ -94,12 +94,12 @@ window.INDEX_TA = {
     "signal": "적극매수",
     "sigFlow": "적극매수",
     "sigMtf": "적극매수",
-    "scoreMtf": 0.6009884633139666,
-    "scoreFlow": 0.6009884633139666,
+    "scoreMtf": 0.6009880590736003,
+    "scoreFlow": 0.6009880590736003,
     "flow": {
      "ma": 0.6799999999999999,
      "ichimoku": 1,
-     "volume": 0.38795385325586657,
+     "volume": 0.38795223629440106,
      "osc": 0
     },
     "metrics": [
@@ -891,7 +891,7 @@ window.INDEX_TA = {
        "name": "Dollar General",
        "th": "주목",
        "corr": -0.39,
-       "beta": -2.26
+       "beta": -2.25
       },
       {
        "c": "us",
@@ -914,8 +914,8 @@ window.INDEX_TA = {
        "t": "VZ",
        "name": "Verizon Communications",
        "th": "저평가",
-       "corr": -0.25,
-       "beta": -1.01
+       "corr": -0.26,
+       "beta": -1.02
       },
       {
        "c": "us",
@@ -923,7 +923,7 @@ window.INDEX_TA = {
        "name": "Microsoft",
        "th": "우량",
        "corr": -0.23,
-       "beta": -1.13
+       "beta": -1.15
       }
      ],
      "universe": 98

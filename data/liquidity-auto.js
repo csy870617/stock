@@ -7,7 +7,7 @@ window.LIQUIDITY_AUTO = {
  "inputs": {
   "us10y": "5.08",
   "curve": "0.86",
-  "vix": "18.4",
+  "vix": "18.5",
   "hyg20": "-1.5",
   "dxy": "104.8",
   "usdkrw": "1327"
@@ -42,24 +42,24 @@ window.LIQUIDITY_AUTO = {
   "meetings": [
    {
     "date": "2026-12-09",
-    "rate": 4.155,
-    "stepBp": 27.4,
-    "cumBp": 27.4,
+    "rate": 4.158,
+    "stepBp": 27.8,
+    "cumBp": 27.8,
     "outcomes": [
      {
       "n": 1,
-      "p": 90
+      "p": 89
      },
      {
       "n": 2,
-      "p": 10
+      "p": 11
      }
     ]
    },
    {
     "date": "2027-01-27",
     "rate": 4.345,
-    "stepBp": 19,
+    "stepBp": 18.7,
     "cumBp": 46.5,
     "outcomes": [
      {
@@ -74,24 +74,24 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-03-17",
-    "rate": 4.533,
-    "stepBp": 18.8,
-    "cumBp": 65.3,
+    "rate": 4.544,
+    "stepBp": 19.9,
+    "cumBp": 66.4,
     "outcomes": [
      {
       "n": 3,
-      "p": 61
+      "p": 66
      },
      {
       "n": 2,
-      "p": 39
+      "p": 34
      }
     ]
    },
    {
     "date": "2027-04-28",
     "rate": 4.62,
-    "stepBp": 8.7,
+    "stepBp": 7.6,
     "cumBp": 74,
     "outcomes": [
      {
@@ -122,33 +122,33 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-07-28",
-    "rate": 4.75,
-    "stepBp": 3,
-    "cumBp": 87,
+    "rate": 4.755,
+    "stepBp": 3.5,
+    "cumBp": 87.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 52
+      "p": 50
      },
      {
       "n": 4,
-      "p": 48
+      "p": 50
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.78,
-    "stepBp": 3,
-    "cumBp": 90,
+    "rate": 4.775,
+    "stepBp": 2,
+    "cumBp": 89.5,
     "outcomes": [
      {
       "n": 4,
-      "p": 60
+      "p": 58
      },
      {
       "n": 3,
-      "p": 40
+      "p": 42
      }
     ]
    }
