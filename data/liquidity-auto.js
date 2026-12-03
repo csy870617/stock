@@ -2,15 +2,15 @@
 // Yahoo 시장지표(금리·일드커브·VIX·HY신용·달러·원달러·코스피)의 가중 합성 → 5단계.
 // 온디맨드 유동성(data/liquidity.js)이 있으면 그것을 우선 표시하고, 이 baseline 을 함께 보여준다.
 window.LIQUIDITY_AUTO = {
- "asOf": "2026-12-02",
+ "asOf": "2026-12-03",
  "note": "Yahoo 시장지표 기반 자동 baseline(금리·일드커브·VIX·HY신용·달러·원달러·코스피). 거시 이벤트·내러티브는 미반영 — 온디맨드 유동성이 보정.",
  "inputs": {
   "us10y": "5.08",
   "curve": "0.86",
   "vix": "18.4",
   "hyg20": "-0.8",
-  "dxy": "104.7",
-  "usdkrw": "1324"
+  "dxy": "104.8",
+  "usdkrw": "1327"
  },
  "us": {
   "shortTerm": "신중",
@@ -25,41 +25,41 @@ window.LIQUIDITY_AUTO = {
   ]
  },
  "korea": {
-  "shortTerm": "부정",
-  "midTerm": "부정",
-  "shortScore": -0.58,
-  "midScore": -1.02,
+  "shortTerm": "신중",
+  "midTerm": "매우 부정",
+  "shortScore": 0.14,
+  "midScore": -1.26,
   "drivers": [
-   "코스피 모멘텀(20d) (−2)",
    "원/달러 추세 (+1)",
+   "코스피 모멘텀(20d) (+1)",
    "글로벌 신용(20d) (−1)",
    "달러 추세 (−1)"
   ]
  },
  "fed": {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "current": 3.88,
   "meetings": [
    {
     "date": "2026-12-09",
-    "rate": 4.151,
-    "stepBp": 27.1,
-    "cumBp": 27.1,
+    "rate": 4.155,
+    "stepBp": 27.4,
+    "cumBp": 27.4,
     "outcomes": [
      {
       "n": 1,
-      "p": 92
+      "p": 90
      },
      {
       "n": 2,
-      "p": 8
+      "p": 10
      }
     ]
    },
    {
     "date": "2027-01-27",
     "rate": 4.34,
-    "stepBp": 18.9,
+    "stepBp": 18.5,
     "cumBp": 46,
     "outcomes": [
      {
@@ -74,24 +74,24 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-03-17",
-    "rate": 4.528,
-    "stepBp": 18.8,
-    "cumBp": 64.8,
+    "rate": 4.539,
+    "stepBp": 19.9,
+    "cumBp": 65.9,
     "outcomes": [
      {
       "n": 3,
-      "p": 59
+      "p": 64
      },
      {
       "n": 2,
-      "p": 41
+      "p": 36
      }
     ]
    },
    {
     "date": "2027-04-28",
     "rate": 4.615,
-    "stepBp": 8.7,
+    "stepBp": 7.6,
     "cumBp": 73.5,
     "outcomes": [
      {
@@ -138,17 +138,17 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-09-15",
-    "rate": 4.775,
-    "stepBp": 3,
-    "cumBp": 89.5,
+    "rate": 4.765,
+    "stepBp": 2,
+    "cumBp": 88.5,
     "outcomes": [
      {
       "n": 4,
-      "p": 58
+      "p": 54
      },
      {
       "n": 3,
-      "p": 42
+      "p": 46
      }
     ]
    }
@@ -158,14 +158,14 @@ window.LIQUIDITY_AUTO = {
  "bok": {
   "asOf": "2026-12-02",
   "base": 3.25,
-  "call": 3.305,
-  "cd91": 3.4,
+  "call": 3.239,
+  "cd91": 3.42,
   "y1": 3.73,
-  "y2": 3.75,
-  "y3": 3.733,
+  "y2": 3.786,
+  "y3": 3.767,
   "exp3m": {
-   "rate": 3.22,
-   "chg": -0.03,
+   "rate": 3.24,
+   "chg": -0.01,
    "sd": 0.15,
    "label": "3개월 동결 기대"
   },
@@ -242,9 +242,9 @@ window.LIQUIDITY_AUTO = {
     }
    ],
    "taylor": {
-    "rate": 5.08,
-    "infl": 2.78,
-    "inflAt": "2026-10",
+    "rate": 5.19,
+    "infl": 2.85,
+    "inflAt": "2026-11",
     "unemp": 2.6,
     "ustar": 3.31
    }

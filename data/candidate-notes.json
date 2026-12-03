@@ -1113,17 +1113,13 @@
       },
       "030200": {
         "verdict": "형식",
-        "note": "11/10 발표된 3분기 영업이익은 5053억원으로 전년 대비 6.1% 감소에 그쳤고, 해킹 보상 영향이 컸으며 AX 매출은 9%대 성장했다. 2026년 최소 DPS 2,400원 방침은 유지되어 논거는 살아 있다.",
-        "asOf": "2026-11-10",
+        "note": "5거래일 -4.1% 급락의 원인이 회사 고유 악재인지 시장 요인인지 가려지지 않았다. 배당 하한 2,400원과 자사주 정책 훼손 사건은 확인되지 않아 급락 원인 확인 전까지 감시한다.",
+        "asOf": "2026-12-03",
         "flags": [
-          "earn"
+          "drop"
         ],
         "by": "ai",
-        "sources": [
-          "https://www.inthenews.co.kr/news/article.html?no=94244",
-          "https://www.shinailbo.co.kr/news/articleView.html?idxno=5081636",
-          "https://v.daum.net/v/20260512134258083?sicode=01"
-        ]
+        "sources": []
       },
       "047050": {
         "verdict": "형식",
