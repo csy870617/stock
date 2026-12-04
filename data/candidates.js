@@ -2,8 +2,8 @@
 // groups["<country>|<theme>"] = {defects 편성 결격(state 결격|점검 필요|감시), list 후보(status 검증 통과|보류|검증 대기|근접 후보)}
 // 세션 판정은 data/candidate-notes.json(CLAUDE.md §3-7) — 이 파일을 직접 고치지 않는다.
 window.CANDIDATES = {
- "asOf": "2026-12-03",
- "T": "2026-12-03",
+ "asOf": "2026-12-04",
+ "T": "2026-12-04",
  "screenAsOf": "2026-12-03",
  "screenFresh": true,
  "beta": {
@@ -457,13 +457,7 @@ window.CANDIDATES = {
      "ticker": "030200",
      "name": "KT",
      "state": "감시",
-     "flags": [
-      {
-       "k": "drop",
-       "msg": "5거래일 -4.1%(시장 중앙값 8.2%) 급락 — 원인 확인",
-       "fresh": false
-      }
-     ],
+     "flags": [],
      "note": "5거래일 -4.1% 급락의 원인이 회사 고유 악재인지 시장 요인인지 가려지지 않았다. 배당 하한 2,400원과 자사주 정책 훼손 사건은 확인되지 않아 급락 원인 확인 전까지 감시한다.",
      "judged": "2026-12-03",
      "verdict": "형식",
