@@ -3,7 +3,7 @@
 // 거시 유동성 '게이지 등급'은 판단 영역이라 data/liquidity.js 에서 온디맨드로 남는다.
 window.INDEX_TA = {
  "asOf": "2026-12-04",
- "builtAt": "2026-12-04T09:10:06Z",
+ "builtAt": "2026-12-04T10:28:31Z",
  "note": "기술적 지표는 Yahoo 일봉에서 매일 자동 계산(LLM 토큰 0). 이동평균(SMA·EMA)과 오실레이터(RSI·MACD·스토캐스틱·CCI·Williams %R·ADX·모멘텀)를 종합 투표한 5단계 신호 — 단기=일봉, 중기=주봉, 장기=월봉 3기간.",
  "indices": [
   {
@@ -713,16 +713,16 @@ window.INDEX_TA = {
        "t": "042700",
        "name": "한미반도체",
        "th": "우량",
-       "corr": -0.25,
-       "beta": -2.23
+       "corr": -0.24,
+       "beta": -2.16
       },
       {
        "c": "korea",
        "t": "361610",
        "name": "SK아이이테크놀로지",
        "th": "보유",
-       "corr": -0.21,
-       "beta": -1.22
+       "corr": -0.2,
+       "beta": -1.19
       }
      ],
      "universe": 49
@@ -907,7 +907,7 @@ window.INDEX_TA = {
        "name": "POSCO홀딩스",
        "th": "보유",
        "corr": -0.27,
-       "beta": -1.9
+       "beta": -1.94
       },
       {
        "c": "us",
@@ -1349,7 +1349,7 @@ window.INDEX_TA = {
        "name": "POSCO홀딩스",
        "th": "보유",
        "corr": 0.23,
-       "beta": 0.45
+       "beta": 0.44
       }
      ],
      "neg": [],
