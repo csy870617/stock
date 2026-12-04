@@ -1276,21 +1276,6 @@
       }
     },
     "us|growth": {
-      "NVDA": {
-        "verdict": "형식",
-        "note": "지금 미국 시총 3위라 지수 대표 보호 밖이다. 자산 급증·이익 변동 미달은 AI 초고성장에 따른 현금·자산 증가와 2023년 이익 급증 몫이고, 11/17 3분기(FY27) 매출 1,158억달러(+103%)·4분기 가이던스 상회로 사업은 그대로다. 젠슨 황 사임 뒤 이사회 조사, 11/17 보도된 SEC 공시 조사(회사·SEC 미확인)와 증권 집단소송은 감시 — SEC 정식 조치·10-Q 지연·재무제표 정정이 나오면 실질로 다시 본다.",
-        "asOf": "2026-11-22",
-        "flags": [
-          "theme",
-          "drop",
-          "tpcut",
-          "earn"
-        ],
-        "sources": [
-          "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
-          "https://www.investmentnews.com/equities/embattled-nvidia-faces-sec-probe-as-california-attorney-general-mulls-action/269054"
-        ]
-      },
       "TSM": {
         "verdict": "없음",
         "note": "이번 주 하락은 아시아 반도체 전반의 매도(대만 가권지수 1990년 이후 최악의 한 주, 16nm 이하 칩 수출 규제 강화 우려·AI 투자 둔화 경고)에서 나왔다. 회사 실적 전망 변경은 확인되지 않았고 3분기 사상 최대 이익 논거는 그대로다.",

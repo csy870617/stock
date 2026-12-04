@@ -8,7 +8,7 @@ window.CANDIDATES = {
  "screenFresh": true,
  "beta": {
   "korea": 0.78,
-  "us": 0.9
+  "us": 0.89
  },
  "groups": {
   "korea|core": {
@@ -692,27 +692,6 @@ window.CANDIDATES = {
    "eligible": 70,
    "defects": [
     {
-     "ticker": "NVDA",
-     "name": "NVIDIA",
-     "state": "감시",
-     "flags": [
-      {
-       "k": "theme",
-       "msg": "주제 기준 미달 — 자산 급증(주제 안 상위 10%), 이익 변동 큼(주제 안 상위 10%)",
-       "fresh": false
-      },
-      {
-       "k": "tpcut",
-       "msg": "컨센서스 목표가 14일 새 -15.5% 하향 — 논거 확인",
-       "fresh": false
-      }
-     ],
-     "note": "지금 미국 시총 3위라 지수 대표 보호 밖이다. 자산 급증·이익 변동 미달은 AI 초고성장에 따른 현금·자산 증가와 2023년 이익 급증 몫이고, 11/17 3분기(FY27) 매출 1,158억달러(+103%)·4분기 가이던스 상회로 사업은 그대로다. 젠슨 황 사임 뒤 이사회 조사, 11/17 보도된 SEC 공시 조사(회사·SEC 미확인)와 증권 집단소송은 감시 — SEC 정식 조치·10-Q 지연·재무제표 정정이 나오면 실질로 다시 본다.",
-     "judged": "2026-11-22",
-     "verdict": "형식",
-     "prot": true
-    },
-    {
      "ticker": "META",
      "name": "Meta Platforms",
      "state": "감시",
@@ -1202,13 +1181,6 @@ window.CANDIDATES = {
     ]
    }
   },
-  "us|growth|NVDA": {
-   "scheme": "keys",
-   "theme": {
-    "ex:agTop": "-",
-    "ex:sroaTop": "-"
-   }
-  },
   "us|value|GM": {
    "scheme": "keys",
    "theme": {
@@ -1265,7 +1237,7 @@ window.CANDIDATES = {
  "summary": {
   "review": 0,
   "defect": 0,
-  "watch": 24,
+  "watch": 23,
   "untried": 0,
   "dup": 0,
   "long": 0
