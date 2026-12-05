@@ -940,19 +940,19 @@
     },
     "korea|value": {
       "138040": {
-        "verdict": "형식",
-        "note": "11일 발표한 3분기 지배주주순이익 4,707억원(전년비 -28.1%)이 컨센서스 6,345억원을 하회했다. 화재 투자손익 급감이 원인이나 보험손익(+34.9%)과 증권은 견조했고 50% 환원 방침도 재확인해 4분기 변동성 확인 전까지 감시한다.",
-        "asOf": "2026-11-12",
+        "verdict": "실질",
+        "note": "이익 개선 조건이 걸렸다 — 추정 영업이익 −3.8%, 3분기 영업이익 −39.7%(5199억원). 투자손익 악화로 순이익도 −26.6%라 사업 실적 감소이고 회복 실적은 확인되지 않았다.",
+        "asOf": "2026-12-05",
         "flags": [
-          "drop",
-          "earn"
+          "theme"
         ],
         "by": "ai",
         "sources": [
-          "https://www.fnnews.com/news/202611120946530308",
-          "https://www.insjournal.co.kr/news/articleView.html?idxno=33896",
-          "http://www.srtimes.kr/news/articleView.html?idxno=217401"
-        ]
+          "https://www.fortunekorea.co.kr/news/articleView.html?idxno=54722",
+          "https://biz.sbs.co.kr/article/20000345739",
+          "https://www.asiatoday.co.kr/kn/view.php?key=20261111010004426"
+        ],
+        "since": "2026-12-05"
       },
       "241560": {
         "verdict": "없음",
