@@ -21,13 +21,6 @@ window.STOCK_QUOTES = {
    "close": 149300,
    "closeDate": "2026-12-04"
   },
-  "138040": {
-   "price": 132700,
-   "date": "2026-12-04",
-   "changePct": -1.6,
-   "close": 132700,
-   "closeDate": "2026-12-04"
-  },
   "139130": {
    "price": 16160,
    "date": "2026-12-04",
@@ -672,13 +665,6 @@ window.STOCK_QUOTES = {
    "close": 138.17,
    "closeDate": "2026-12-04"
   },
-  "DXCM": {
-   "price": 72.52,
-   "date": "2026-12-04",
-   "changePct": 1.4,
-   "close": 72.52,
-   "closeDate": "2026-12-04"
-  },
   "ABNB": {
    "price": 180.46,
    "date": "2026-12-04",
@@ -692,6 +678,13 @@ window.STOCK_QUOTES = {
    "changePct": -6.5,
    "close": 321.6,
    "closeDate": "2026-12-04"
+  },
+  "PPL": {
+   "price": 35.82,
+   "date": "2026-12-04",
+   "changePct": 0.2,
+   "close": 35.82,
+   "closeDate": "2026-12-04"
   }
  },
  "indices": {
@@ -702,7 +695,7 @@ window.STOCK_QUOTES = {
    "changePct": -5,
    "close": 5241.55,
    "closeDate": "2026-12-04",
-   "at": "2026-12-05T02:32:13Z"
+   "at": "2026-12-05T09:16:49Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -711,7 +704,7 @@ window.STOCK_QUOTES = {
    "changePct": -1.5,
    "close": 7297.07,
    "closeDate": "2026-12-04",
-   "at": "2026-12-05T02:32:13Z"
+   "at": "2026-12-05T09:16:49Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -720,7 +713,7 @@ window.STOCK_QUOTES = {
    "changePct": -0.1,
    "close": 219.78,
    "closeDate": "2026-12-04",
-   "at": "2026-12-05T02:32:13Z"
+   "at": "2026-12-05T09:16:49Z"
   }
  }
 };

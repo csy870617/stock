@@ -949,21 +949,6 @@
    }
   },
   "korea|value": {
-   "138040": {
-    "verdict": "실질",
-    "note": "이익 개선 조건이 걸렸다 — 추정 영업이익 −3.8%, 3분기 영업이익 −39.7%(5199억원). 투자손익 악화로 순이익도 −26.6%라 사업 실적 감소이고 회복 실적은 확인되지 않았다.",
-    "asOf": "2026-12-05",
-    "flags": [
-     "theme"
-    ],
-    "by": "ai",
-    "sources": [
-     "https://www.fortunekorea.co.kr/news/articleView.html?idxno=54722",
-     "https://biz.sbs.co.kr/article/20000345739",
-     "https://www.asiatoday.co.kr/kn/view.php?key=20261111010004426"
-    ],
-    "since": "2026-12-05"
-   },
    "241560": {
     "verdict": "없음",
     "note": "2026-11-22 스크린에서 EBIT/EV 10.5%·FCF/시총 19.5%로 정체성 조건을 통과해 자료 공백이 풀렸다. 3분기 매출 +16.5%·영업이익 +25.3%, 순현금이다.",

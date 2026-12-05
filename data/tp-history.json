@@ -1407,6 +1407,11 @@
    "korea:103590": 112600,
    "us:AMAT": 551.15,
    "us:NVDA": null
+  },
+  "2026-12-05": {
+   "us:PPL": 40.36,
+   "korea:138040": null,
+   "us:DXCM": null
   }
  },
  "lastRun": "2026-12-05"

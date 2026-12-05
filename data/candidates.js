@@ -262,24 +262,6 @@ window.CANDIDATES = {
    "eligible": 51,
    "defects": [
     {
-     "ticker": "138040",
-     "name": "메리츠금융지주",
-     "state": "결격",
-     "flags": [
-      {
-       "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달: 이익 개선 없음 — 올해 추정 영업이익 −3.8% · 최근 분기 영업이익 전년 대비 −39.7%(둘 중 하나가 증가여야 한다)",
-       "fresh": false
-      }
-     ],
-     "note": "이익 개선 조건이 걸렸다 — 추정 영업이익 −3.8%, 3분기 영업이익 −39.7%(5199억원). 투자손익 악화로 순이익도 −26.6%라 사업 실적 감소이고 회복 실적은 확인되지 않았다.",
-     "judged": "2026-12-05",
-     "verdict": "실질",
-     "by": "ai",
-     "since": "2026-12-05",
-     "age": 0
-    },
-    {
      "ticker": "000270",
      "name": "기아",
      "state": "감시",
@@ -357,11 +339,22 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/domestic/stock/007070/total"
     },
     {
-     "ticker": "012330",
-     "name": "현대모비스",
-     "status": "검증 대기",
-     "why": "EBIT/EV 9.7% · FCF/시총 10.1% · 매출 성장 6.8%",
-     "url": "https://m.stock.naver.com/domestic/stock/012330/total"
+     "ticker": "000990",
+     "name": "DB하이텍",
+     "status": "보류",
+     "note": "3분기 매출 +14%·영업이익 +7%로 개선 중이지만 3년 매출 연평균 −5.8%에 이익 변동이 커 이익 안정성을 보는 저평가 점수와 맞지 않는 경기순환 파운드리다. 3분기 순이익 −75.2%(자회사·외환·투자 손실).",
+     "asOf": "2026-12-05",
+     "why": "EBIT/EV 7.5% · FCF/시총 6.4% · 매출 성장 23.5%",
+     "url": "https://m.stock.naver.com/domestic/stock/000990/total"
+    },
+    {
+     "ticker": "014680",
+     "name": "한솔케미칼",
+     "status": "보류",
+     "note": "FCF/시총이 저평가 문턱에 못 미치고 최근 분기 영업이익이 −0.6%로 정체다. 2분기엔 반도체 소재 수익성 하락·QD 소재 판매 감소로 컨센서스를 밑돌았다.",
+     "asOf": "2026-12-05",
+     "why": "EBIT/EV 6.6% · FCF/시총 5.6% · 매출 성장 13.9%",
+     "url": "https://m.stock.naver.com/domestic/stock/014680/total"
     },
     {
      "ticker": "033780",
@@ -408,13 +401,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/domestic/stock/016360/total"
     },
     {
-     "ticker": "000990",
-     "name": "DB하이텍",
-     "status": "검증 대기",
-     "why": "EBIT/EV 7.5% · FCF/시총 6.4% · 매출 성장 23.5%",
-     "url": "https://m.stock.naver.com/domestic/stock/000990/total"
-    },
-    {
      "ticker": "279570",
      "name": "케이뱅크",
      "status": "검증 대기",
@@ -423,11 +409,13 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/domestic/stock/279570/total"
     },
     {
-     "ticker": "014680",
-     "name": "한솔케미칼",
+     "ticker": "001720",
+     "name": "신영증권",
      "status": "검증 대기",
-     "why": "EBIT/EV 6.6% · FCF/시총 5.6% · 매출 성장 13.9%",
-     "url": "https://m.stock.naver.com/domestic/stock/014680/total"
+     "why": "매출 성장 28.6%",
+     "nofx": 1,
+     "cap": "금융 상한",
+     "url": "https://m.stock.naver.com/domestic/stock/001720/total"
     }
    ]
   },
@@ -1152,15 +1140,6 @@ window.CANDIDATES = {
     ]
    }
   },
-  "korea|value|138040": {
-   "scheme": "keys",
-   "theme": {
-    "id:improve": "2026-12-04"
-   },
-   "vf": {
-    "id:improve": "9ctxdl"
-   }
-  },
   "korea|value|066570": {
    "gone": {
     "theme:gate": [
@@ -1252,9 +1231,9 @@ window.CANDIDATES = {
  },
  "summary": {
   "review": 0,
-  "defect": 1,
+  "defect": 0,
   "watch": 22,
-  "untried": 1,
+  "untried": 0,
   "dup": 0,
   "long": 0
  }
