@@ -9,9 +9,9 @@ window.COVERAGE_STATUS = {
   {
    "key": "techNote",
    "label": "기술 대응",
-   "done": 101,
+   "done": 99,
    "total": 101,
-   "ok": true
+   "ok": false
   },
   {
    "key": "valueNote",
@@ -65,16 +65,16 @@ window.COVERAGE_STATUS = {
   {
    "key": "trend",
    "label": "현재 추세",
-   "done": 98,
-   "total": 98,
-   "ok": true
+   "done": 96,
+   "total": 97,
+   "ok": false
   },
   {
    "key": "defects",
    "label": "결격 점검",
-   "done": 0,
+   "done": 1,
    "total": 1,
-   "ok": false
+   "ok": true
   }
  ],
  "rotation": [
@@ -124,5 +124,5 @@ window.COVERAGE_STATUS = {
  ],
  "ok": false,
  "overdue": [],
- "dataHash": "65ee50e5a95b"
+ "dataHash": "865c116ab4c2"
 };
