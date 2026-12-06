@@ -2,9 +2,9 @@
 // groups["<country>|<theme>"] = {defects 편성 결격(state 결격|점검 필요|감시), list 후보(status 검증 통과|보류|검증 대기|근접 후보)}
 // 세션 판정은 data/candidate-notes.json(CLAUDE.md §3-7) — 이 파일을 직접 고치지 않는다.
 window.CANDIDATES = {
- "asOf": "2026-12-05",
+ "asOf": "2026-12-06",
  "T": "2026-12-04",
- "screenAsOf": "2026-12-05",
+ "screenAsOf": "2026-12-06",
  "screenFresh": true,
  "beta": {
   "korea": 0.78,
@@ -100,6 +100,14 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "3년 평균 ROIC 37.1% · 매출 성장 111.3% · 주식 수 연 -1.8%",
      "url": "https://m.stock.naver.com/domestic/stock/278470/total"
+    },
+    {
+     "ticker": "138040",
+     "name": "메리츠금융지주",
+     "status": "검증 대기",
+     "why": "3년 평균 ROIC 7.4% · 매출 성장 16.3% · 주식 수 연 -8.1%",
+     "cap": "금융 상한",
+     "url": "https://m.stock.naver.com/domestic/stock/138040/total"
     },
     {
      "ticker": "307950",
@@ -409,13 +417,12 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/domestic/stock/279570/total"
     },
     {
-     "ticker": "001720",
-     "name": "신영증권",
+     "ticker": "010140",
+     "name": "삼성중공업",
      "status": "검증 대기",
-     "why": "매출 성장 28.6%",
-     "nofx": 1,
-     "cap": "금융 상한",
-     "url": "https://m.stock.naver.com/domestic/stock/001720/total"
+     "why": "EBIT/EV 5.4% · FCF/시총 9.9% · 매출 성장 7.5%",
+     "cap": "삼성그룹 상한",
+     "url": "https://m.stock.naver.com/domestic/stock/010140/total"
     }
    ]
   },
