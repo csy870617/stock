@@ -38,33 +38,37 @@ window.LIQUIDITY_AUTO = {
  },
  "fed": {
   "asOf": "2026-12-07",
-  "current": 4.07,
+  "current": 3.89,
   "meetings": [
    {
     "date": "2026-12-09",
-    "rate": 4.07,
-    "stepBp": 0,
-    "cumBp": 0,
+    "rate": 4.144,
+    "stepBp": 25.4,
+    "cumBp": 25.4,
     "outcomes": [
      {
-      "n": 0,
-      "p": 100
+      "n": 1,
+      "p": 98
+     },
+     {
+      "n": 2,
+      "p": 2
      }
     ]
    },
    {
     "date": "2027-01-27",
     "rate": 4.31,
-    "stepBp": 24,
-    "cumBp": 24,
+    "stepBp": 16.6,
+    "cumBp": 42,
     "outcomes": [
      {
-      "n": 1,
-      "p": 96
+      "n": 2,
+      "p": 68
      },
      {
-      "n": 0,
-      "p": 4
+      "n": 1,
+      "p": 32
      }
     ]
    },
@@ -72,15 +76,15 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-03-17",
     "rate": 4.487,
     "stepBp": 17.7,
-    "cumBp": 41.7,
+    "cumBp": 59.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 67
+      "p": 61
      },
      {
-      "n": 1,
-      "p": 33
+      "n": 3,
+      "p": 39
      }
     ]
    },
@@ -88,15 +92,15 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-04-28",
     "rate": 4.56,
     "stepBp": 7.3,
-    "cumBp": 49,
+    "cumBp": 67,
     "outcomes": [
      {
-      "n": 2,
-      "p": 96
+      "n": 3,
+      "p": 68
      },
      {
-      "n": 1,
-      "p": 4
+      "n": 2,
+      "p": 32
      }
     ]
    },
@@ -104,15 +108,15 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-06-09",
     "rate": 4.66,
     "stepBp": 10,
-    "cumBp": 59,
+    "cumBp": 77,
     "outcomes": [
      {
-      "n": 2,
-      "p": 64
+      "n": 3,
+      "p": 92
      },
      {
-      "n": 3,
-      "p": 36
+      "n": 4,
+      "p": 8
      }
     ]
    },
@@ -120,15 +124,15 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-07-28",
     "rate": 4.685,
     "stepBp": 2.5,
-    "cumBp": 61.5,
+    "cumBp": 79.5,
     "outcomes": [
      {
-      "n": 2,
-      "p": 54
+      "n": 3,
+      "p": 82
      },
      {
-      "n": 3,
-      "p": 46
+      "n": 4,
+      "p": 18
      }
     ]
    },
@@ -136,15 +140,15 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-09-15",
     "rate": 4.705,
     "stepBp": 2,
-    "cumBp": 63.5,
+    "cumBp": 81.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 54
+      "p": 74
      },
      {
-      "n": 2,
-      "p": 46
+      "n": 4,
+      "p": 26
      }
     ]
    }

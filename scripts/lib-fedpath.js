@@ -22,6 +22,19 @@ const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 function addMonth(s, k) { const [y, m] = s.split("-").map(Number); const d = new Date(Date.UTC(y, m - 1 + k, 1)); return d.toISOString().slice(0, 7); }
 function symOf(s) { const [y, m] = s.split("-").map(Number); return "ZQ" + MCODE[m - 1] + String(y).slice(2) + ".CBT"; }
 
+// 실효 연방기금금리(FRED DFF, 하루 늦음) — 앞 달 월물이 만기로 사라졌고 이번 달·다음 달 모두 회의가 있을 때 '회의 전 금리'로 쓴다.
+// 2026-12-07: 11월물이 야후에서 사라진 뒤 12월 평균(12/9 인상분 포함)을 회의 전 금리로 잡아 다시 '동결 100%'가 됐다(FedWatch 인상 95%).
+function effr() {
+  return new Promise((resolve) => {
+    require("child_process").execFile("curl", ["-s", "--max-time", "40", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF"], { maxBuffer: 16 * 1024 * 1024 }, (err, out) => {
+      if (err || !out || String(out).indexOf("observation_date") !== 0) return resolve(null);
+      const rows = String(out).trim().split("\n").slice(1).map((l) => l.split(",")).filter((r) => isFinite(parseFloat(r[1])));
+      const last = rows[rows.length - 1];
+      resolve(last ? { rate: parseFloat(last[1]), date: last[0] } : null);
+    });
+  });
+}
+
 async function lastClose(sym) {
   for (let i = 0; i < 3; i++) {
     const ctrl = new AbortController();
@@ -78,7 +91,7 @@ async function fedPath(today) {
       const prev = addMonth(m, -1);
       if (!meetIn(prev) && avg(prev) != null) rPre = avg(prev);
       else if (!meetIn(next) && aNext != null) rPre = (a * N - post * aNext) / pre;
-      else rPre = a;
+      else { const e = await effr(); rPre = e && Math.abs(e.rate - a) < 1 ? e.rate : a; }
       current = rPre;
     }
     let rPost;
