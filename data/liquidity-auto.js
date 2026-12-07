@@ -42,88 +42,88 @@ window.LIQUIDITY_AUTO = {
   "meetings": [
    {
     "date": "2026-12-09",
-    "rate": 4.144,
-    "stepBp": 25.4,
-    "cumBp": 25.4,
+    "rate": 4.147,
+    "stepBp": 25.7,
+    "cumBp": 25.7,
     "outcomes": [
      {
       "n": 1,
-      "p": 98
+      "p": 97
      },
      {
       "n": 2,
-      "p": 2
+      "p": 3
      }
     ]
    },
    {
     "date": "2027-01-27",
-    "rate": 4.31,
-    "stepBp": 16.6,
-    "cumBp": 42,
+    "rate": 4.315,
+    "stepBp": 16.8,
+    "cumBp": 42.5,
     "outcomes": [
      {
       "n": 2,
-      "p": 68
+      "p": 70
      },
      {
       "n": 1,
-      "p": 32
+      "p": 30
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.487,
-    "stepBp": 17.7,
-    "cumBp": 59.7,
+    "rate": 4.503,
+    "stepBp": 18.8,
+    "cumBp": 61.3,
     "outcomes": [
      {
       "n": 2,
-      "p": 61
+      "p": 55
      },
      {
       "n": 3,
-      "p": 39
+      "p": 45
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.56,
-    "stepBp": 7.3,
-    "cumBp": 67,
+    "rate": 4.57,
+    "stepBp": 6.7,
+    "cumBp": 68,
     "outcomes": [
      {
       "n": 3,
-      "p": 68
+      "p": 72
      },
      {
       "n": 2,
-      "p": 32
+      "p": 28
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.66,
+    "rate": 4.67,
     "stepBp": 10,
-    "cumBp": 77,
+    "cumBp": 78,
     "outcomes": [
      {
       "n": 3,
-      "p": 92
+      "p": 88
      },
      {
       "n": 4,
-      "p": 8
+      "p": 12
      }
     ]
    },
    {
     "date": "2027-07-28",
     "rate": 4.685,
-    "stepBp": 2.5,
+    "stepBp": 1.5,
     "cumBp": 79.5,
     "outcomes": [
      {
@@ -138,17 +138,17 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-09-15",
-    "rate": 4.705,
-    "stepBp": 2,
-    "cumBp": 81.5,
+    "rate": 4.695,
+    "stepBp": 1,
+    "cumBp": 80.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 74
+      "p": 78
      },
      {
       "n": 4,
-      "p": 26
+      "p": 22
      }
     ]
    }

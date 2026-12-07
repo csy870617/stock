@@ -2,43 +2,49 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-05T02:36:47.876Z",
+  "at": "2026-12-07T20:12:55.809Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
-  "pending": 1,
-  "judged": 1,
+  "pending": 2,
+  "judged": 2,
   "items": [
    {
-    "g": "korea|value",
-    "t": "138040",
-    "name": "메리츠금융지주",
-    "verdict": "실질"
+    "g": "korea|growth",
+    "t": "095340",
+    "name": "ISC",
+    "verdict": "형식"
+   },
+   {
+    "g": "us|dividend",
+    "t": "MDT",
+    "name": "메드트로닉",
+    "verdict": "형식"
    }
   ],
   "usage": {
-   "calls": 3,
-   "input": 34239,
-   "output": 1812,
+   "calls": 4,
+   "input": 64659,
+   "output": 2937,
    "cacheRead": 0,
-   "searches": 3,
-   "usd": 0.087
+   "searches": 6,
+   "usd": 0.159
   }
  },
  "news": {
-  "at": "2026-12-05T02:41:11.476Z",
+  "at": "2026-12-07T20:15:01.915Z",
   "model": "claude-haiku-5-5",
   "ok": true,
-  "stocks": 98,
-  "fetched": 98,
-  "called": 82,
-  "lines": 78,
+  "stocks": 96,
+  "fetched": 96,
+  "called": 86,
+  "lines": 64,
   "usage": {
-   "calls": 82,
-   "input": 126384,
-   "output": 5759,
+   "calls": 86,
+   "input": 125874,
+   "output": 5656,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.016
+   "usd": 0.015
   }
  },
  "daily": {
@@ -51,38 +57,38 @@ window.AI_STATUS = {
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-05T02:41:11.340Z",
+   "at": "2026-12-07T20:15:01.813Z",
    "basis": {
-    "kr": "2026-12-04",
+    "kr": "2026-12-07",
     "us": "2026-12-04"
    },
    "items": {
     "market": {
-     "sig": "12/04 OpenAI 매출 정체 보도와 엔비디아 분기보고서 제출 지연이#11my8rz",
+     "sig": "AI 수익성 우려가 이어져 12/07 한국 증시는 반도체 대형주 중심으로#12pmdfs",
      "basis": {
-      "kr": "2026-12-04",
+      "kr": "2026-12-07",
       "us": "2026-12-04"
      }
     },
     "liquidity": {
-     "sig": "미국은 돈의 흐름이 5년 하위 17%에 FOMC 인상 기대가 겹치고, 한#iwm6qu",
+     "sig": "미국은 돈의 흐름이 5년 하위 17%이고 12/9 FOMC 인상이 거의 #muv84c",
      "basis": {
-      "kr": "2026-12-04",
+      "kr": "2026-12-07",
       "us": "2026-12-04"
      }
     },
     "indexNotes": {
-     "sig": "하락세 — 일봉 구름 아래·전환선<기준선이고 머리위 매물 79%, 거래가#l5zap5",
+     "sig": "하락세 — 일봉 구름 아래·전환선<기준선이고 머리위 매물 79%, 거래가#1eyey5t",
      "basis": {
-      "kr": "2026-12-04",
+      "kr": "2026-12-07",
       "us": "2026-12-04"
      }
     },
     "topPicks": {
-     "sig": "증권사 예상 이익 성장 +17.9%와 1~3분기 누적 보험손익 +9.8%#1cadsla",
+     "sig": "증권사 예상 이익 성장 +17.9%와 1~3분기 누적 보험손익 +9.8%#yvmqje",
      "basis": {
-      "kr": "2026-12-04",
-      "us": "2026-12-03"
+      "kr": "2026-12-07",
+      "us": "2026-12-04"
      }
     }
    }
@@ -111,6 +117,8 @@ window.AI_STATUS = {
    "searches": 6,
    "usd": 1.56
   },
-  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes"
+  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes",
+  "checkedAt": "2026-12-07T20:15:01.813Z",
+  "skipped": "오늘(2026-12-07) 몫이 이미 최신 — 루틴 세션이 작성"
  }
 };

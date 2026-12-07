@@ -4,7 +4,7 @@
 window.CANDIDATES = {
  "asOf": "2026-12-07",
  "T": "2026-12-07",
- "screenAsOf": "2026-12-06",
+ "screenAsOf": "2026-12-07",
  "screenFresh": true,
  "beta": {
   "korea": 0.78,
@@ -18,7 +18,13 @@ window.CANDIDATES = {
      "ticker": "207940",
      "name": "삼성바이오로직스",
      "state": "감시",
-     "flags": [],
+     "flags": [
+      {
+       "k": "trend",
+       "msg": "추세 붕괴(단·중·장기 모두 매도 이하)",
+       "fresh": false
+      }
+     ],
      "note": "추세 붕괴는 코스피 급락(시장 심리 극도의 공포) 속 업종 동반 하락이 겹친 것이다. 3분기 연결 매출 1조4,903억원(+19%)·영업이익 6,401억원(+1%)으로 역성장이 아니고 회사는 연간 매출 성장 전망을 20%로 올렸다 — 5월 파업 여파로 이익률은 낮아졌다. 유상증자(약 4.9%)와 노조 쟁의는 감시한다.",
      "judged": "2026-11-18",
      "verdict": "형식"
@@ -30,7 +36,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 74위 — 상위 60 안이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 75위 — 상위 60 안이어야 한다",
        "fresh": false
       }
      ],
@@ -67,7 +73,7 @@ window.CANDIDATES = {
      "note": "우량 수익성·시총 순위(59위) 충족. 시장 민감도가 매우 낮아(일간 β 0.15) 밴드 하단의 한국 편성 β 를 밴드 밖으로 낮춰 지금은 편입 불가.",
      "asOf": "2026-11-17",
      "why": "3년 평균 ROIC 19.5% · 매출 성장 36.1% · 주식 수 연 0%",
-     "near": "정체성 조건 미달: 시총 순위 66위 — 상위 60 안이어야 한다",
+     "near": "정체성 조건 미달: 시총 순위 65위 — 상위 60 안이어야 한다",
      "url": "https://m.stock.naver.com/domestic/stock/003230/total"
     },
     {
@@ -125,14 +131,14 @@ window.CANDIDATES = {
      "name": "한국금융지주",
      "status": "근접 후보",
      "why": "3년 평균 ROIC 2.2% · 매출 성장 6.1% · 주식 수 연 0%",
-     "near": "정체성 조건 미달: 시총 순위 72위 — 상위 60 안이어야 한다",
+     "near": "정체성 조건 미달: 시총 순위 73위 — 상위 60 안이어야 한다",
      "cap": "금융 상한",
      "url": "https://m.stock.naver.com/domestic/stock/071050/total"
     }
    ]
   },
   "korea|growth": {
-   "eligible": 43,
+   "eligible": 42,
    "defects": [
     {
      "ticker": "012450",
@@ -149,14 +155,20 @@ window.CANDIDATES = {
      "state": "감시",
      "flags": [
       {
+       "k": "theme",
+       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 156위 — 상위 150 안이어야 한다",
+       "fresh": false
+      },
+      {
        "k": "drop",
        "msg": "5거래일 -14.5%(시장 중앙값 2%) 급락 — 원인 확인",
        "fresh": false
       }
      ],
-     "note": "12/04 OpenAI 매출 둔화 보도로 AI 수익성 우려가 번지며 코스닥 반도체 소부장이 함께 급락한 구간의 하락이다(그날 코스닥 매도 사이드카). 실적 경고·수주 취소·대주주 매도·자금 조달 같은 회사 고유 악재와 올해 실적 전망 변경 보도는 없고, 3분기 매출 +11%·영업이익 +25%로 성장은 이어졌다.",
+     "note": "시총 순위가 상위 150 밖(156위)으로 밀렸다 — 12/04 코스닥 반도체 소부장 동반 급락에 따른 경계 이탈이고, 3분기 매출 +11%·영업이익 +25%로 사업은 이어졌다.",
      "judged": "2026-12-07",
-     "verdict": "형식"
+     "verdict": "형식",
+     "by": "ai"
     }
    ],
    "list": [
@@ -167,7 +179,7 @@ window.CANDIDATES = {
      "note": "3년 매출 연평균 음수로 성장 지속성 미달, 3분기 실적·컨센서스 2곳 미확인.",
      "asOf": "2026-11-05",
      "why": "3년 매출 연평균 -0.3% · FCF 마진 9.4% · 3년 평균 ROIC 11.9%",
-     "near": "정체성 조건 미달: 시총 순위 151위 — 상위 150 안이어야 한다",
+     "near": "정체성 조건 미달: 시총 순위 159위 — 상위 150 안이어야 한다",
      "url": "https://m.stock.naver.com/domestic/stock/319660/total"
     },
     {
@@ -286,7 +298,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 252위 — 상위 200 안이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 247위 — 상위 200 안이어야 한다",
        "fresh": false
       }
      ],
@@ -301,7 +313,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.7% · FCF/시총 0.6% — 둘 중 하나가 문턱(6.2% · 6.4%) 이상이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.6% · FCF/시총 0.5% — 둘 중 하나가 문턱(6.2% · 6.8%) 이상이어야 한다",
        "fresh": false
       }
      ],
@@ -317,7 +329,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 4.9% · FCF/시총 4.8% — 둘 중 하나가 문턱(6.2% · 6.4%) 이상이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 4.5% · FCF/시총 4.3% — 둘 중 하나가 문턱(6.2% · 6.8%) 이상이어야 한다",
        "fresh": false
       }
      ],
@@ -333,7 +345,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "3분기 연결 매출·영업이익 증가는 재확인했지만 컨센서스 목표가가 날짜 지난 집계 두 곳뿐이고 증권사 리포트를 특정하지 못했다.",
      "asOf": "2026-11-20",
-     "why": "EBIT/EV 14.4% · FCF/시총 25.1% · 매출 성장 8.5%",
+     "why": "EBIT/EV 14% · FCF/시총 24.3% · 매출 성장 8.5%",
      "url": "https://m.stock.naver.com/domestic/stock/002790/total"
     },
     {
@@ -342,8 +354,8 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "편의점·슈퍼·홈쇼핑 개선으로 상반기 영업이익이 늘었지만 작년 3분기 높은 기저를 넘는지 3분기 실적 확인이 필요하다.",
      "asOf": "2026-11-04",
-     "why": "EBIT/EV 6.7% · FCF/시총 40.6% · 매출 성장 3.3%",
-     "near": "정체성 조건 미달: 시총 순위 217위 — 상위 200 안이어야 한다",
+     "why": "EBIT/EV 6.6% · FCF/시총 39.2% · 매출 성장 3.3%",
+     "near": "정체성 조건 미달: 시총 순위 205위 — 상위 200 안이어야 한다",
      "url": "https://m.stock.naver.com/domestic/stock/007070/total"
     },
     {
@@ -352,7 +364,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "3분기 매출 +14%·영업이익 +7%로 개선 중이지만 3년 매출 연평균 −5.8%에 이익 변동이 커 이익 안정성을 보는 저평가 점수와 맞지 않는 경기순환 파운드리다. 3분기 순이익 −75.2%(자회사·외환·투자 손실).",
      "asOf": "2026-12-05",
-     "why": "EBIT/EV 7.5% · FCF/시총 6.4% · 매출 성장 23.5%",
+     "why": "EBIT/EV 7.6% · FCF/시총 6.4% · 매출 성장 23.5%",
      "url": "https://m.stock.naver.com/domestic/stock/000990/total"
     },
     {
@@ -375,22 +387,15 @@ window.CANDIDATES = {
      "ticker": "181710",
      "name": "NHN",
      "status": "검증 대기",
-     "why": "EBIT/EV 5.6% · FCF/시총 15.1% · 매출 성장 2.4%",
+     "why": "EBIT/EV 5.7% · FCF/시총 15.5% · 매출 성장 2.4%",
      "url": "https://m.stock.naver.com/domestic/stock/181710/total"
     },
     {
      "ticker": "021240",
      "name": "코웨이",
      "status": "검증 대기",
-     "why": "EBIT/EV 9.6% · FCF/시총 -2.7% · 매출 성장 15.2%",
+     "why": "EBIT/EV 9.4% · FCF/시총 -2.6% · 매출 성장 15.2%",
      "url": "https://m.stock.naver.com/domestic/stock/021240/total"
-    },
-    {
-     "ticker": "006260",
-     "name": "LS",
-     "status": "검증 대기",
-     "why": "EBIT/EV 6.3% · FCF/시총 -13.9% · 매출 성장 15.7%",
-     "url": "https://m.stock.naver.com/domestic/stock/006260/total"
     },
     {
      "ticker": "024110",
@@ -404,7 +409,7 @@ window.CANDIDATES = {
      "ticker": "016360",
      "name": "삼성증권",
      "status": "검증 대기",
-     "why": "EBIT/EV 7.1% · 매출 성장 10.5%",
+     "why": "EBIT/EV 7% · 매출 성장 10.5%",
      "cap": "삼성그룹 상한·금융 상한",
      "url": "https://m.stock.naver.com/domestic/stock/016360/total"
     },
@@ -423,11 +428,18 @@ window.CANDIDATES = {
      "why": "EBIT/EV 5.4% · FCF/시총 9.9% · 매출 성장 7.5%",
      "cap": "삼성그룹 상한",
      "url": "https://m.stock.naver.com/domestic/stock/010140/total"
+    },
+    {
+     "ticker": "383220",
+     "name": "F&F",
+     "status": "검증 대기",
+     "why": "EBIT/EV 16.3% · FCF/시총 13.3% · 매출 성장 2%",
+     "url": "https://m.stock.naver.com/domestic/stock/383220/total"
     }
    ]
   },
   "korea|dividend": {
-   "eligible": 36,
+   "eligible": 39,
    "defects": [
     {
      "ticker": "029780",
@@ -492,7 +504,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "금융(편중 유지), 컨센서스 2곳 교차확인 실패.",
      "asOf": "2026-11-05",
-     "why": "배당 비감소 3년 · 배당성향 31.3% · 배당 4.7%",
+     "why": "배당 비감소 3년 · 배당성향 31.3% · 배당 4.9%",
      "cap": "금융 상한",
      "url": "https://m.stock.naver.com/domestic/stock/003690/total"
     },
@@ -502,7 +514,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "금융 업종 상한에 걸리고 목표가를 내는 증권사 1곳뿐인 블로커 유지.",
      "asOf": "2026-10-23",
-     "why": "배당 비감소 1년 · 배당성향 74.5% · 배당 9.9%",
+     "why": "배당 비감소 1년 · 배당성향 74.5% · 배당 10.3%",
      "cap": "금융 상한",
      "url": "https://m.stock.naver.com/domestic/stock/031210/total"
     },
@@ -512,7 +524,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "삼성그룹 계열이라 삼성그룹 상한 5 초과를 해소하지 못하고 2026E 영업이익 감익 추정 블로커 유지.",
      "asOf": "2026-10-23",
-     "why": "배당 비감소 2년 · 배당성향 60% · 배당 6.3%",
+     "why": "배당 비감소 2년 · 배당성향 60% · 배당 6.4%",
      "url": "https://m.stock.naver.com/domestic/stock/030000/total"
     },
     {
@@ -539,7 +551,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "2분기 영업손실로 이익 안정성이 배당 주제에 못 미치고 3분기 실적 발표 전.",
      "asOf": "2026-11-07",
-     "why": "배당 비감소 4년 · 배당성향 34.5% · 배당 4.2%",
+     "why": "배당 비감소 4년 · 배당성향 34.5% · 배당 4.3%",
      "url": "https://m.stock.naver.com/domestic/stock/018670/total"
     },
     {
@@ -548,7 +560,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "배당 증액·최소 배당 계획은 확인했지만 지주사 목표가를 내는 최근 리포트가 네이버 집계 외에 없다.",
      "asOf": "2026-11-07",
-     "why": "배당 비감소 4년 · 배당성향 54.7% · 배당 7.6%",
+     "why": "배당 비감소 4년 · 배당성향 54.7% · 배당 7.4%",
      "url": "https://m.stock.naver.com/domestic/stock/001800/total"
     },
     {
@@ -557,7 +569,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "분기배당 유지와 연간 최소 배당 정책은 지켜지고 있지만 3분기에 연간 판매·영업이익률 목표를 낮췄고 1~3분기 누적 영업이익이 줄어 이익 안정성 확인이 더 필요하다.",
      "asOf": "2026-11-04",
-     "why": "배당 비감소 0년 · 배당성향 27.7% · 배당 3.6%",
+     "why": "배당 비감소 0년 · 배당성향 27.7% · 배당 3.7%",
      "url": "https://m.stock.naver.com/domestic/stock/005380/total"
     },
     {
@@ -575,17 +587,16 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/domestic/stock/021240/total"
     },
     {
-     "ticker": "024110",
-     "name": "기업은행",
+     "ticker": "271560",
+     "name": "오리온",
      "status": "검증 대기",
-     "why": "배당 비감소 0년 · 배당성향 30.8% · 배당 6.6%",
-     "cap": "금융 상한",
-     "url": "https://m.stock.naver.com/domestic/stock/024110/total"
+     "why": "배당 비감소 4년 · 배당성향 36.2% · 배당 4.6%",
+     "url": "https://m.stock.naver.com/domestic/stock/271560/total"
     }
    ]
   },
   "us|core": {
-   "eligible": 58,
+   "eligible": 59,
    "defects": [
     {
      "ticker": "GOOGL",
@@ -614,6 +625,7 @@ window.CANDIDATES = {
      "note": "3분기 데이터센터 수요로 사상 최대 실적이지만 3년 평균 ROIC 자료가 없어 우량 정체성을 판정할 수 없고 시총 순위가 상위 120 경계다. 성장 주제에 더 맞다.",
      "asOf": "2026-11-15",
      "why": "매출 성장 10.3% · 주식 수 연 -2.1%",
+     "near": "정체성 조건 미달: 시총 순위 129위 — 상위 120 안이어야 한다",
      "url": "https://m.stock.naver.com/worldstock/stock/ETN/total"
     },
     {
@@ -647,6 +659,13 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/DELL.K/total"
     },
     {
+     "ticker": "MO",
+     "name": "Altria",
+     "status": "검증 대기",
+     "why": "3년 평균 ROIC 45.3% · 매출 성장 -3.1% · 주식 수 연 -2%",
+     "url": "https://m.stock.naver.com/worldstock/stock/MO/total"
+    },
+    {
      "ticker": "XOM",
      "name": "Exxonmobil",
      "status": "검증 대기",
@@ -675,13 +694,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/COP/total"
     },
     {
-     "ticker": "CAT",
-     "name": "Caterpillar",
-     "status": "검증 대기",
-     "why": "3년 평균 ROIC 21.5% · 매출 성장 4.3% · 주식 수 연 -3.5%",
-     "url": "https://m.stock.naver.com/worldstock/stock/CAT/total"
-    },
-    {
      "ticker": "HD",
      "name": "The Home Depot",
      "status": "검증 대기",
@@ -691,7 +703,7 @@ window.CANDIDATES = {
    ]
   },
   "us|growth": {
-   "eligible": 70,
+   "eligible": 69,
    "defects": [
     {
      "ticker": "META",
@@ -731,18 +743,18 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/SCCO.K/total"
     },
     {
-     "ticker": "TT",
-     "name": "Trane Technologies",
-     "status": "검증 대기",
-     "why": "3년 매출 연평균 10.1% · FCF 마진 13.2% · 3년 평균 ROIC 24.6%",
-     "url": "https://m.stock.naver.com/worldstock/stock/TT/total"
-    },
-    {
      "ticker": "AMD",
      "name": "Advanced Micro Devices",
      "status": "검증 대기",
      "why": "3년 매출 연평균 13.6% · FCF 마진 19.4% · 3년 평균 ROIC 2.8%",
      "url": "https://m.stock.naver.com/worldstock/stock/AMD.O/total"
+    },
+    {
+     "ticker": "TT",
+     "name": "Trane Technologies",
+     "status": "검증 대기",
+     "why": "3년 매출 연평균 10.1% · FCF 마진 13.2% · 3년 평균 ROIC 24.6%",
+     "url": "https://m.stock.naver.com/worldstock/stock/TT/total"
     },
     {
      "ticker": "GEV",
@@ -796,7 +808,7 @@ window.CANDIDATES = {
    ]
   },
   "us|value": {
-   "eligible": 78,
+   "eligible": 80,
    "defects": [
     {
      "ticker": "GM",
@@ -836,18 +848,24 @@ window.CANDIDATES = {
      "status": "검증 통과",
      "note": "1분기(FY27) 매출 30% 증가(추가 1주 제외 26%)·비GAAP EPS 66% 증가, 연간 매출·EPS 가이던스 상향. 하반기 성장 둔화 전망과 잉여현금흐름 감소·매출총이익률 하락이 리스크다.",
      "asOf": "2026-11-04",
-     "why": "EBIT/EV 5% · FCF/시총 5.5% · 매출 성장 5.4%",
-     "near": "정체성 조건 미달: 시총 순위 422위 — 상위 400 안이어야 한다",
+     "why": "EBIT/EV 5.1% · FCF/시총 5.6% · 매출 성장 5.4%",
+     "near": "정체성 조건 미달: 시총 순위 418위 — 상위 400 안이어야 한다",
      "url": "https://m.stock.naver.com/worldstock/stock/NTAP.O/total"
     },
     {
      "ticker": "KR",
-     "name": "Kroger",
+     "name": "Kroger Company (The)",
      "status": "보류",
      "note": "2분기 조정 EPS 5% 증가·연간 EPS 가이던스 유지. 동일점 매출 증가가 거의 멈춰 연간 동일점 매출 가이던스를 낮췄다 — 다음 분기 동일점 매출 회복 확인 필요.",
      "asOf": "2026-11-04",
-     "why": "EBIT/EV 3.5% · FCF/시총 8.4% · 매출 성장 0.4%",
-     "url": "https://m.stock.naver.com/worldstock/stock/KR/total"
+     "url": "https://finance.yahoo.com/quote/KR"
+    },
+    {
+     "ticker": "DELL",
+     "name": "Dell Technologies",
+     "status": "검증 대기",
+     "why": "EBIT/EV 3.5% · FCF/시총 4.1% · 매출 성장 18.8%",
+     "url": "https://m.stock.naver.com/worldstock/stock/DELL.K/total"
     },
     {
      "ticker": "WFC",
@@ -855,6 +873,13 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "매출 성장 -3.8%",
      "url": "https://m.stock.naver.com/worldstock/stock/WFC/total"
+    },
+    {
+     "ticker": "ROST",
+     "name": "Ross Stores",
+     "status": "검증 대기",
+     "why": "EBIT/EV 4.5% · FCF/시총 3.5% · 매출 성장 7.7%",
+     "url": "https://m.stock.naver.com/worldstock/stock/ROST.O/total"
     },
     {
      "ticker": "JPM",
@@ -867,14 +892,28 @@ window.CANDIDATES = {
      "ticker": "AZO",
      "name": "AutoZone",
      "status": "검증 대기",
-     "why": "EBIT/EV 6.1% · FCF/시총 3.5% · 매출 성장 2.4%",
+     "why": "EBIT/EV 6% · FCF/시총 3.5% · 매출 성장 2.4%",
      "url": "https://m.stock.naver.com/worldstock/stock/AZO/total"
+    },
+    {
+     "ticker": "BNY",
+     "name": "Bank of New York Mellon",
+     "status": "검증 대기",
+     "why": "FCF/시총 5.4% · 매출 성장 7.8%",
+     "url": "https://m.stock.naver.com/worldstock/stock/BNY/total"
+    },
+    {
+     "ticker": "ADSK",
+     "name": "Autodesk",
+     "status": "검증 대기",
+     "why": "EBIT/EV 3.2% · FCF/시총 4.9% · 매출 성장 17.5%",
+     "url": "https://m.stock.naver.com/worldstock/stock/ADSK.O/total"
     },
     {
      "ticker": "XYZ",
      "name": "Block",
      "status": "검증 대기",
-     "why": "EBIT/EV 3.5% · FCF/시총 5.2% · 매출 성장 0.3%",
+     "why": "EBIT/EV 3.5% · FCF/시총 5.1% · 매출 성장 0.3%",
      "url": "https://m.stock.naver.com/worldstock/stock/XYZ/total"
     },
     {
@@ -890,34 +929,6 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "매출 성장 -1.7%",
      "url": "https://m.stock.naver.com/worldstock/stock/AIG/total"
-    },
-    {
-     "ticker": "ADSK",
-     "name": "Autodesk",
-     "status": "검증 대기",
-     "why": "EBIT/EV 3.1% · FCF/시총 4.8% · 매출 성장 17.5%",
-     "url": "https://m.stock.naver.com/worldstock/stock/ADSK.O/total"
-    },
-    {
-     "ticker": "BNY",
-     "name": "Bank of New York Mellon",
-     "status": "검증 대기",
-     "why": "FCF/시총 5.3% · 매출 성장 7.8%",
-     "url": "https://m.stock.naver.com/worldstock/stock/BNY/total"
-    },
-    {
-     "ticker": "SCHW",
-     "name": "The Charles Schwab",
-     "status": "검증 대기",
-     "why": "FCF/시총 5.6% · 매출 성장 22%",
-     "url": "https://m.stock.naver.com/worldstock/stock/SCHW.K/total"
-    },
-    {
-     "ticker": "SYY",
-     "name": "Sysco",
-     "status": "검증 대기",
-     "why": "EBIT/EV 5.8% · FCF/시총 4.7% · 매출 성장 3.9%",
-     "url": "https://m.stock.naver.com/worldstock/stock/SYY/total"
     }
    ]
   },
@@ -953,6 +964,22 @@ window.CANDIDATES = {
      "note": "배당수익률 1.9% — 하한 2.5% 미달은 주가 상승 몫이다. 2026-04 분기 배당을 1.30→1.34달러로 올려 64년 연속 증액했고 배당성향은 약 50%다. 하한 회복엔 주가가 약 25% 내려야 해 형식 상태가 길어질 수 있다.",
      "judged": "2026-11-15",
      "verdict": "형식"
+    },
+    {
+     "ticker": "MDT",
+     "name": "메드트로닉",
+     "state": "감시",
+     "flags": [
+      {
+       "k": "theme",
+       "msg": "주제 기준 미달 — 정체성 조건 미달: 배당성향 109.1% — 100% 이하여야 한다",
+       "fresh": false
+      }
+     ],
+     "note": "배당성향이 100% 이하 조건을 넘어 109.1%로 올랐다 — 10월 15일 MiniMed 분리의 회계 효과로 GAAP 이익이 왜곡된 것이고, 조정 EPS 가이던스는 유지했다.",
+     "judged": "2026-12-07",
+     "verdict": "형식",
+     "by": "ai"
     },
     {
      "ticker": "MTB",
@@ -1012,15 +1039,8 @@ window.CANDIDATES = {
      "ticker": "WMB",
      "name": "The Williams Companies",
      "status": "검증 대기",
-     "why": "배당 비감소 10년 · 배당성향 93.3% · 배당 2.8%",
+     "why": "배당 비감소 10년 · 배당성향 93.3% · 배당 2.9%",
      "url": "https://m.stock.naver.com/worldstock/stock/WMB/total"
-    },
-    {
-     "ticker": "AIG",
-     "name": "American International",
-     "status": "검증 대기",
-     "why": "배당 비감소 10년 · 배당성향 31.5% · 배당 2.5%",
-     "url": "https://m.stock.naver.com/worldstock/stock/AIG/total"
     },
     {
      "ticker": "UNH",
@@ -1037,11 +1057,25 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/TFC/total"
     },
     {
-     "ticker": "AEE",
-     "name": "Ameren",
+     "ticker": "KDP",
+     "name": "Keurig Dr Pepper",
      "status": "검증 대기",
-     "why": "배당 비감소 10년 · 배당성향 52.7% · 배당 2.6%",
-     "url": "https://m.stock.naver.com/worldstock/stock/AEE/total"
+     "why": "배당 비감소 6년 · 배당성향 60.1% · 배당 2.6%",
+     "url": "https://m.stock.naver.com/worldstock/stock/KDP.O/total"
+    },
+    {
+     "ticker": "TM",
+     "name": "TOYOTA MOTOR CORPORATION",
+     "status": "검증 대기",
+     "why": "배당성향 74.1% · 배당 2.9%",
+     "url": "https://m.stock.naver.com/worldstock/stock/TM/total"
+    },
+    {
+     "ticker": "AEP",
+     "name": "American Electric Power",
+     "status": "검증 대기",
+     "why": "배당 비감소 9년 · 배당성향 56.1% · 배당 3%",
+     "url": "https://m.stock.naver.com/worldstock/stock/AEP.O/total"
     },
     {
      "ticker": "VALE",
@@ -1051,25 +1085,18 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/VALE.K/total"
     },
     {
-     "ticker": "TM",
-     "name": "TOYOTA MOTOR CORPORATION",
-     "status": "검증 대기",
-     "why": "배당성향 74.1% · 배당 3%",
-     "url": "https://m.stock.naver.com/worldstock/stock/TM/total"
-    },
-    {
      "ticker": "SYY",
      "name": "Sysco",
      "status": "검증 대기",
-     "why": "배당 비감소 9년 · 배당성향 59% · 배당 2.7%",
+     "why": "배당 비감소 9년 · 배당성향 59% · 배당 2.6%",
      "url": "https://m.stock.naver.com/worldstock/stock/SYY/total"
     },
     {
-     "ticker": "AEP",
-     "name": "American Electric Power",
+     "ticker": "PEP",
+     "name": "PepsiCo",
      "status": "검증 대기",
-     "why": "배당 비감소 9년 · 배당성향 56.1% · 배당 3%",
-     "url": "https://m.stock.naver.com/worldstock/stock/AEP.O/total"
+     "why": "배당 비감소 9년 · 배당성향 92.7% · 배당 4.3%",
+     "url": "https://m.stock.naver.com/worldstock/stock/PEP.O/total"
     }
    ]
   }
@@ -1082,14 +1109,8 @@ window.CANDIDATES = {
    }
   },
   "korea|core|207940": {
-   "gone": {
-    "trend": [
-     "2026-11-18",
-     "2026-12-04",
-     "",
-     0
-    ]
-   }
+   "trend": "2026-11-18",
+   "tvf": ""
   },
   "korea|core|064400": {
    "scheme": "keys",
@@ -1113,6 +1134,15 @@ window.CANDIDATES = {
      "",
      0
     ]
+   }
+  },
+  "korea|growth|095340": {
+   "scheme": "keys",
+   "theme": {
+    "id:rank": "2026-12-07"
+   },
+   "vf": {
+    "id:rank": "hvy1pp"
    }
   },
   "korea|value|000270": {
@@ -1195,6 +1225,15 @@ window.CANDIDATES = {
     "id:divY": "-"
    }
   },
+  "us|dividend|MDT": {
+   "scheme": "keys",
+   "theme": {
+    "id:payout": "2026-12-07"
+   },
+   "vf": {
+    "id:payout": "13bgv85"
+   }
+  },
   "us|dividend|MTB": {
    "scheme": "keys",
    "theme": {
@@ -1215,7 +1254,7 @@ window.CANDIDATES = {
  "summary": {
   "review": 0,
   "defect": 0,
-  "watch": 22,
+  "watch": 23,
   "untried": 0,
   "dup": 0,
   "long": 0
