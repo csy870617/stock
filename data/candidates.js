@@ -2,8 +2,8 @@
 // groups["<country>|<theme>"] = {defects 편성 결격(state 결격|점검 필요|감시), list 후보(status 검증 통과|보류|검증 대기|근접 후보)}
 // 세션 판정은 data/candidate-notes.json(CLAUDE.md §3-7) — 이 파일을 직접 고치지 않는다.
 window.CANDIDATES = {
- "asOf": "2026-12-07",
- "T": "2026-12-07",
+ "asOf": "2026-12-08",
+ "T": "2026-12-08",
  "screenAsOf": "2026-12-07",
  "screenFresh": true,
  "beta": {
@@ -18,7 +18,13 @@ window.CANDIDATES = {
      "ticker": "207940",
      "name": "삼성바이오로직스",
      "state": "감시",
-     "flags": [],
+     "flags": [
+      {
+       "k": "trend",
+       "msg": "추세 붕괴(단·중·장기 모두 매도 이하)",
+       "fresh": false
+      }
+     ],
      "note": "추세 붕괴는 코스피 급락(시장 심리 극도의 공포) 속 업종 동반 하락이 겹친 것이다. 3분기 연결 매출 1조4,903억원(+19%)·영업이익 6,401억원(+1%)으로 역성장이 아니고 회사는 연간 매출 성장 전망을 20%로 올렸다 — 5월 파업 여파로 이익률은 낮아졌다. 유상증자(약 4.9%)와 노조 쟁의는 감시한다.",
      "judged": "2026-11-18",
      "verdict": "형식"
@@ -155,7 +161,7 @@ window.CANDIDATES = {
       },
       {
        "k": "drop",
-       "msg": "5거래일 -14.5%(시장 중앙값 2%) 급락 — 원인 확인",
+       "msg": "5거래일 -11.5%(시장 중앙값 3.4%) 급락 — 원인 확인",
        "fresh": false
       }
      ],
@@ -1103,14 +1109,8 @@ window.CANDIDATES = {
    }
   },
   "korea|core|207940": {
-   "gone": {
-    "trend": [
-     "2026-11-18",
-     "2026-12-07",
-     "",
-     0
-    ]
-   }
+   "trend": "2026-11-18",
+   "tvf": ""
   },
   "korea|core|064400": {
    "scheme": "keys",
@@ -1193,20 +1193,6 @@ window.CANDIDATES = {
    "scheme": "keys",
    "theme": {
     "ex:revDown": "-"
-   },
-   "gone": {
-    "theme:id:improve": [
-     "-",
-     "2026-11-23",
-     null,
-     0
-    ],
-    "theme:id:ttmNi": [
-     "-",
-     "2026-11-23",
-     null,
-     0
-    ]
    }
   },
   "us|value|CI": {
