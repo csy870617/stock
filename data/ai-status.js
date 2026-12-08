@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-08T06:49:43.325Z",
+  "at": "2026-12-08T07:53:26.614Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,24 +18,24 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-12-08T06:53:38.514Z",
+  "at": "2026-12-08T07:57:36.402Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 96,
   "fetched": 96,
-  "called": 64,
-  "lines": 65,
+  "called": 38,
+  "lines": 63,
   "usage": {
-   "calls": 64,
-   "input": 107212,
-   "output": 4640,
+   "calls": 38,
+   "input": 75994,
+   "output": 2645,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.013
+   "usd": 0.009
   }
  },
  "daily": {
-  "at": "2026-12-08T06:50:58.057Z",
+  "at": "2026-12-08T07:54:55.358Z",
   "T": "2026-12-08",
   "basis": {
    "kr": "2026-12-08",
@@ -44,35 +44,35 @@ window.AI_STATUS = {
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-08T06:53:38.404Z",
+   "at": "2026-12-08T07:57:36.272Z",
    "basis": {
     "kr": "2026-12-08",
     "us": "2026-12-07"
    },
    "items": {
     "market": {
-     "sig": "미국은 AI주·반도체 불안에 나스닥이 1.49% 내렸고, 한국은 장 초반#8lwp7k",
+     "sig": "미국은 테슬라·엔비디아 급락과 FOMC 경계로 나스닥이 1.49% 내렸고#yy2bxd",
      "basis": {
       "kr": "2026-12-08",
       "us": "2026-12-07"
      }
     },
     "liquidity": {
-     "sig": "미국은 돈의 흐름 점수가 5년 하위 13%로 빠지는 중이고 연준 인상이 #4q86ny",
+     "sig": "미국은 돈의 흐름 점수가 5년 하위 13%이고 연준 인상이 이어질 것으로#1w8xo19",
      "basis": {
       "kr": "2026-12-08",
       "us": "2026-12-07"
      }
     },
     "indexNotes": {
-     "sig": "하락세 — 일봉 구름 아래·전환선<기준선이고 RSI 50.6, MACD는#1g2yc4x",
+     "sig": "하락세 — 일봉 구름 아래·전환선<기준선이며, 종가가 저항 5,332 바#1wuitsb",
      "basis": {
       "kr": "2026-12-08",
       "us": "2026-12-07"
      }
     },
     "topPicks": {
-     "sig": "주식 수를 연 2.9% 줄이고 증권사 예상 이익 성장 +17.9%로 성장#1uhuooi",
+     "sig": "성장 쪽 점수가 높은 종목으로 증권사 예상 이익 성장 +17.9%에 1~#8qepnr",
      "basis": {
       "kr": "2026-12-08",
       "us": "2026-12-07"
@@ -81,8 +81,8 @@ window.AI_STATUS = {
    }
   },
   "inputs": {
-   "market": "z7rto5",
-   "indexNotes": "a5p0bt"
+   "market": "uv8msn",
+   "indexNotes": "chs4pr"
   },
   "wrote": [
    "liquidity",
@@ -91,19 +91,19 @@ window.AI_STATUS = {
    "topPicks"
   ],
   "sig": {
-   "liquidity": "미국은 돈의 흐름 점수가 5년 하위 13%로 빠지는 중이고 연준 인상이 #4q86ny",
-   "indexNotes": "하락세 — 일봉 구름 아래·전환선<기준선이고 RSI 50.6, MACD는#1g2yc4x",
-   "market": "미국은 AI주·반도체 불안에 나스닥이 1.49% 내렸고, 한국은 장 초반#8lwp7k",
-   "topPicks": "주식 수를 연 2.9% 줄이고 증권사 예상 이익 성장 +17.9%로 성장#1uhuooi"
+   "liquidity": "미국은 돈의 흐름 점수가 5년 하위 13%이고 연준 인상이 이어질 것으로#1w8xo19",
+   "indexNotes": "하락세 — 일봉 구름 아래·전환선<기준선이며, 종가가 저항 5,332 바#1wuitsb",
+   "market": "미국은 테슬라·엔비디아 급락과 FOMC 경계로 나스닥이 1.49% 내렸고#yy2bxd",
+   "topPicks": "성장 쪽 점수가 높은 종목으로 증권사 예상 이익 성장 +17.9%에 1~#8qepnr"
   },
   "sources": 40,
   "usage": {
    "calls": 2,
-   "input": 283796,
-   "output": 15302,
+   "input": 451170,
+   "output": 15764,
    "cacheRead": 0,
    "searches": 6,
-   "usd": 1.441
+   "usd": 2.12
   }
  }
 };
