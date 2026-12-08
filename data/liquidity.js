@@ -2,53 +2,56 @@
 // 앱은 이 파일이 있으면 우선 표시하고 baseline 을 병기, 없으면 baseline 을 게이지로 쓴다.
 window.LIQUIDITY_DATA = {
  "asOf": "2026-12-08",
- "headline": "미국은 돈의 흐름 점수가 5년 하위 13%이고 연준 인상이 이어질 것으로 반영돼 단기 부정·중기 신중, 한국은 흐름 점수는 보통이지만 신용융자 급감과 외국인 매도로 단기 부정·중기 신중이다.",
- "headlineUS": "흐름 점수 -0.68(5년 하위 13%)로 빠지는 중이고 금융여건 3개월 변화가 신용 경고를 켰다. 12/9 25bp 인상에 이어 1월 50bp 인상 확률 70%가 반영돼 있다.",
- "headlineKR": "흐름 점수 -0.03(5년 중 53%)으로 보통이나 신용융자가 3개월 새 27% 줄고 외국인 순매수가 -50조원이다. 한은은 1년 안 약 1.5회 인상이 반영돼 있다.",
+ "headline": "미국은 돈의 흐름 점수가 5년 하위 13%이고 연준 인상이 이어질 것으로 반영돼 있다. 한국은 흐름 점수는 보통이지만 신용융자 급감과 외국인 매도가 이어져, 두 나라 모두 단기 부정·중기 신중이다.",
+ "headlineUS": "흐름 점수 -0.68(5년 하위 13%)과 금융여건 악화, 달러 강세가 겹쳤다. 선물시장은 4월까지 연방기금금리 4.59%를 반영하고 있어 단기 부정이다.",
+ "headlineKR": "예탁금은 보합권이지만 신용융자가 3개월 새 27% 줄고 외국인이 대규모로 순매도해 단기 부정이다. 흐름 점수는 5년 중 53% 위치로 보통이라 중기는 신중으로 본다.",
  "us": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "돈의 흐름 점수 -0.68로 최근 5년 하위 13%이며, 과거 하위 3분의 1 구간 뒤 12개월 평균 초과수익(+9.9%)은 중간·상위 구간보다 낮았다.",
-   "금융여건지수 3개월 +0.136 악화로 신용 경고 1/4이 켜졌고, 신용 스프레드는 1.56%p로 3개월 변화가 없다.",
-   "연준 순유동성 5.77조 달러(3개월 +0.1%)는 보통이지만 달러인덱스 3개월 +5.9%가 흐름을 끌어내렸다.",
-   "연방기금금리 선물은 12/9 25bp 인상(98%)과 1월 50bp 인상(70%)을 반영해 중기 baseline(부정)보다 한 단계 위인 신중으로 보되, 흐름 점수가 중기 반등 근거를 주지는 않는다."
+   "돈의 흐름 점수 -0.68로 최근 5년 하위 13%다. 과거 하위 3분의 1 구간의 다음 12개월 평균 초과수익(+9.9%)은 상위 구간보다 낮았다.",
+   "금융여건지수는 3개월 새 +0.136 악화해 신용 경고 4개 중 1개가 켜졌다. 신용 스프레드는 1.56%p로 3개월 변화가 없다.",
+   "달러인덱스가 3개월 +6% 올라 유동성을 빨아들이는 쪽이고, 연준 순유동성은 5.77조 달러(3개월 +0.1%)로 보통이다.",
+   "선물시장은 12월 25bp 인상에 이어 2027년 4월까지 4.59%를 반영한다. baseline은 중기 부정이지만, 흐름 점수 하위 구간에서도 과거 12개월 평균 수익은 플러스여서 중기는 신중으로 둔다."
   ]
  },
  "korea": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "신용융자 24.2조원으로 3개월 새 27% 줄었고, 과거 신용융자 감소 구간 뒤 3개월 코스피 초과수익은 마이너스였다(baseline 단기 신중보다 낮게 본 근거).",
-   "투자자예탁금 91.6조원(3개월 -2.1%)으로 늘지 않고 있으며, 외국인 순매수는 -50조원으로 빠지는 흐름이다.",
-   "흐름 점수 -0.03(5년 중 53%)과 회사채 스프레드 0.68%p(3개월 -2bp)는 보통이어서 중기는 baseline(부정)보다 한 단계 위인 신중으로 본다.",
-   "한은 기준금리 3.25%에 1년 평균 약 1.5회 인상분(기대 3.626%)이 반영돼 금리 부담이 이어진다."
+   "신용융자는 24.2조원으로 3개월 새 27% 줄었다. 과거 신용융자 감소 구간의 다음 3개월 코스피 초과수익은 마이너스(-0.7%)였다. baseline 단기 신중보다 한 단계 낮게 보는 근거다.",
+   "외국인 순매수는 누적 -50.1조원으로 빠지는 흐름이다. 코스피 60일 외국인 순매도는 52조원을 넘는다.",
+   "투자자예탁금은 91.6조원(3개월 -2.1%)으로 보통 수준이다.",
+   "흐름 점수는 -0.02로 5년 중 53% 위치이고 회사채 스프레드는 0.68%p(3개월 -2bp)로 안정적이다. baseline 중기 부정보다 한 단계 높은 신중으로 두지만, 1년 안 한은 추가 인상 약 1.5회가 반영돼 있다."
   ]
  },
- "nextCheck": "12/9 FOMC 결정과 2027년 금리 전망, 같은 날 엔비디아 10-Q 제출 여부, 코스피 5,332 저항과 5,118 지지를 확인한다.",
+ "nextCheck": "한국시간 12/10 새벽 FOMC 결정과 점도표, 같은 날 선물·옵션 동시만기, 12/11 코스피200 정기변경 뒤 코스피가 5,118 지지 위에 머무는지를 본다.",
  "sources": [
-  "https://www.fxbrokertrust.com/insights/fed-preview-hike-priced-in-focus-on-january-and-dots",
-  "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-07",
-  "https://247wallst.com/cards/the-front-end-slipped-7-basis-points-days-before-a-fed-meeti-macro-release-01m99f9wejemx7a5s1rkhsah0r",
-  "https://www.ebn.co.kr/news/articleView.html?idxno=1734215"
+  "https://cappnotes.substack.com/p/closing-look-monday-december-7-2026",
+  "https://www.seoul.co.kr/news/economy/securities/2026/12/08/20261208500239",
+  "https://sonmul.co.kr/news/2026-12-08",
+  "https://stockanalysis.com/news/fed-survey-hike-december-2026/"
  ],
  "policyNews": {
   "asOf": "2026-12-08",
   "us": {
    "stance": "매파",
-   "note": "12/8~9 FOMC에서 25bp 인상(기준금리 4.00~4.25%)이 압도적으로 반영돼 있고 LSEG 기준 50bp 인상 확률은 5%로 고용지표 뒤 낮아졌다. 시장 관심은 2027년 금리 전망과 워시 의장 발언으로 옮겨갔다.",
+   "note": "연준은 12/8~9 FOMC에서 결정을 내린다. CNBC 설문 29명 전원과 로이터 설문 경제학자 93명 전원이 25bp 인상(4.00~4.25%)을 예상했고, CNBC 설문 응답자 3분의 2는 1월이나 3월 추가 인상을 봤다. 11월 고용이 예상보다 약해 50bp보다 25bp 쪽으로 기대가 굳었다.",
    "sources": [
-    "https://www.fxbrokertrust.com/insights/fed-preview-hike-priced-in-focus-on-january-and-dots",
-    "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-07",
-    "https://247wallst.com/cards/the-front-end-slipped-7-basis-points-days-before-a-fed-meeti-macro-release-01m99f9wejemx7a5s1rkhsah0r"
+    "https://kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
+    "https://stockanalysis.com/news/fed-survey-hike-december-2026/",
+    "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html",
+    "https://www.raisin.com/en-us/news/fed-december-2026-rate-hike-outlook-savings-cd-rates/"
    ]
   },
   "korea": {
    "stance": "매파",
-   "note": "한국은행은 11/26 기준금리를 3.00%에서 3.25%로 올렸고, 신현송 총재는 가시화된 물가 압력에 대한 선제 대응이며 물가가 2028년에야 목표에 가까워진다고 말했다.",
+   "note": "신현송 한은 총재는 12/08 보도된 FT 대담에서 물가 상승률이 2%로 수렴한다고 확신할 때까지 긴축 기조를 유지하겠다고 말했다. 성장·물가·원화 약세·가계부채가 모두 금리 인상을 뒷받침한다고 설명했고, 서울경제는 이를 내년 추가 인상 시사로 봤다.",
    "sources": [
-    "https://www.newspim.com/news/view/20261126000776",
-    "https://www.news1.kr/economy/trend/6316796"
+    "https://www.ajunews.com/view/20261208211136968",
+    "https://view.asiae.co.kr/article/2026120821023978036",
+    "https://m.sedaily.com/article/20124381",
+    "https://m.news.nate.com/view/20261208n34420"
    ]
   }
  }
