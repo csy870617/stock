@@ -7,8 +7,8 @@ window.LIQUIDITY_AUTO = {
  "inputs": {
   "us10y": "5.00",
   "curve": "0.76",
-  "vix": "23.3",
-  "hyg20": "-1.4",
+  "vix": "21.8",
+  "hyg20": "-1.7",
   "dxy": "104.6",
   "usdkrw": "1316"
  },
@@ -18,7 +18,7 @@ window.LIQUIDITY_AUTO = {
   "shortScore": -0.67,
   "midScore": -1.14,
   "drivers": [
-   "VIX 23.3 (−1)",
+   "VIX 21.8 (−1)",
    "10Y 추세 (−1)",
    "HY 신용(20d) (−1)",
    "달러 추세 (−1)"
@@ -122,33 +122,33 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-07-28",
-    "rate": 4.715,
-    "stepBp": 2.5,
-    "cumBp": 82.5,
+    "rate": 4.72,
+    "stepBp": 3,
+    "cumBp": 83,
     "outcomes": [
      {
       "n": 3,
-      "p": 70
+      "p": 68
      },
      {
       "n": 4,
-      "p": 30
+      "p": 32
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.735,
-    "stepBp": 2,
-    "cumBp": 84.5,
+    "rate": 4.73,
+    "stepBp": 1,
+    "cumBp": 84,
     "outcomes": [
      {
       "n": 3,
-      "p": 62
+      "p": 64
      },
      {
       "n": 4,
-      "p": 38
+      "p": 36
      }
     ]
    }
