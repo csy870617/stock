@@ -1,16 +1,15 @@
 {
-  "updatedAt": "2026-12-09T07:12:28Z",
+  "updatedAt": "2026-12-09T11:27:18Z",
   "kr": {
     "expected": "2026-12-09",
     "captured": "2026-12-09",
-    "tries": 0,
-    "done": false,
-    "prov": true
+    "tries": 1,
+    "done": true
   },
   "us": {
     "expected": "2026-12-08",
     "captured": "2026-12-08",
-    "tries": 3,
+    "tries": 4,
     "done": true
   }
 }

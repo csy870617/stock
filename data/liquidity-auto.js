@@ -42,24 +42,24 @@ window.LIQUIDITY_AUTO = {
   "meetings": [
    {
     "date": "2026-12-09",
-    "rate": 4.144,
-    "stepBp": 25.4,
-    "cumBp": 25.4,
+    "rate": 4.147,
+    "stepBp": 25.7,
+    "cumBp": 25.7,
     "outcomes": [
      {
       "n": 1,
-      "p": 98
+      "p": 97
      },
      {
       "n": 2,
-      "p": 2
+      "p": 3
      }
     ]
    },
    {
     "date": "2027-01-27",
     "rate": 4.315,
-    "stepBp": 17.1,
+    "stepBp": 16.8,
     "cumBp": 42.5,
     "outcomes": [
      {
@@ -156,13 +156,13 @@ window.LIQUIDITY_AUTO = {
   "source": "CBOT 연방기금금리 선물(ZQ, 야후) — 월물 가격으로 회의별 기대 금리를 푼 값(CME FedWatch 방식)"
  },
  "bok": {
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-09",
   "base": 3.25,
   "call": 3.114,
   "cd91": 3.41,
-  "y1": 3.676,
+  "y1": 3.668,
   "y2": 3.704,
-  "y3": 3.645,
+  "y3": 3.595,
   "exp3m": {
    "rate": 3.23,
    "chg": -0.02,
@@ -170,8 +170,8 @@ window.LIQUIDITY_AUTO = {
    "label": "3개월 동결 기대"
   },
   "exp12m": {
-   "rate": 3.626,
-   "chg": 0.376,
+   "rate": 3.618,
+   "chg": 0.368,
    "sd": 0.17,
    "label": "1년 인상 기대 — 기간 평균 금리가 지금보다 인상 약 1.5회분 높다"
   },

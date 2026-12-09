@@ -2,43 +2,36 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-09T07:07:57.558Z",
+  "at": "2026-12-09T11:25:18.255Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
-  "pending": 1,
-  "judged": 1,
-  "items": [
-   {
-    "g": "korea|core",
-    "t": "402340",
-    "name": "SK스퀘어",
-    "verdict": "형식"
-   }
-  ],
+  "pending": 0,
+  "judged": 0,
+  "items": [],
   "usage": {
-   "calls": 2,
-   "input": 26962,
-   "output": 1434,
+   "calls": 0,
+   "input": 0,
+   "output": 0,
    "cacheRead": 0,
-   "searches": 3,
-   "usd": 0.068
+   "searches": 0,
+   "usd": 0
   }
  },
  "news": {
-  "at": "2026-12-09T07:12:00.711Z",
+  "at": "2026-12-09T11:26:45.891Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 98,
   "fetched": 98,
-  "called": 47,
-  "lines": 71,
+  "called": 62,
+  "lines": 74,
   "usage": {
-   "calls": 47,
-   "input": 89447,
-   "output": 3083,
+   "calls": 62,
+   "input": 111381,
+   "output": 5043,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.01
+   "usd": 0.014
   }
  },
  "daily": {
@@ -51,14 +44,14 @@ window.AI_STATUS = {
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-09T07:12:00.620Z",
+   "at": "2026-12-09T11:26:45.817Z",
    "basis": {
     "kr": "2026-12-09",
     "us": "2026-12-08"
    },
    "items": {
     "market": {
-     "sig": "미국은 12/8 기술주 반등으로 나스닥 +0.84%, 다우 +0.63%로#ilr761",
+     "sig": "미국은 12/8 기술주 반등으로 나스닥 +0.84%, 다우 +0.63%로#1et9mqz",
      "basis": {
       "kr": "2026-12-09",
       "us": "2026-12-08"
@@ -72,14 +65,14 @@ window.AI_STATUS = {
      }
     },
     "indexNotes": {
-     "sig": "하락세 — 일봉 구름 아래·전환선<기준선이고 머리 위 매물이 78%다. #1nrxsx5",
+     "sig": "하락세 — 일봉 구름 아래·전환선<기준선이고 머리 위 매물이 78%다. #1awjyyn",
      "basis": {
       "kr": "2026-12-09",
       "us": "2026-12-08"
      }
     },
     "topPicks": {
-     "sig": "3년 매출 연 20.7% 성장과 3분기 영업이익 33.9% 증가로 성장 #n3jk2t",
+     "sig": "3년 매출 연 20.7% 성장과 3분기 영업이익 33.9% 증가로 성장 #nz451m",
      "basis": {
       "kr": "2026-12-09",
       "us": "2026-12-08"
@@ -111,6 +104,8 @@ window.AI_STATUS = {
    "cacheRead": 0,
    "searches": 6,
    "usd": 1.206
-  }
+  },
+  "checkedAt": "2026-12-09T11:26:45.817Z",
+  "skipped": "오늘(2026-12-09) 몫이 이미 최신 — AI 작성분 유지"
  }
 };
