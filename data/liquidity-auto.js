@@ -7,33 +7,33 @@ window.LIQUIDITY_AUTO = {
  "inputs": {
   "us10y": "4.94",
   "curve": "0.69",
-  "vix": "21.8",
-  "hyg20": "-1.7",
+  "vix": "20.7",
+  "hyg20": "-1.1",
   "dxy": "104.7",
   "usdkrw": "1312"
  },
  "us": {
   "shortTerm": "부정",
   "midTerm": "부정",
-  "shortScore": -0.63,
-  "midScore": -1.14,
+  "shortScore": -0.42,
+  "midScore": -0.82,
   "drivers": [
    "달러 추세 (−2)",
-   "VIX 21.8 (−1)",
    "HY 신용(20d) (−1)",
-   "일드커브 (+1)"
+   "일드커브 (+1)",
+   "VIX 20.7 (·0)"
   ]
  },
  "korea": {
   "shortTerm": "부정",
   "midTerm": "부정",
-  "shortScore": -0.68,
-  "midScore": -1.15,
+  "shortScore": -0.5,
+  "midScore": -0.83,
   "drivers": [
    "달러 추세 (−2)",
    "원/달러 추세 (+1)",
    "코스피 모멘텀(20d) (−1)",
-   "글로벌 변동성 VIX (−1)"
+   "글로벌 신용(20d) (−1)"
   ]
  },
  "fed": {
@@ -42,20 +42,24 @@ window.LIQUIDITY_AUTO = {
   "meetings": [
    {
     "date": "2026-12-09",
-    "rate": 4.14,
-    "stepBp": 25,
-    "cumBp": 25,
+    "rate": 4.137,
+    "stepBp": 24.7,
+    "cumBp": 24.7,
     "outcomes": [
      {
       "n": 1,
-      "p": 100
+      "p": 99
+     },
+     {
+      "n": 0,
+      "p": 1
      }
     ]
    },
    {
     "date": "2027-01-27",
     "rate": 4.33,
-    "stepBp": 19,
+    "stepBp": 19.3,
     "cumBp": 44,
     "outcomes": [
      {
@@ -70,56 +74,56 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-03-17",
-    "rate": 4.507,
-    "stepBp": 17.7,
-    "cumBp": 61.7,
+    "rate": 4.518,
+    "stepBp": 18.8,
+    "cumBp": 62.8,
     "outcomes": [
      {
-      "n": 2,
-      "p": 53
+      "n": 3,
+      "p": 51
      },
      {
-      "n": 3,
-      "p": 47
+      "n": 2,
+      "p": 49
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.6,
-    "stepBp": 9.3,
-    "cumBp": 71,
+    "rate": 4.595,
+    "stepBp": 7.7,
+    "cumBp": 70.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 84
+      "p": 82
      },
      {
       "n": 2,
-      "p": 16
+      "p": 18
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.693,
-    "stepBp": 9.3,
-    "cumBp": 80.3,
+    "rate": 4.695,
+    "stepBp": 10,
+    "cumBp": 80.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 79
+      "p": 78
      },
      {
       "n": 4,
-      "p": 21
+      "p": 22
      }
     ]
    },
    {
     "date": "2027-07-28",
     "rate": 4.72,
-    "stepBp": 2.7,
+    "stepBp": 2.5,
     "cumBp": 83,
     "outcomes": [
      {
