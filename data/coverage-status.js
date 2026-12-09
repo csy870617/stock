@@ -107,10 +107,10 @@ window.COVERAGE_STATUS = {
   {
    "key": "aiTarget",
    "label": "AI 적정가 재시도",
-   "fresh": 101,
+   "fresh": 102,
    "total": 102,
-   "oldestDays": 15,
-   "ok": false
+   "oldestDays": 5,
+   "ok": true
   },
   {
    "key": "tier",
@@ -122,13 +122,7 @@ window.COVERAGE_STATUS = {
    "ok": true
   }
  ],
- "ok": false,
- "overdue": [
-  {
-   "key": "aiTarget",
-   "label": "AI 적정가 재시도",
-   "days": 15
-  }
- ],
- "dataHash": "38e954015b32"
+ "ok": true,
+ "overdue": [],
+ "dataHash": "562896ba8826"
 };
