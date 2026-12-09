@@ -9,31 +9,31 @@ window.LIQUIDITY_AUTO = {
   "curve": "0.76",
   "vix": "21.8",
   "hyg20": "-1.7",
-  "dxy": "104.6",
+  "dxy": "104.7",
   "usdkrw": "1312"
  },
  "us": {
   "shortTerm": "부정",
   "midTerm": "부정",
-  "shortScore": -0.67,
+  "shortScore": -0.83,
   "midScore": -1.14,
   "drivers": [
+   "달러 추세 (−2)",
    "VIX 21.8 (−1)",
    "10Y 추세 (−1)",
-   "HY 신용(20d) (−1)",
-   "달러 추세 (−1)"
+   "HY 신용(20d) (−1)"
   ]
  },
  "korea": {
-  "shortTerm": "신중",
+  "shortTerm": "부정",
   "midTerm": "부정",
-  "shortScore": -0.04,
+  "shortScore": -0.68,
   "midScore": -1.15,
   "drivers": [
+   "달러 추세 (−2)",
    "원/달러 추세 (+1)",
-   "코스피 모멘텀(20d) (+1)",
-   "글로벌 변동성 VIX (−1)",
-   "글로벌 신용(20d) (−1)"
+   "코스피 모멘텀(20d) (−1)",
+   "글로벌 변동성 VIX (−1)"
   ]
  },
  "fed": {
@@ -74,24 +74,24 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-03-17",
-    "rate": 4.492,
-    "stepBp": 17.7,
-    "cumBp": 60.2,
+    "rate": 4.503,
+    "stepBp": 18.8,
+    "cumBp": 61.3,
     "outcomes": [
      {
       "n": 2,
-      "p": 59
+      "p": 55
      },
      {
       "n": 3,
-      "p": 41
+      "p": 45
      }
     ]
    },
    {
     "date": "2027-04-28",
     "rate": 4.575,
-    "stepBp": 8.3,
+    "stepBp": 7.2,
     "cumBp": 68.5,
     "outcomes": [
      {
@@ -122,33 +122,33 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-07-28",
-    "rate": 4.7,
-    "stepBp": 2.5,
-    "cumBp": 81,
+    "rate": 4.695,
+    "stepBp": 2,
+    "cumBp": 80.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 76
+      "p": 78
      },
      {
       "n": 4,
-      "p": 24
+      "p": 22
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.71,
+    "rate": 4.705,
     "stepBp": 1,
-    "cumBp": 82,
+    "cumBp": 81.5,
     "outcomes": [
      {
       "n": 3,
-      "p": 72
+      "p": 74
      },
      {
       "n": 4,
-      "p": 28
+      "p": 26
      }
     ]
    }
@@ -161,8 +161,8 @@ window.LIQUIDITY_AUTO = {
   "call": 3.114,
   "cd91": 3.41,
   "y1": 3.676,
-  "y2": 3.725,
-  "y3": 3.675,
+  "y2": 3.704,
+  "y3": 3.645,
   "exp3m": {
    "rate": 3.23,
    "chg": -0.02,

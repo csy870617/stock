@@ -2,7 +2,7 @@
 // 앱 상단 '데이터 신선도' 패널이 읽는다. 직접 수정하지 말 것.
 window.COVERAGE_STATUS = {
  "asOf": "2026-12-09",
- "T": "2026-12-08",
+ "T": "2026-12-09",
  "total": 102,
  "cycleDays": 7,
  "daily": [
@@ -130,5 +130,5 @@ window.COVERAGE_STATUS = {
    "days": 15
   }
  ],
- "dataHash": "ee71aae7bb4c"
+ "dataHash": "38e954015b32"
 };
