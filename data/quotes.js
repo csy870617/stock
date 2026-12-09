@@ -702,7 +702,7 @@ window.STOCK_QUOTES = {
    "changePct": -1.3,
    "close": 5260.88,
    "closeDate": "2026-12-09",
-   "at": "2026-12-09T22:13:57Z"
+   "at": "2026-12-09T22:25:12Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -711,7 +711,7 @@ window.STOCK_QUOTES = {
    "changePct": 0,
    "close": 7258.07,
    "closeDate": "2026-12-09",
-   "at": "2026-12-09T22:13:57Z"
+   "at": "2026-12-09T22:25:12Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -720,7 +720,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.2,
    "close": 218.26,
    "closeDate": "2026-12-09",
-   "at": "2026-12-09T22:13:57Z"
+   "at": "2026-12-09T22:25:12Z"
   }
  }
 };

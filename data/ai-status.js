@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-09T21:42:12.134Z",
+  "at": "2026-12-09T22:26:56.190Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,57 +18,57 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-12-09T21:43:42.556Z",
+  "at": "2026-12-09T22:30:46.353Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 98,
   "fetched": 98,
-  "called": 78,
-  "lines": 76,
+  "called": 29,
+  "lines": 74,
   "usage": {
-   "calls": 78,
-   "input": 123619,
-   "output": 6036,
+   "calls": 29,
+   "input": 55065,
+   "output": 1841,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.015
+   "usd": 0.006
   }
  },
  "daily": {
-  "at": "2026-12-09T07:09:44.298Z",
+  "at": "2026-12-09T22:28:11.166Z",
   "T": "2026-12-09",
   "basis": {
    "kr": "2026-12-09",
-   "us": "2026-12-08"
+   "us": "2026-12-09"
   },
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-09T21:43:42.462Z",
+   "at": "2026-12-09T22:30:46.252Z",
    "basis": {
     "kr": "2026-12-09",
-    "us": "2026-12-08"
+    "us": "2026-12-09"
    },
    "items": {
     "market": {
-     "sig": "미국은 12/8 기술주 반등으로 나스닥 +0.84%, 다우 +0.63%로#1et9mqz",
+     "sig": "연준이 기준금리를 0.25%p 올려 4.00~4.25%로 만들고 2027#gs0a5i",
      "basis": {
       "kr": "2026-12-09",
-      "us": "2026-12-08"
+      "us": "2026-12-09"
      }
     },
     "liquidity": {
-     "sig": "미국은 돈의 흐름 점수가 5년 하위 13%에 연준 인상이 이어질 것으로 #8677ob",
+     "sig": "미국은 돈의 흐름 점수가 5년 하위 17%로 빠지는 중에 연준이 추가 인#1eziyqq",
      "basis": {
       "kr": "2026-12-09",
-      "us": "2026-12-08"
+      "us": "2026-12-09"
      }
     },
     "indexNotes": {
-     "sig": "하락세 — 일봉 구름 아래·전환선<기준선이고 머리 위 매물이 78%다. #1awjyyn",
+     "sig": "하락세 — 일봉 구름 아래·전환<기준이며 RSI 49.1, MACD 시그#qxf5bn",
      "basis": {
       "kr": "2026-12-09",
-      "us": "2026-12-08"
+      "us": "2026-12-09"
      }
     },
     "topPicks": {
@@ -81,31 +81,29 @@ window.AI_STATUS = {
    }
   },
   "inputs": {
-   "market": "gi4h3h",
-   "indexNotes": "e4j4wx"
+   "market": "1pch7js",
+   "indexNotes": "1jhd5e8"
   },
   "wrote": [
    "liquidity",
    "indexNotes",
-   "market",
-   "topPicks"
+   "market"
   ],
   "sig": {
-   "liquidity": "미국은 돈의 흐름 점수가 5년 하위 13%에 연준 인상이 이어질 것으로 #8677ob",
-   "indexNotes": "하락세 — 일봉 구름 아래·전환선<기준선이고 머리 위 매물이 78%다. #1nrxsx5",
-   "market": "미국은 12/8 기술주 반등으로 나스닥 +0.84%, 다우 +0.63%로#ilr761",
+   "liquidity": "미국은 돈의 흐름 점수가 5년 하위 17%로 빠지는 중에 연준이 추가 인#1eziyqq",
+   "indexNotes": "하락세 — 일봉 구름 아래·전환<기준이며 RSI 49.1, MACD 시그#qxf5bn",
+   "market": "연준이 기준금리를 0.25%p 올려 4.00~4.25%로 만들고 2027#gs0a5i",
    "topPicks": "3년 매출 연 20.7% 성장과 3분기 영업이익 33.9% 증가로 성장 #n3jk2t"
   },
   "sources": 40,
   "usage": {
    "calls": 2,
-   "input": 228692,
-   "output": 14547,
+   "input": 298179,
+   "output": 15453,
    "cacheRead": 0,
    "searches": 6,
-   "usd": 1.206
+   "usd": 1.502
   },
-  "checkedAt": "2026-12-09T21:43:42.462Z",
-  "skipped": "오늘(2026-12-09) 몫이 이미 최신 — AI 작성분 유지"
+  "note": "새 종가로 세션 문장 갱신: market, indexNotes"
  }
 };
