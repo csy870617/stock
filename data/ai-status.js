@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-09T11:25:18.255Z",
+  "at": "2026-12-09T21:42:12.134Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,20 +18,20 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-12-09T11:26:45.891Z",
+  "at": "2026-12-09T21:43:42.556Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 98,
   "fetched": 98,
-  "called": 62,
-  "lines": 74,
+  "called": 78,
+  "lines": 76,
   "usage": {
-   "calls": 62,
-   "input": 111381,
-   "output": 5043,
+   "calls": 78,
+   "input": 123619,
+   "output": 6036,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.014
+   "usd": 0.015
   }
  },
  "daily": {
@@ -44,7 +44,7 @@ window.AI_STATUS = {
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-09T11:26:45.817Z",
+   "at": "2026-12-09T21:43:42.462Z",
    "basis": {
     "kr": "2026-12-09",
     "us": "2026-12-08"
@@ -105,7 +105,7 @@ window.AI_STATUS = {
    "searches": 6,
    "usd": 1.206
   },
-  "checkedAt": "2026-12-09T11:26:45.817Z",
+  "checkedAt": "2026-12-09T21:43:42.462Z",
   "skipped": "오늘(2026-12-09) 몫이 이미 최신 — AI 작성분 유지"
  }
 };
