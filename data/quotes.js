@@ -77,6 +77,13 @@ window.STOCK_QUOTES = {
    "close": 82800,
    "closeDate": "2026-12-10"
   },
+  "271560": {
+   "price": 119900,
+   "date": "2026-12-10",
+   "changePct": -1.2,
+   "close": 119900,
+   "closeDate": "2026-12-10"
+  },
   "298040": {
    "price": 2219000,
    "date": "2026-12-10",
@@ -616,13 +623,6 @@ window.STOCK_QUOTES = {
    "close": 224.02,
    "closeDate": "2026-12-09"
   },
-  "ORLY": {
-   "price": 91.14,
-   "date": "2026-12-09",
-   "changePct": 1.2,
-   "close": 91.14,
-   "closeDate": "2026-12-09"
-  },
   "ADP": {
    "price": 321.89,
    "date": "2026-12-09",
@@ -692,6 +692,13 @@ window.STOCK_QUOTES = {
    "changePct": -1.4,
    "close": 34.74,
    "closeDate": "2026-12-09"
+  },
+  "MEDP": {
+   "price": 622.81,
+   "date": "2026-12-09",
+   "changePct": -1.3,
+   "close": 622.81,
+   "closeDate": "2026-12-09"
   }
  },
  "indices": {
@@ -702,7 +709,7 @@ window.STOCK_QUOTES = {
    "changePct": 1.7,
    "close": 5351.09,
    "closeDate": "2026-12-10",
-   "at": "2026-12-10T08:55:14Z"
+   "at": "2026-12-10T09:16:08Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -711,7 +718,7 @@ window.STOCK_QUOTES = {
    "changePct": 0,
    "close": 7258.07,
    "closeDate": "2026-12-09",
-   "at": "2026-12-10T08:55:14Z"
+   "at": "2026-12-10T09:16:08Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -720,7 +727,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.2,
    "close": 218.26,
    "closeDate": "2026-12-09",
-   "at": "2026-12-10T08:55:14Z"
+   "at": "2026-12-10T09:16:08Z"
   }
  }
 };
