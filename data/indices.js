@@ -3,7 +3,7 @@
 // 거시 유동성 '게이지 등급'은 판단 영역이라 data/liquidity.js 에서 온디맨드로 남는다.
 window.INDEX_TA = {
  "asOf": "2026-12-10",
- "builtAt": "2026-12-10T22:15:41Z",
+ "builtAt": "2026-12-10T23:27:05Z",
  "note": "기술적 지표는 Yahoo 일봉에서 매일 자동 계산(LLM 토큰 0). 이동평균(SMA·EMA)과 오실레이터(RSI·MACD·스토캐스틱·CCI·Williams %R·ADX·모멘텀)를 종합 투표한 5단계 신호 — 단기=일봉, 중기=주봉, 장기=월봉 3기간.",
  "indices": [
   {
@@ -20,12 +20,12 @@ window.INDEX_TA = {
     "signal": "매도",
     "sigFlow": "적극매도",
     "sigMtf": "매도",
-    "scoreMtf": -0.2176872068686474,
-    "scoreFlow": -0.5929986410756198,
+    "scoreMtf": -0.21768982431019174,
+    "scoreFlow": -0.593001296289247,
     "flow": {
      "ma": -0.72,
      "ichimoku": -1,
-     "volume": -0.3079945643024793,
+     "volume": -0.30800518515698816,
      "osc": 0
     },
     "metrics": [
@@ -57,12 +57,12 @@ window.INDEX_TA = {
     "signal": "중립",
     "sigFlow": "중립",
     "sigMtf": "중립",
-    "scoreMtf": 0.08779943132377235,
-    "scoreFlow": -0.12167495671988557,
+    "scoreMtf": 0.0877967441914234,
+    "scoreFlow": -0.12167796624089684,
     "flow": {
      "ma": -0.06333333333333334,
      "ichimoku": -0.30000000000000004,
-     "volume": 0.24930017312045777,
+     "volume": 0.24928813503641267,
      "osc": -0.5
     },
     "metrics": [
@@ -94,12 +94,12 @@ window.INDEX_TA = {
     "signal": "적극매수",
     "sigFlow": "적극매수",
     "sigMtf": "적극매수",
-    "scoreMtf": 0.5765730034256409,
-    "scoreFlow": 0.5765730034256409,
+    "scoreMtf": 0.5765710685335039,
+    "scoreFlow": 0.5765710685335039,
     "flow": {
      "ma": 0.5599999999999999,
      "ichimoku": 1,
-     "volume": 0.4342920137025638,
+     "volume": 0.4342842741340159,
      "osc": 0
     },
     "metrics": [
