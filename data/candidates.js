@@ -2,8 +2,8 @@
 // groups["<country>|<theme>"] = {defects 편성 결격(state 결격|점검 필요|감시), list 후보(status 검증 통과|보류|검증 대기|근접 후보)}
 // 세션 판정은 data/candidate-notes.json(CLAUDE.md §3-7) — 이 파일을 직접 고치지 않는다.
 window.CANDIDATES = {
- "asOf": "2026-12-09",
- "T": "2026-12-09",
+ "asOf": "2026-12-10",
+ "T": "2026-12-10",
  "screenAsOf": "2026-12-09",
  "screenFresh": true,
  "beta": {
@@ -45,7 +45,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "drop",
-       "msg": "5거래일 -11.8%(시장 중앙값 2.9%) 급락 — 원인 확인",
+       "msg": "5거래일 -12.6%(시장 중앙값 0.7%) 급락 — 원인 확인",
        "fresh": false
       }
      ],
@@ -152,7 +152,7 @@ window.CANDIDATES = {
       },
       {
        "k": "drop",
-       "msg": "5거래일 -14.6%(시장 중앙값 2.9%) 급락 — 원인 확인",
+       "msg": "5거래일 -18.2%(시장 중앙값 0.7%) 급락 — 원인 확인",
        "fresh": false
       }
      ],
