@@ -2,8 +2,8 @@
 // groups["<country>|<theme>"] = {defects 편성 결격(state 결격|점검 필요|감시), list 후보(status 검증 통과|보류|검증 대기|근접 후보)}
 // 세션 판정은 data/candidate-notes.json(CLAUDE.md §3-7) — 이 파일을 직접 고치지 않는다.
 window.CANDIDATES = {
- "asOf": "2026-12-10",
- "T": "2026-12-10",
+ "asOf": "2026-12-11",
+ "T": "2026-12-11",
  "screenAsOf": "2026-12-10",
  "screenFresh": true,
  "beta": {
@@ -45,7 +45,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "drop",
-       "msg": "5거래일 -12.6%(시장 중앙값 0.8%) 급락 — 원인 확인",
+       "msg": "5거래일 -14.2%(시장 중앙값 -1.2%) 급락 — 원인 확인",
        "fresh": false
       }
      ],
@@ -157,11 +157,6 @@ window.CANDIDATES = {
       {
        "k": "theme",
        "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 166위 — 상위 150 안이어야 한다",
-       "fresh": false
-      },
-      {
-       "k": "drop",
-       "msg": "5거래일 -18.2%(시장 중앙값 0.8%) 급락 — 원인 확인",
        "fresh": false
       }
      ],
@@ -1120,24 +1115,6 @@ window.CANDIDATES = {
    "scheme": "keys",
    "theme": {
     "id:rank": "-"
-   },
-   "gone": {
-    "trend": [
-     "2026-11-23",
-     "2026-11-26",
-     "1eg8iun",
-     0
-    ]
-   }
-  },
-  "korea|core|402340": {
-   "gone": {
-    "theme:gate": [
-     "2026-11-20",
-     "2026-11-26",
-     "",
-     0
-    ]
    }
   },
   "korea|growth|095340": {
