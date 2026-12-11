@@ -7,7 +7,7 @@ window.CANDIDATES = {
  "screenAsOf": "2026-12-10",
  "screenFresh": true,
  "beta": {
-  "korea": 0.78,
+  "korea": 0.79,
   "us": 0.89
  },
  "groups": {
