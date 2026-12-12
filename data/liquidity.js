@@ -1,45 +1,47 @@
 // 유동성 판단(온디맨드) — 시장지표 baseline(data/liquidity-auto.js, 매일 자동)을 거시 이벤트·내러티브로 보정/덮어쓰기.
 // 앱은 이 파일이 있으면 우선 표시하고 baseline 을 병기, 없으면 baseline 을 게이지로 쓴다.
 window.LIQUIDITY_DATA = {
- "asOf": "2026-12-11",
- "headline": "미국은 돈의 흐름이 5년 하위 15%로 빠지는 가운데 AI 자금 조달 우려로 주가가 급락했고, 한국은 예탁금·신용융자 감소에 외국인 대량 매도가 겹쳐 두 나라 모두 단기 부정·중기 신중이다.",
- "headlineUS": "흐름 점수 -0.64(5년 하위 15%)로 돈이 많이 빠지는 중이고, 연준은 12/9 인상 뒤 추가 인상을 시사했다(1/27 인상 확률 69%). 금융여건 신용 경고 1개가 켜져 단기 부정, 12개월 시계는 신중이다.",
- "headlineKR": "투자자예탁금 3개월 -12.2%·신용융자 -23.6%로 개인 자금이 빠지고, 외국인은 12/11 하루 2조7,105억원을 순매도했다. 한은도 긴축 기조를 유지해 단기 부정·중기 신중이다.",
+ "asOf": "2026-12-12",
+ "headline": "미국은 돈의 흐름이 5년 하위 12%로 빠지는 가운데 1월 추가 인상이 유력하고, 한국은 예탁금·신용융자 감소에 외국인 대량 매도가 겹쳐 두 나라 모두 단기 부정·중기 신중이다.",
+ "headlineUS": "흐름 점수 -0.7(5년 하위 12%)에 달러 강세·금융여건 악화가 겹쳐 단기 부정이다. 흐름 점수 하위 구간에서도 과거 다음 12개월 초과수익은 플러스였던 만큼 중기는 신중으로 본다.",
+ "headlineKR": "투자자예탁금 3개월 -12.2%, 신용융자 -23.6%로 개인 자금이 빠지고 외국인 매도가 이어져 단기 부정이다. 흐름 점수는 -0.19로 5년 중 중간(42%) 위치라 중기는 신중이다.",
  "us": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "흐름 점수 -0.64로 5년 중 하위 15% 위치이며, 과거 하위 3분의 1 구간의 다음 12개월 평균 초과수익은 세 구간 중 가장 낮았다.",
-   "금융여건지수 3개월 +0.116 악화로 신용 경고 1/4가 켜졌고, 시장 심리 10.4 극도의 공포는 과거 3개월 안 10% 추가 하락 비율이 31%였던 구간이다.",
-   "연준 순유동성 5.88조 달러(3개월 +0.3%)와 신용 스프레드 1.57%p(3개월 +2bp)는 보통 수준이다.",
-   "달러인덱스가 105.67로 52주 최고(3개월 +6.6%)이고, 연방기금 선물은 2027년 6월 기대 금리 4.64%로 추가 인상 두 차례를 반영한다."
+   "흐름 점수 -0.7로 최근 5년 하위 12% 위치이며 금융여건지수는 3개월 +0.116 악화해 신용 경고 1/4가 켜졌다.",
+   "달러인덱스가 3개월 +6.4% 올라 유동성 항목에서 '빠짐'으로 분류되고, 연준 순유동성은 5.88조 달러(3개월 +0.3%)로 보통이다.",
+   "시장 심리 11로 극도의 공포 구간이며 과거 이 구간 뒤 3개월 안 S&P500 10% 이상 추가 하락 비율이 31%로 baseline(단기 신중)보다 한 단계 낮게 본다.",
+   "선물시장은 1/27 FOMC 25bp 인상 83%, 6월까지 기대 금리 4.66%를 반영해 긴축 경로가 이어지는 구도다."
   ]
  },
  "korea": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "투자자예탁금 90.3조원으로 3개월 -12.2% 줄어, 과거 예탁금 감소 하위 3분의 1 구간의 다음 3개월 평균 코스피 초과수익은 -1.9%였다.",
-   "신용융자 24.5조원으로 3개월 -23.6% 감소해 개인 레버리지 자금이 빠지는 중이다.",
-   "코스피 외국인은 12/11 2조7,105억원 순매도로 6거래일 연속 매도했고, 최근 63거래일 순매도 합은 57조원이다.",
-   "흐름 점수 -0.19(5년 중 42%)로 보통이고, 원/달러 1,326원·회사채 스프레드 0.68%p도 보통 범위다."
+   "투자자예탁금 90.3조원(3개월 -12.2%)과 신용융자 24.5조원(3개월 -23.6%)이 모두 줄어, 과거 다음 3개월 코스피가 약했던 구간에 해당한다.",
+   "외국인 순매수 누적 -56.9조원으로 빠지는 흐름이며 코스피에서 외국인은 6일 연속 순매도다.",
+   "흐름 점수 -0.19로 5년 중 42% 위치이고 회사채 스프레드 0.68%p(3개월 -2bp)·원/달러 1,325원이 보통이라 중기는 baseline(부정)보다 한 단계 높은 신중으로 본다.",
+   "시장 금리는 한국은행 기준금리 3.25%에서 1년 안 약 1.4회 인상을 반영해 금리 부담이 남아 있다."
   ]
  },
- "nextCheck": "코스피 4,587·나스닥 22,513 지지 여부, 외국인 순매도 지속 여부, AI 데이터센터 자금 조달 소식, 2027-01-27 연준 회의(선물 +25bp 69%)를 확인한다.",
+ "nextCheck": "코스피가 저항 5,101을 회복하는지·지지 4,587 아래로 내려가는지, 투자자예탁금·신용융자의 감소 속도, 1/27 FOMC 결정을 확인한다.",
  "sources": [
-  "https://www.hankyung.com/article/2026121146746",
-  "https://www.washingtonpost.com/business/2026/12/10/stock-indexes-tumble-3-amid-concerns-about-inflation-ai/",
-  "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
-  "https://www.sisajournal-e.com/news/articleView.html?idxno=425744"
+  "https://www.washingtontimes.com/news/2026/dec/11/wall-street-halting-global-sell-oil-prices-drop-ai-stocks-stabilize/",
+  "https://www.local10.com/business/2026/12/11/us-stocks-hold-steadier-as-oil-prices-ease-and-ai-stocks-stop-selling-off-at-least-for-now/",
+  "https://www.sisajournal-e.com/news/articleView.html?idxno=425744",
+  "https://www.ebn.co.kr/news/articleView.html?idxno=1734433"
  ],
  "policyNews": {
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-12",
   "us": {
    "stance": "매파",
-   "note": "FOMC는 12/9 12대 0으로 기준금리를 0.25%p 올려 4.00~4.25%로 정했고, 점도표의 2027년 말 중간값을 4.6%(9월 4.1%)로 높였다. 워시 의장은 추가 조치가 필요하다고 밝혔다.",
+   "note": "FOMC는 12/9 12대 0 만장일치로 기준금리를 0.25%p 올려 4.00~4.25%로 정했고, 점도표는 2027년 최소 두 차례 추가 인상을 시사했다. 워시 의장은 '옳은 방향에 있다'고 밝혔고, 11월 CPI(전년 대비 3.7%) 발표 뒤 1월 추가 인상 확률은 70~80%대로 올랐다.",
    "sources": [
     "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
-    "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points"
+    "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
+    "https://finance.yahoo.com/economy/live/fed-meeting-live-updates-federal-reserve-meets-for-final-interest-rate-decision-of-2026-with-dot-plot-in-focus-153511028.html",
+    "https://news.kalshi.com/p/fed-interest-rate-odds-january-hike-chances-surge-to-70-after-december-increase"
    ]
   },
   "korea": {
