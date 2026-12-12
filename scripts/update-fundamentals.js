@@ -153,6 +153,9 @@ async function us(ticker, reuters) {
   };
   // 12개월 선행 EPS = 다음 4개 분기 컨센서스 합(Zacks). 4개가 다 있어야 계산한다.
   const rows = fc && fc.data && fc.data.quarterlyForecast && fc.data.quarterlyForecast.rows;
+  // 나스닥 응답 자체를 못 받은 날은 표시해 두고 이전 선행 EPS 를 잇는다(아래 main) — 2026-12-12: C 의 선행 EPS 가
+  //   실행마다 받기 성공·실패를 오가며 생겼다 사라져 Top Pick 성장 점수와 3위(C ⇄ MTB)가 하루에도 뒤집혔다
+  if (!fc) o._fcFail = true;
   if (Array.isArray(rows) && rows.length >= 4) {
     const e4 = rows.slice(0, 4).map((r) => num(r.consensusEPSForecast));
     if (e4.every((v) => v != null)) o.feps = r2(e4.reduce((s, v) => s + v, 0));
@@ -214,10 +217,11 @@ function dyCheck(o, card, country, price) {
     list.push({ c, t: s.ticker, reuters: m ? decodeURIComponent(m[1]) : s.ticker, card: typeof s.dividendYield === "number" ? s.dividendYield : null });
   }));
   const items = {};
-  let fresh = 0, kept = 0, none = 0, secNew = 0;
+  let fresh = 0, kept = 0, none = 0, secNew = 0, fepsKept = 0;
   const day = new Date().toISOString().slice(0, 10);
   await mapLimit(list, 5, async (x) => {
     let v = x.c === "korea" ? await korea(x.t) : await us(x.t, x.reuters);
+    const isFresh = v !== undefined;
     if (v === undefined) { v = prev[x.t] || null; if (v) kept++; else none++; }
     else fresh++;
     if (!v) return;
@@ -228,6 +232,15 @@ function dyCheck(o, card, country, price) {
       const s = x.c === "korea" ? await krIndustry(x.t) : await usIndustry(x.t);
       if (s) { v.ind = s.ind; v.sec = s.sec; v.secAt = day; secNew++; }
       else if (pv && pv.secAt) { v.ind = pv.ind; v.sec = pv.sec; v.secAt = pv.secAt; }
+    }
+    // 선행 EPS(미국) — 받은 날을 적고, 나스닥 받기에 실패한 날은 7일 안에 받은 이전 값을 잇는다
+    if (x.c === "us") {
+      const fail = v._fcFail; delete v._fcFail;
+      if (!isFresh) { /* 이전 항목 통째 유지 — fepsAt 그대로 */ }
+      else if (v.feps != null) v.fepsAt = day;
+      else if (fail && pv && pv.feps != null && Date.parse(day) - Date.parse(pv.fepsAt || day) <= 7 * 864e5) {
+        v.feps = pv.feps; if (pv.rev4w) v.rev4w = pv.rev4w; v.fepsAt = pv.fepsAt || day; fepsKept++;
+      }
     }
     const q = QT.quotes && QT.quotes[x.t];
     dyCheck(v, x.card, x.c, q && q.price);
@@ -253,7 +266,7 @@ function dyCheck(o, card, country, price) {
     "//            q:{period, base(비교 분기), opLabel(영업이익|EBIT), rev/op/np:{v, yoy(%), turn(흑자전환 등)}, next:{period, rev, op}(다음 분기 컨센서스)} }\n" +
     "//   단위: 한국 재무 = 억원, 미국 재무 = 백만 달러(네이버 표기 그대로).\n" +
     "window.STOCK_FUND = " + JSON.stringify(F) + ";\n");
-  console.log("fundamentals.js 갱신: " + Object.keys(items).length + "/" + list.length + "종목 (신규 " + fresh + " · 이전 유지 " + kept + " · 실패 " + none + ")" +
+  console.log("fundamentals.js 갱신: " + Object.keys(items).length + "/" + list.length + "종목 (신규 " + fresh + " · 이전 유지 " + kept + " · 실패 " + none + (fepsKept ? " · 선행 EPS 이전 값 " + fepsKept : "") + ")" +
     " · 배당 의심 " + Object.values(items).filter((v) => v.dyFlag).length +
     " · 업종 " + Object.values(items).filter((v) => v.sec).length + "종목(새로 받음 " + secNew + ")");
 })();
