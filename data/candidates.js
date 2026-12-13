@@ -4,7 +4,7 @@
 window.CANDIDATES = {
  "asOf": "2026-12-13",
  "T": "2026-12-11",
- "screenAsOf": "2026-12-11",
+ "screenAsOf": "2026-12-13",
  "screenFresh": true,
  "beta": {
   "korea": 0.79,
@@ -1071,11 +1071,11 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/AIG/total"
     },
     {
-     "ticker": "TM",
-     "name": "TOYOTA MOTOR CORPORATION",
+     "ticker": "AEP",
+     "name": "American Electric Power",
      "status": "검증 대기",
-     "why": "배당성향 74.1% · 배당 3%",
-     "url": "https://m.stock.naver.com/worldstock/stock/TM/total"
+     "why": "배당 비감소 9년 · 배당성향 56.1% · 배당 3.1%",
+     "url": "https://m.stock.naver.com/worldstock/stock/AEP.O/total"
     },
     {
      "ticker": "KDP",
@@ -1085,11 +1085,11 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/KDP.O/total"
     },
     {
-     "ticker": "AEP",
-     "name": "American Electric Power",
+     "ticker": "TM",
+     "name": "TOYOTA MOTOR CORPORATION",
      "status": "검증 대기",
-     "why": "배당 비감소 9년 · 배당성향 56.1% · 배당 3.1%",
-     "url": "https://m.stock.naver.com/worldstock/stock/AEP.O/total"
+     "why": "배당성향 74.1% · 배당 3%",
+     "url": "https://m.stock.naver.com/worldstock/stock/TM/total"
     }
    ]
   }
