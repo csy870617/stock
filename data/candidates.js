@@ -2,8 +2,8 @@
 // groups["<country>|<theme>"] = {defects 편성 결격(state 결격|점검 필요|감시), list 후보(status 검증 통과|보류|검증 대기|근접 후보)}
 // 세션 판정은 data/candidate-notes.json(CLAUDE.md §3-7) — 이 파일을 직접 고치지 않는다.
 window.CANDIDATES = {
- "asOf": "2026-12-13",
- "T": "2026-12-11",
+ "asOf": "2026-12-14",
+ "T": "2026-12-14",
  "screenAsOf": "2026-12-13",
  "screenFresh": true,
  "beta": {
@@ -42,13 +42,7 @@ window.CANDIDATES = {
      "ticker": "402340",
      "name": "SK스퀘어",
      "state": "감시",
-     "flags": [
-      {
-       "k": "drop",
-       "msg": "5거래일 -14.2%(시장 중앙값 -1.2%) 급락 — 원인 확인",
-       "fresh": false
-      }
-     ],
+     "flags": [],
      "note": "5거래일 -11.8% 급락의 원인은 회사 고유 악재로 확인되지 않았다. 9월 분기 영업이익 +200.2%로 실적은 견조하고 하이닉스·반도체주 약세가 이어져, 원인 확인 전까지 감시한다.",
      "judged": "2026-12-09",
      "verdict": "형식",

@@ -2,7 +2,7 @@
 // Yahoo 시장지표(금리·일드커브·VIX·HY신용·달러·원달러·코스피)의 가중 합성 → 5단계.
 // 온디맨드 유동성(data/liquidity.js)이 있으면 그것을 우선 표시하고, 이 baseline 을 함께 보여준다.
 window.LIQUIDITY_AUTO = {
- "asOf": "2026-12-11",
+ "asOf": "2026-12-14",
  "note": "Yahoo 시장지표 기반 자동 baseline(금리·일드커브·VIX·HY신용·달러·원달러·코스피). 거시 이벤트·내러티브는 미반영 — 온디맨드 유동성이 보정.",
  "inputs": {
   "us10y": "4.88",
@@ -10,7 +10,7 @@ window.LIQUIDITY_AUTO = {
   "vix": "23.3",
   "hyg20": "-0.6",
   "dxy": "105.5",
-  "usdkrw": "1325"
+  "usdkrw": "1326"
  },
  "us": {
   "shortTerm": "신중",
@@ -27,112 +27,112 @@ window.LIQUIDITY_AUTO = {
  "korea": {
   "shortTerm": "부정",
   "midTerm": "부정",
-  "shortScore": -1,
+  "shortScore": -0.52,
   "midScore": -0.72,
   "drivers": [
-   "코스피 모멘텀(20d) (−2)",
    "글로벌 변동성 VIX (−1)",
    "글로벌 신용(20d) (−1)",
-   "달러 추세 (−1)"
+   "달러 추세 (−1)",
+   "원/달러 추세 (·0)"
   ]
  },
  "fed": {
-  "asOf": "2026-12-11",
-  "current": 4.133,
+  "asOf": "2026-12-14",
+  "current": 4.139,
   "meetings": [
    {
     "date": "2027-01-27",
     "rate": 4.34,
-    "stepBp": 20.7,
-    "cumBp": 20.7,
+    "stepBp": 20.1,
+    "cumBp": 20.1,
     "outcomes": [
      {
       "n": 1,
-      "p": 83
+      "p": 80
      },
      {
       "n": 0,
-      "p": 17
+      "p": 20
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.506,
-    "stepBp": 16.6,
-    "cumBp": 37.3,
+    "rate": 4.528,
+    "stepBp": 18.8,
+    "cumBp": 38.9,
     "outcomes": [
      {
-      "n": 1,
-      "p": 51
+      "n": 2,
+      "p": 56
      },
      {
-      "n": 2,
-      "p": 49
+      "n": 1,
+      "p": 44
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.585,
-    "stepBp": 7.9,
-    "cumBp": 45.2,
+    "rate": 4.6,
+    "stepBp": 7.2,
+    "cumBp": 46.1,
+    "outcomes": [
+     {
+      "n": 2,
+      "p": 84
+     },
+     {
+      "n": 1,
+      "p": 16
+     }
+    ]
+   },
+   {
+    "date": "2027-06-09",
+    "rate": 4.686,
+    "stepBp": 8.6,
+    "cumBp": 54.7,
     "outcomes": [
      {
       "n": 2,
       "p": 81
      },
      {
-      "n": 1,
+      "n": 3,
       "p": 19
      }
     ]
    },
    {
-    "date": "2027-06-09",
-    "rate": 4.664,
-    "stepBp": 7.9,
-    "cumBp": 53,
-    "outcomes": [
-     {
-      "n": 2,
-      "p": 88
-     },
-     {
-      "n": 3,
-      "p": 12
-     }
-    ]
-   },
-   {
     "date": "2027-07-28",
-    "rate": 4.685,
-    "stepBp": 2.1,
-    "cumBp": 55.2,
+    "rate": 4.7,
+    "stepBp": 1.4,
+    "cumBp": 56.1,
     "outcomes": [
      {
       "n": 2,
-      "p": 79
+      "p": 76
      },
      {
       "n": 3,
-      "p": 21
+      "p": 24
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.675,
-    "stepBp": -1,
-    "cumBp": 54.2,
+    "rate": 4.7,
+    "stepBp": 0,
+    "cumBp": 56.1,
     "outcomes": [
      {
       "n": 2,
-      "p": 83
+      "p": 76
      },
      {
       "n": 3,
-      "p": 17
+      "p": 24
      }
     ]
    }
@@ -140,12 +140,12 @@ window.LIQUIDITY_AUTO = {
   "source": "CBOT 연방기금금리 선물(ZQ, 야후) — 월물 가격으로 회의별 기대 금리를 푼 값(CME FedWatch 방식)"
  },
  "bok": {
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-14",
   "base": 3.25,
-  "call": 3.299,
+  "call": 3.307,
   "cd91": 3.42,
-  "y1": 3.645,
-  "y2": 3.665,
+  "y1": 3.641,
+  "y2": 3.662,
   "y3": 3.557,
   "exp3m": {
    "rate": 3.24,
@@ -154,8 +154,8 @@ window.LIQUIDITY_AUTO = {
    "label": "3개월 동결 기대"
   },
   "exp12m": {
-   "rate": 3.595,
-   "chg": 0.345,
+   "rate": 3.591,
+   "chg": 0.341,
    "sd": 0.17,
    "label": "1년 인상 기대 — 기간 평균 금리가 지금보다 인상 약 1.4회분 높다"
   },
