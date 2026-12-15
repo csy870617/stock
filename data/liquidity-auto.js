@@ -38,76 +38,92 @@ window.LIQUIDITY_AUTO = {
  },
  "fed": {
   "asOf": "2026-12-15",
-  "current": 4.138,
+  "current": 4.143,
   "meetings": [
    {
     "date": "2027-01-27",
-    "rate": 4.345,
-    "stepBp": 20.7,
-    "cumBp": 20.7,
+    "rate": 4.355,
+    "stepBp": 21.2,
+    "cumBp": 21.2,
     "outcomes": [
      {
       "n": 1,
-      "p": 83
+      "p": 85
      },
      {
       "n": 0,
-      "p": 17
+      "p": 15
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.511,
-    "stepBp": 16.6,
-    "cumBp": 37.3,
+    "rate": 4.532,
+    "stepBp": 17.7,
+    "cumBp": 39,
     "outcomes": [
      {
-      "n": 1,
-      "p": 51
+      "n": 2,
+      "p": 56
      },
      {
-      "n": 2,
-      "p": 49
+      "n": 1,
+      "p": 44
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.575,
-    "stepBp": 6.4,
-    "cumBp": 43.7,
+    "rate": 4.605,
+    "stepBp": 7.3,
+    "cumBp": 46.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 75
+      "p": 85
      },
      {
       "n": 1,
-      "p": 25
+      "p": 15
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.646,
+    "rate": 4.676,
     "stepBp": 7.1,
-    "cumBp": 50.8,
+    "cumBp": 53.4,
     "outcomes": [
      {
       "n": 2,
-      "p": 97
+      "p": 86
      },
      {
       "n": 3,
-      "p": 3
+      "p": 14
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.65,
-    "stepBp": 0.4,
+    "rate": 4.675,
+    "stepBp": -0.1,
+    "cumBp": 53.2,
+    "outcomes": [
+     {
+      "n": 2,
+      "p": 87
+     },
+     {
+      "n": 3,
+      "p": 13
+     }
+    ]
+   },
+   {
+    "date": "2027-09-15",
+    "rate": 4.655,
+    "stepBp": -2,
     "cumBp": 51.2,
     "outcomes": [
      {
@@ -117,22 +133,6 @@ window.LIQUIDITY_AUTO = {
      {
       "n": 3,
       "p": 5
-     }
-    ]
-   },
-   {
-    "date": "2027-09-15",
-    "rate": 4.64,
-    "stepBp": -1,
-    "cumBp": 50.2,
-    "outcomes": [
-     {
-      "n": 2,
-      "p": 99
-     },
-     {
-      "n": 3,
-      "p": 1
      }
     ]
    }
