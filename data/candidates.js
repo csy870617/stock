@@ -3,7 +3,7 @@
 // 세션 판정은 data/candidate-notes.json(CLAUDE.md §3-7) — 이 파일을 직접 고치지 않는다.
 window.CANDIDATES = {
  "asOf": "2026-12-15",
- "T": "2026-12-14",
+ "T": "2026-12-15",
  "screenAsOf": "2026-12-15",
  "screenFresh": true,
  "beta": {
@@ -1127,16 +1127,6 @@ window.CANDIDATES = {
     "id:rank": "hvy1pp"
    }
   },
-  "korea|value|000270": {
-   "gone": {
-    "trend": [
-     "2026-11-23",
-     "2026-11-30",
-     "1mi8h6k",
-     0
-    ]
-   }
-  },
   "korea|value|001120": {
    "scheme": "keys",
    "theme": {
@@ -1153,16 +1143,6 @@ window.CANDIDATES = {
    "scheme": "keys",
    "theme": {
     "gate": "-"
-   }
-  },
-  "korea|dividend|047050": {
-   "gone": {
-    "trend": [
-     "2026-11-23",
-     "2026-11-30",
-     "pmt6ko",
-     0
-    ]
    }
   },
   "us|value|GM": {
