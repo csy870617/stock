@@ -581,13 +581,6 @@ window.STOCK_QUOTES = {
    "close": 354.91,
    "closeDate": "2026-12-14"
   },
-  "GILD": {
-   "price": 159.62,
-   "date": "2026-12-14",
-   "changePct": -4,
-   "close": 159.62,
-   "closeDate": "2026-12-14"
-  },
   "BRK.B": {
    "price": 561.38,
    "date": "2026-12-14",
@@ -686,18 +679,18 @@ window.STOCK_QUOTES = {
    "close": 297.27,
    "closeDate": "2026-12-14"
   },
-  "MEDP": {
-   "price": 608.6,
-   "date": "2026-12-14",
-   "changePct": 1.4,
-   "close": 608.6,
-   "closeDate": "2026-12-14"
-  },
   "CBRE": {
    "price": 131.84,
    "date": "2026-12-14",
    "changePct": -2.4,
    "close": 131.84,
+   "closeDate": "2026-12-14"
+  },
+  "WM": {
+   "price": 239.09,
+   "date": "2026-12-14",
+   "changePct": -0.6,
+   "close": 239.09,
    "closeDate": "2026-12-14"
   }
  },
@@ -709,7 +702,7 @@ window.STOCK_QUOTES = {
    "changePct": -2.4,
    "close": 5010.04,
    "closeDate": "2026-12-15",
-   "at": "2026-12-15T09:12:37Z"
+   "at": "2026-12-15T09:20:02Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -718,7 +711,7 @@ window.STOCK_QUOTES = {
    "changePct": -1.2,
    "close": 6984.58,
    "closeDate": "2026-12-14",
-   "at": "2026-12-15T09:12:37Z"
+   "at": "2026-12-15T09:20:02Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -727,7 +720,7 @@ window.STOCK_QUOTES = {
    "changePct": -0.8,
    "close": 210.23,
    "closeDate": "2026-12-14",
-   "at": "2026-12-15T09:12:37Z"
+   "at": "2026-12-15T09:20:02Z"
   }
  }
 };
