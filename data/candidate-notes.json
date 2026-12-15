@@ -1360,11 +1360,16 @@
         ]
       },
       "C": {
-        "verdict": "없음",
-        "note": "3분기 매출 +8%·순이익 약 +40%, 순이자이익·ROTCE 목표 상향",
-        "asOf": "2026-10-18",
+        "verdict": "형식",
+        "note": "매출·EBIT 증가 조건에 걸렸으나 최근 분기 매출·순이익 −100%는 결측 오류로 보이며, 3분기 순이익 52억 달러·매출 238억 달러로 성장이 확인된다. 다음 실적 발표 때 데이터 정정 여부를 본다.",
+        "asOf": "2026-12-15",
         "flags": [
-          "earn"
+          "theme"
+        ],
+        "by": "ai",
+        "sources": [
+          "https://vestedfinance.com/blog/us-stocks/citigroup-q3-earnings-2026/",
+          "https://www.tradingview.com/news/tradingview:00e087b3714d6:0-citigroup-reports-q3-2026-net-income-5-2b-revenues-23-8b-eps-2-85/"
         ]
       },
       "GS": {

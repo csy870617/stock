@@ -2,87 +2,94 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-11T23:59:52.702Z",
+  "at": "2026-12-15T02:39:46.967Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
-  "pending": 0,
-  "judged": 0,
-  "items": [],
+  "pending": 1,
+  "judged": 1,
+  "items": [
+   {
+    "g": "us|value",
+    "t": "C",
+    "name": "Citigroup",
+    "verdict": "형식"
+   }
+  ],
   "usage": {
-   "calls": 0,
-   "input": 0,
-   "output": 0,
+   "calls": 2,
+   "input": 27931,
+   "output": 1764,
    "cacheRead": 0,
-   "searches": 0,
-   "usd": 0
+   "searches": 3,
+   "usd": 0.074
   }
  },
  "news": {
-  "at": "2026-12-12T00:03:53.247Z",
+  "at": "2026-12-15T02:44:16.189Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 99,
   "fetched": 99,
-  "called": 82,
-  "lines": 75,
+  "called": 92,
+  "lines": 71,
   "usage": {
-   "calls": 82,
-   "input": 126521,
-   "output": 5639,
+   "calls": 92,
+   "input": 137706,
+   "output": 5979,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.015
+   "usd": 0.017
   }
  },
  "daily": {
-  "at": "2026-12-12T00:01:17.336Z",
-  "T": "2026-12-11",
+  "at": "2026-12-15T02:41:44.114Z",
+  "T": "2026-12-14",
   "basis": {
-   "kr": "2026-12-11",
-   "us": "2026-12-11"
+   "kr": "2026-12-14",
+   "us": "2026-12-14"
   },
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-12T00:03:53.171Z",
+   "at": "2026-12-15T02:44:16.112Z",
    "basis": {
-    "kr": "2026-12-11",
-    "us": "2026-12-11"
+    "kr": "2026-12-14",
+    "us": "2026-12-14"
    },
    "items": {
     "market": {
-     "sig": "미국 연준의 추가 긴축 우려와 AI 데이터센터 자금 조달 불안이 겹친 한#9njzmr",
+     "sig": "미국은 AI 투자자금 조달 의구심과 금리 걱정에 나스닥 -1.18%, 다#9t8mqo",
      "basis": {
-      "kr": "2026-12-11",
-      "us": "2026-12-11"
+      "kr": "2026-12-14",
+      "us": "2026-12-14"
      }
     },
     "liquidity": {
-     "sig": "미국은 돈의 흐름이 5년 하위 12%로 빠지는 가운데 1월 추가 인상이 #39iefw",
+     "sig": "미국은 돈의 흐름이 5년 하위 10%로 많이 빠지고 신용 경고가 2개 켜#o2swck",
      "basis": {
-      "kr": "2026-12-11",
-      "us": "2026-12-11"
+      "kr": "2026-12-14",
+      "us": "2026-12-14"
      }
     },
     "indexNotes": {
-     "sig": "하락세 — 일봉 구름 아래·음운, 머리위 매물 85%로 위쪽에 거래가 몰#q26x2b",
+     "sig": "하락세. 구름 아래지만 MACD가 시그널을 상회했고 RSI는 46.3이다#1fgvpni",
      "basis": {
-      "kr": "2026-12-11",
-      "us": "2026-12-11"
+      "kr": "2026-12-14",
+      "us": "2026-12-14"
      }
     },
     "topPicks": {
-     "sig": "흑자·희석 없음 등 건강 조건을 통과했고, 증권사 예상 이익 성장 +17#17xnd0c",
+     "sig": "흑자·희석 없음 등 건강 조건을 통과했고, 증권사 예상 이익 성장 +17#x2ud3u",
      "basis": {
-      "kr": "2026-12-11",
-      "us": "2026-12-10"
+      "kr": "2026-12-14",
+      "us": "2026-12-11"
      }
     }
    }
   },
   "inputs": {
-   "market": "6uebms",
-   "indexNotes": "1t5owso"
+   "market": "1325l86",
+   "indexNotes": "1fzg1k"
   },
   "wrote": [
    "liquidity",
@@ -90,19 +97,19 @@ window.AI_STATUS = {
    "market"
   ],
   "sig": {
-   "liquidity": "미국은 돈의 흐름이 5년 하위 12%로 빠지는 가운데 1월 추가 인상이 #39iefw",
-   "indexNotes": "하락세 — 일봉 구름 아래·음운, 머리위 매물 85%로 위쪽에 거래가 몰#q26x2b",
-   "market": "미국 연준의 추가 긴축 우려와 AI 데이터센터 자금 조달 불안이 겹친 한#9njzmr",
+   "liquidity": "미국은 돈의 흐름이 5년 하위 10%로 많이 빠지고 신용 경고가 2개 켜#o2swck",
+   "indexNotes": "하락세. 구름 아래지만 MACD가 시그널을 상회했고 RSI는 46.3이다#1fgvpni",
+   "market": "미국은 AI 투자자금 조달 의구심과 금리 걱정에 나스닥 -1.18%, 다#9t8mqo",
    "topPicks": "흑자·희석 없음 등 건강 조건을 통과했고, 증권사 예상 이익 성장 +17#10n796t"
   },
   "sources": 40,
   "usage": {
    "calls": 2,
-   "input": 200175,
-   "output": 14981,
+   "input": 224346,
+   "output": 13340,
    "cacheRead": 0,
    "searches": 6,
-   "usd": 1.1
+   "usd": 1.164
   },
   "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes"
  }

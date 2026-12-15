@@ -1,47 +1,46 @@
 // 유동성 판단(온디맨드) — 시장지표 baseline(data/liquidity-auto.js, 매일 자동)을 거시 이벤트·내러티브로 보정/덮어쓰기.
 // 앱은 이 파일이 있으면 우선 표시하고 baseline 을 병기, 없으면 baseline 을 게이지로 쓴다.
 window.LIQUIDITY_DATA = {
- "asOf": "2026-12-14",
- "headline": "미국은 흐름 점수가 5년 하위 13%로 많이 빠지는 중이고 1월 추가 인상 기대가 이어진다. 한국은 예탁금·신용융자 감소에 외국인 7거래일 연속 매도가 겹쳤다. 두 나라 모두 단기 부정·중기 신중이다.",
- "headlineUS": "흐름 점수 -0.69(5년 하위 13%)에 달러 강세·금융여건 악화가 겹쳐 단기 부정이다. 과거에는 흐름 점수가 하위 3분의 1일 때도 다음 12개월 초과수익 평균이 플러스(+9.9%)였어서 중기는 신중이다.",
- "headlineKR": "투자자예탁금 3개월 -14.3%, 신용융자 -23.2%로 개인 자금이 빠지고 외국인 매도도 이어져 단기 부정이다. 흐름 점수 -0.22는 '빠지는 중'이지만 5년 중 37% 위치라 중기는 신중이다.",
+ "asOf": "2026-12-15",
+ "headline": "미국은 돈의 흐름이 5년 하위 10%로 많이 빠지고 신용 경고가 2개 켜졌고, 한국도 예탁금·신용융자가 크게 줄어 두 나라 모두 단기 부정·중기 신중이다.",
+ "headlineUS": "흐름 점수 -0.77(5년 하위 10%)에 신용 경고 2/4가 켜졌고, 1월 추가 인상 확률은 83%다. 단기 부정, 중기 신중이다.",
+ "headlineKR": "예탁금 3개월 -14.9%, 신용융자 -22.4%로 개인 자금이 빠지고 외국인 매도가 이어진다. 단기 부정, 중기 신중이다.",
  "us": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "흐름 점수 -0.69로 최근 5년 하위 13%, '많이 빠지는 중' 단계다. 금융여건지수가 3개월 새 +0.116 악화해 신용 경고 4개 중 1개가 켜졌다.",
-   "달러인덱스 105.68은 3개월 +6.3%로 '빠짐'에 속한다. 연준 순유동성 5.88조 달러(3개월 +0.3%)와 신용 스프레드 1.56%p(+5bp)는 보통이다.",
-   "시장 심리는 12/11 기준 11로 극도의 공포 구간이다. 과거 이 구간 뒤 3개월 안에 S&P 500이 10% 넘게 더 빠진 경우는 31%(그 밖 8%)였다.",
-   "연방기금금리 선물에 반영된 1/27 FOMC 인상 확률은 80%다. 6월까지 기대 금리는 4.69%로 지금(4.14%)보다 약 55bp 높다."
+   "흐름 점수는 -0.77로 최근 5년 하위 10% 위치이고, 신용 스프레드 1.6%p(3개월 +10bp)와 금융여건지수(3개월 +0.116)가 빠지는 쪽이다.",
+   "신용 경고 2/4가 켜진 국면에서는 과거 3개월 안 S&P500 -10% 하락이 28%(그 밖 7%)였고, 극도의 공포(8.8) 달 뒤에도 31%였다. 단기는 baseline(신중)보다 낮게 본다.",
+   "연방기금금리 선물은 1월 +25bp 83%, 6월까지 +50bp 98%를 반영한다. 달러인덱스도 3개월 +6.5%로 여건을 조인다.",
+   "흐름 점수 하위 3분의 1에서도 다음 12개월 평균 초과수익은 +9.9%였고, 연준 순유동성은 5.88조 달러(3개월 +0.3%)로 보통이다. 그래서 중기는 baseline(부정)보다 한 단계 높은 신중으로 둔다."
   ]
  },
  "korea": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "투자자예탁금 92.3조원(3개월 -14.3%)과 신용융자 24.5조원(3개월 -23.2%)이 함께 줄었다. 과거에는 이런 구간 뒤 3개월 코스피가 약했다.",
-   "외국인은 12/14까지 코스피에서 7거래일 연속 순매도했고, 최근 3개월 순매수 합은 -55.3조원이다.",
-   "흐름 점수는 -0.22로 5년 중 37% 위치('빠지는 중')다. 회사채 스프레드 0.68%p(3개월 -2bp)와 원/달러 1,326원(3개월 -1.4%)은 보통이다.",
-   "시장 금리는 기준금리 3.25%가 3개월 동안 동결되고 1년 안에 약 1.4회 인상될 것을 반영한다. 시장 심리는 10.3으로 극도의 공포 구간이다."
+   "투자자예탁금은 91.2조원으로 3개월 -14.9%다. 예탁금 감소 하위 3분의 1 구간에서 다음 3개월 코스피 초과수익은 평균 -1.9%였다.",
+   "신용융자는 24.7조원으로 3개월 -22.4% 줄었고, 외국인은 -55.3조원 순매도로 빠지는 쪽이다.",
+   "흐름 점수는 -0.24로 5년 하위 37% 위치이고, 회사채 스프레드 0.68%p(3개월 -2bp)·원/달러(3개월 -1.1%)·연준 순유동성(+0.3%)은 보통이다. 그래서 중기는 baseline(부정)보다 한 단계 높은 신중으로 둔다."
   ]
  },
- "nextCheck": "코스피가 지지 5,103을 지키는지와 저항 5,227을 넘는지, 외국인 연속 매도가 멈추는지, 투자자예탁금·신용융자 감소 속도, 1/27 FOMC 결정을 확인한다.",
+ "nextCheck": "12/15 미국 PPI와 1월 FOMC 인상 확률(현재 83%), 나스닥 22,513·코스피 5,103 지지선 유지 여부, 투자자예탁금 추이를 확인한다.",
  "sources": [
-  "https://www.businesskorea.co.kr/news/articleView.html?idxno=283684",
-  "https://www.seoul.co.kr/news/economy/securities/2026/12/14/20261214500235",
-  "https://www.news1.kr/finance/market-exr/6386304",
-  "https://biz.heraldcorp.com/article/10968985",
-  "https://www.business-standard.com/amp/markets/commodities/oil-prices-slump-6-to-lowest-since-august-on-easing-iran-war-concerns-126121300144_1.html"
+  "https://qz.com/musalem-st-louis-fed-rate-hikes-spring-121426",
+  "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-14",
+  "https://www.cnbc.com/2026/12/14/treasury-yields-bonds-fed.html",
+  "https://www.etoday.co.kr/news/view/2660637"
  ],
  "policyNews": {
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "us": {
    "stance": "매파",
-   "note": "FOMC는 12/9 만장일치로 기준금리를 0.25%p 올려 4.00~4.25%로 정했고, 점도표는 2027년 추가 인상을 시사했다. 워시 의장은 1월 추가 인상 여부에 대해 물가가 제때 목표로 돌아온다는 확신이 기준이라고만 밝혔다.",
+   "note": "FOMC는 12/9 기준금리를 0.25%p 올려 4.00~4.25%로 정했다. 무살렘 세인트루이스 연은 총재는 12/14 근원 인플레이션이 3.5% 가까이로 너무 높다며 봄까지 몇 차례 추가 인상을 예상했다.",
    "sources": [
-    "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
-    "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
-    "https://www.foxbusiness.com/economy/fed-chair-kevin-warsh-says-rate-hike-aims-protect-americans-buying-power"
+    "https://qz.com/musalem-st-louis-fed-rate-hikes-spring-121426",
+    "https://www.brecorder.com/news/40453568/feds-musalem-tells-cnbc-that-interest-rates-need-to-rise",
+    "https://www.bloomberg.com/news/articles/2026-12-14/fed-s-musalem-says-a-few-more-rate-hikes-needed-to-tame-prices",
+    "https://www.cnbc.com/2026/12/14/treasury-yields-bonds-fed.html"
    ]
   },
   "korea": {
