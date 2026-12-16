@@ -2,7 +2,7 @@
 // Yahoo 시장지표(금리·일드커브·VIX·HY신용·달러·원달러·코스피)의 가중 합성 → 5단계.
 // 온디맨드 유동성(data/liquidity.js)이 있으면 그것을 우선 표시하고, 이 baseline 을 함께 보여준다.
 window.LIQUIDITY_AUTO = {
- "asOf": "2026-12-15",
+ "asOf": "2026-12-16",
  "note": "Yahoo 시장지표 기반 자동 baseline(금리·일드커브·VIX·HY신용·달러·원달러·코스피). 거시 이벤트·내러티브는 미반영 — 온디맨드 유동성이 보정.",
  "inputs": {
   "us10y": "4.84",
@@ -37,7 +37,7 @@ window.LIQUIDITY_AUTO = {
   ]
  },
  "fed": {
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-16",
   "current": 4.138,
   "meetings": [
    {
@@ -58,56 +58,56 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-03-17",
-    "rate": 4.511,
-    "stepBp": 16.6,
-    "cumBp": 37.3,
+    "rate": 4.5,
+    "stepBp": 15.5,
+    "cumBp": 36.2,
     "outcomes": [
      {
       "n": 1,
-      "p": 51
+      "p": 55
      },
      {
       "n": 2,
-      "p": 49
+      "p": 45
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.57,
-    "stepBp": 5.9,
-    "cumBp": 43.2,
+    "rate": 4.565,
+    "stepBp": 6.5,
+    "cumBp": 42.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 73
+      "p": 71
      },
      {
       "n": 1,
-      "p": 27
+      "p": 29
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.634,
-    "stepBp": 6.4,
-    "cumBp": 49.6,
+    "rate": 4.636,
+    "stepBp": 7.1,
+    "cumBp": 49.8,
     "outcomes": [
      {
       "n": 2,
-      "p": 98
+      "p": 99
      },
      {
       "n": 1,
-      "p": 2
+      "p": 1
      }
     ]
    },
    {
     "date": "2027-07-28",
     "rate": 4.625,
-    "stepBp": -0.9,
+    "stepBp": -1.1,
     "cumBp": 48.7,
     "outcomes": [
      {
@@ -122,17 +122,17 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-09-15",
-    "rate": 4.595,
-    "stepBp": -3,
-    "cumBp": 45.7,
+    "rate": 4.585,
+    "stepBp": -4,
+    "cumBp": 44.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 83
+      "p": 79
      },
      {
       "n": 1,
-      "p": 17
+      "p": 21
      }
     ]
    }
@@ -145,8 +145,8 @@ window.LIQUIDITY_AUTO = {
   "call": 3.315,
   "cd91": 3.42,
   "y1": 3.655,
-  "y2": 3.656,
-  "y3": 3.515,
+  "y2": 3.602,
+  "y3": 3.496,
   "exp3m": {
    "rate": 3.24,
    "chg": -0.01,

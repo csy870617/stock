@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-15T15:02:42.433Z",
+  "at": "2026-12-16T02:43:15.790Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,57 +18,57 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-12-15T15:04:19.588Z",
+  "at": "2026-12-16T02:47:39.392Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 98,
   "fetched": 98,
-  "called": 77,
-  "lines": 77,
+  "called": 86,
+  "lines": 72,
   "usage": {
-   "calls": 77,
-   "input": 123953,
-   "output": 5082,
+   "calls": 86,
+   "input": 134132,
+   "output": 5583,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.015
+   "usd": 0.016
   }
  },
  "daily": {
-  "at": "2026-12-15T06:54:37.338Z",
+  "at": "2026-12-16T02:44:28.511Z",
   "T": "2026-12-15",
   "basis": {
    "kr": "2026-12-15",
-   "us": "2026-12-14"
+   "us": "2026-12-15"
   },
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-15T15:04:19.457Z",
+   "at": "2026-12-16T02:47:39.312Z",
    "basis": {
     "kr": "2026-12-15",
-    "us": "2026-12-14"
+    "us": "2026-12-15"
    },
    "items": {
     "market": {
-     "sig": "미국 증시가 은행·반도체 약세로 1% 넘게 밀려 S&P500이 다시 조정#1iosg48",
+     "sig": "미국은 AI 수익성·인플레이션·금리 우려가 겹치며 이틀째 하락해 다우가 #1tc0z95",
      "basis": {
       "kr": "2026-12-15",
-      "us": "2026-12-14"
+      "us": "2026-12-15"
      }
     },
     "liquidity": {
-     "sig": "미국은 돈의 흐름이 5년 하위 10%로 빠지고 신용 경고가 2개 켜졌고,#1cjqv5x",
+     "sig": "두 나라 모두 돈이 빠지는 국면이다 — 미국은 흐름 점수가 5년 하위 5#ev5trb",
      "basis": {
       "kr": "2026-12-15",
-      "us": "2026-12-14"
+      "us": "2026-12-15"
      }
     },
     "indexNotes": {
-     "sig": "하락세 — 구름 아래이지만 MACD는 시그널 위이고 RSI 43.6이다.#16jepcp",
+     "sig": "하락세 — 일봉 구름 아래·음운이지만 전환>기준, MACD 시그널 상회,#13r7r5n",
      "basis": {
       "kr": "2026-12-15",
-      "us": "2026-12-14"
+      "us": "2026-12-15"
      }
     },
     "topPicks": {
@@ -81,31 +81,29 @@ window.AI_STATUS = {
    }
   },
   "inputs": {
-   "market": "ovdg5h",
-   "indexNotes": "c3lkf5"
+   "market": "1n4i8mo",
+   "indexNotes": "10co3wc"
   },
   "wrote": [
    "liquidity",
    "indexNotes",
-   "market",
-   "topPicks"
+   "market"
   ],
   "sig": {
-   "liquidity": "미국은 돈의 흐름이 5년 하위 10%로 빠지고 신용 경고가 2개 켜졌고,#14f2kqg",
-   "indexNotes": "하락세 — 구름 아래이지만 MACD는 시그널 위로 올라섰고 RSI 43.#u704ht",
-   "market": "미국 증시가 은행·반도체 약세로 1% 넘게 밀려 S&P500이 다시 조정#v5kog3",
+   "liquidity": "두 나라 모두 돈이 빠지는 국면이다 — 미국은 흐름 점수가 5년 하위 5#ev5trb",
+   "indexNotes": "하락세 — 일봉 구름 아래·음운이지만 전환>기준, MACD 시그널 상회,#13r7r5n",
+   "market": "미국은 AI 수익성·인플레이션·금리 우려가 겹치며 이틀째 하락해 다우가 #1tc0z95",
    "topPicks": "주식 수를 연 2.9% 줄이고 배당을 이어가는 주주환원에 증권사 예상 이#14zuv06"
   },
   "sources": 40,
   "usage": {
    "calls": 2,
-   "input": 338972,
-   "output": 13653,
+   "input": 315060,
+   "output": 17226,
    "cacheRead": 0,
    "searches": 6,
-   "usd": 1.629
+   "usd": 1.605
   },
-  "checkedAt": "2026-12-15T15:04:19.457Z",
-  "skipped": "오늘(2026-12-15) 몫이 이미 최신 — 루틴 세션이 작성"
+  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes"
  }
 };
