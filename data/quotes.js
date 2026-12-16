@@ -588,13 +588,6 @@ window.STOCK_QUOTES = {
    "close": 554.25,
    "closeDate": "2026-12-15"
   },
-  "TMO": {
-   "price": 662.67,
-   "date": "2026-12-15",
-   "changePct": -1.4,
-   "close": 662.67,
-   "closeDate": "2026-12-15"
-  },
   "ECL": {
    "price": 294.13,
    "date": "2026-12-15",
@@ -702,7 +695,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.6,
    "close": 5039.69,
    "closeDate": "2026-12-16",
-   "at": "2026-12-16T09:12:41Z"
+   "at": "2026-12-16T09:23:08Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -711,7 +704,7 @@ window.STOCK_QUOTES = {
    "changePct": -1.3,
    "close": 6893.46,
    "closeDate": "2026-12-15",
-   "at": "2026-12-16T09:12:41Z"
+   "at": "2026-12-16T09:23:08Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -720,7 +713,7 @@ window.STOCK_QUOTES = {
    "changePct": -1.3,
    "close": 207.44,
    "closeDate": "2026-12-15",
-   "at": "2026-12-16T09:12:41Z"
+   "at": "2026-12-16T09:23:09Z"
   }
  }
 };
