@@ -83,7 +83,7 @@ window.COVERAGE_STATUS = {
    "label": "목표가 재검증",
    "fresh": 100,
    "total": 100,
-   "oldestDays": 4,
+   "oldestDays": 3,
    "ok": true
   },
   {
@@ -118,11 +118,11 @@ window.COVERAGE_STATUS = {
    "fresh": 8,
    "total": 8,
    "unit": "그룹",
-   "oldestDays": 4,
+   "oldestDays": 0,
    "ok": true
   }
  ],
  "ok": true,
  "overdue": [],
- "dataHash": "8b88301d0214"
+ "dataHash": "60e8c62255b5"
 };
