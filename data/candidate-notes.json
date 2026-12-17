@@ -1287,14 +1287,14 @@
       },
       "MU": {
         "verdict": "없음",
-        "note": "이번 주 하락은 AI 반도체·메모리 업종 전체의 매도(SK하이닉스·삼성전자 6~7% 급락, 아시아 증시 2020년 3월 이후 최악의 한 주)에서 나왔다. 가이던스 하향 같은 회사 고유 악재는 확인되지 않았다.",
-        "asOf": "2026-11-20",
+        "note": "FY27 1분기(12/3 마감) 매출·EPS 모두 회사 가이던스 상단을 넘었고, 2분기 매출 가이던스를 전분기보다 높게 제시하고 자사주 매입 한도를 늘렸다. 가이던스 하향·역성장 없음.",
+        "asOf": "2026-12-17",
         "flags": [
-          "drop"
+          "earn"
         ],
         "sources": [
-          "https://247wallst.com/investing/2026/11/19/south-koreas-stock-market-sinks-4-6-as-kospi-heavyweights-sk-hynix-and-samsung-fall-6-after-wall-streets-ai-selloff",
-          "https://www.investing.com/news/stock-market-news/asia-stocks-slide-to-7mth-low-with-skorea-taiwan-worst-hit-by-ai-rout-5040572"
+          "https://www.stocktitan.net/news/MU/micron-technology-inc-reports-record-results-for-the-first-quarter-qjlfmydl3gzl.html",
+          "https://qz.com/micron-record-revenue-guidance-ai-memory-demand-121726"
         ]
       },
       "ANET": {

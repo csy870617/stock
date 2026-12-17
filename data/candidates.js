@@ -8,7 +8,7 @@ window.CANDIDATES = {
  "screenFresh": true,
  "beta": {
   "korea": 0.8,
-  "us": 0.9
+  "us": 0.88
  },
  "groups": {
   "korea|core": {
