@@ -595,13 +595,6 @@ window.STOCK_QUOTES = {
    "close": 558.17,
    "closeDate": "2026-12-16"
   },
-  "ECL": {
-   "price": 296.92,
-   "date": "2026-12-16",
-   "changePct": 0.9,
-   "close": 296.92,
-   "closeDate": "2026-12-16"
-  },
   "RSG": {
    "price": 241.58,
    "date": "2026-12-16",
@@ -679,13 +672,6 @@ window.STOCK_QUOTES = {
    "close": 304.9,
    "closeDate": "2026-12-16"
   },
-  "CBRE": {
-   "price": 131.24,
-   "date": "2026-12-16",
-   "changePct": 0.9,
-   "close": 131.24,
-   "closeDate": "2026-12-16"
-  },
   "WM": {
    "price": 234.32,
    "date": "2026-12-16",
@@ -709,7 +695,7 @@ window.STOCK_QUOTES = {
    "changePct": 2.3,
    "close": 5153.66,
    "closeDate": "2026-12-17",
-   "at": "2026-12-17T09:12:30Z"
+   "at": "2026-12-17T13:42:03Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -718,7 +704,7 @@ window.STOCK_QUOTES = {
    "changePct": 1.2,
    "close": 6974.08,
    "closeDate": "2026-12-16",
-   "at": "2026-12-17T09:12:30Z"
+   "at": "2026-12-17T13:42:03Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -727,7 +713,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.7,
    "close": 208.96,
    "closeDate": "2026-12-16",
-   "at": "2026-12-17T09:12:30Z"
+   "at": "2026-12-17T13:42:03Z"
   }
  }
 };
