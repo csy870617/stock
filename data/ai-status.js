@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-16T09:17:15.768Z",
+  "at": "2026-12-17T01:34:48.172Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,61 +18,61 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-12-16T09:22:38.707Z",
+  "at": "2026-12-17T01:39:15.629Z",
   "model": "claude-haiku-5-5",
   "ok": true,
-  "stocks": 98,
-  "fetched": 98,
-  "called": 57,
-  "lines": 77,
+  "stocks": 99,
+  "fetched": 99,
+  "called": 86,
+  "lines": 80,
   "usage": {
-   "calls": 57,
-   "input": 107108,
-   "output": 4117,
+   "calls": 86,
+   "input": 134361,
+   "output": 5948,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.013
+   "usd": 0.016
   }
  },
  "daily": {
-  "at": "2026-12-16T09:18:50.698Z",
+  "at": "2026-12-17T01:36:19.048Z",
   "T": "2026-12-16",
   "basis": {
    "kr": "2026-12-16",
-   "us": "2026-12-15"
+   "us": "2026-12-16"
   },
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-16T09:22:38.602Z",
+   "at": "2026-12-17T01:39:15.537Z",
    "basis": {
     "kr": "2026-12-16",
-    "us": "2026-12-15"
+    "us": "2026-12-16"
    },
    "items": {
     "market": {
-     "sig": "미국은 근원 생산자물가 상회와 2027년 추가 금리 인상 우려로 다우가 #kigor7",
+     "sig": "12/16 미국과 한국 증시는 반도체를 중심으로 반등했다. 나스닥은 +1#hijtd2",
      "basis": {
       "kr": "2026-12-16",
-      "us": "2026-12-15"
+      "us": "2026-12-16"
      }
     },
     "liquidity": {
-     "sig": "미국은 흐름 점수 5년 하위 10%에 신용 경고 2개, 한국은 예탁금·신#11hum18",
+     "sig": "미국과 한국 모두 돈이 빠지는 국면이다. 미국은 신용 경고와 연준 추가 #ain3y3",
      "basis": {
       "kr": "2026-12-16",
-      "us": "2026-12-15"
+      "us": "2026-12-16"
      }
     },
     "indexNotes": {
-     "sig": "하락세 — 일봉 구름 아래지만 전환선>기준선·MACD 시그널 상회로 반등#15gibvc",
+     "sig": "하락세다. 일봉 구름 아래에 있고 위쪽 매물이 86%다. 다만 전환선이 #1pevg5q",
      "basis": {
       "kr": "2026-12-16",
-      "us": "2026-12-15"
+      "us": "2026-12-16"
      }
     },
     "topPicks": {
-     "sig": "건강 조건을 통과했고 3년 매출 연평균 20.7% 성장으로 성장 점수가 #2s5452",
+     "sig": "3년 매출 연 +20.7%와 3분기 영업이익 +33.9%로 성장 쪽 만점#xcf70b",
      "basis": {
       "kr": "2026-12-16",
       "us": "2026-12-15"
@@ -81,29 +81,29 @@ window.AI_STATUS = {
    }
   },
   "inputs": {
-   "market": "acbi71",
-   "indexNotes": "8pksyz"
+   "market": "bqvw7o",
+   "indexNotes": "4tjyyk"
   },
   "wrote": [
    "liquidity",
    "indexNotes",
-   "market",
-   "topPicks"
+   "market"
   ],
   "sig": {
-   "liquidity": "미국은 흐름 점수 5년 하위 10%에 신용 경고 2개, 한국은 예탁금·신#11hum18",
-   "indexNotes": "하락세 — 일봉 구름 아래지만 전환선>기준선·MACD 시그널 상회로 반등#15gibvc",
-   "market": "미국은 근원 생산자물가 상회와 2027년 추가 금리 인상 우려로 다우가 #kigor7",
+   "liquidity": "미국과 한국 모두 돈이 빠지는 국면이다. 미국은 신용 경고와 연준 추가 #ain3y3",
+   "indexNotes": "하락세다. 일봉 구름 아래에 있고 위쪽 매물이 86%다. 다만 전환선이 #1pevg5q",
+   "market": "12/16 미국과 한국 증시는 반도체를 중심으로 반등했다. 나스닥은 +1#hijtd2",
    "topPicks": "건강 조건을 통과했고 3년 매출 연평균 20.7% 성장으로 성장 점수가 #2s5452"
   },
   "sources": 40,
   "usage": {
    "calls": 2,
-   "input": 213351,
-   "output": 15523,
+   "input": 412939,
+   "output": 16338,
    "cacheRead": 0,
    "searches": 6,
-   "usd": 1.164
-  }
+   "usd": 1.979
+  },
+  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes"
  }
 };
