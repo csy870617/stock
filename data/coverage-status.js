@@ -2,22 +2,22 @@
 // 앱 상단 '데이터 신선도' 패널이 읽는다. 직접 수정하지 말 것.
 window.COVERAGE_STATUS = {
  "asOf": "2026-12-17",
- "T": "2026-12-16",
- "total": 102,
+ "T": "2026-12-17",
+ "total": 100,
  "cycleDays": 7,
  "daily": [
   {
    "key": "techNote",
    "label": "기술 대응",
-   "done": 102,
-   "total": 102,
+   "done": 100,
+   "total": 100,
    "ok": true
   },
   {
    "key": "valueNote",
    "label": "밸류 설명",
-   "done": 102,
-   "total": 102,
+   "done": 100,
+   "total": 100,
    "ok": true
   },
   {
@@ -30,9 +30,9 @@ window.COVERAGE_STATUS = {
   {
    "key": "topPicks",
    "label": "Top Pick",
-   "done": 0,
+   "done": 6,
    "total": 6,
-   "ok": false
+   "ok": true
   },
   {
    "key": "liquidity",
@@ -65,8 +65,8 @@ window.COVERAGE_STATUS = {
   {
    "key": "trend",
    "label": "현재 추세",
-   "done": 99,
-   "total": 99,
+   "done": 97,
+   "total": 97,
    "ok": true
   },
   {
@@ -81,8 +81,8 @@ window.COVERAGE_STATUS = {
   {
    "key": "verified",
    "label": "목표가 재검증",
-   "fresh": 102,
-   "total": 102,
+   "fresh": 100,
+   "total": 100,
    "oldestDays": 4,
    "ok": true
   },
@@ -107,8 +107,8 @@ window.COVERAGE_STATUS = {
   {
    "key": "aiTarget",
    "label": "AI 적정가 재시도",
-   "fresh": 102,
-   "total": 102,
+   "fresh": 100,
+   "total": 100,
    "oldestDays": 13,
    "ok": true
   },
@@ -122,7 +122,7 @@ window.COVERAGE_STATUS = {
    "ok": true
   }
  ],
- "ok": false,
+ "ok": true,
  "overdue": [],
- "dataHash": "1b5539cd49d9"
+ "dataHash": "8b88301d0214"
 };

@@ -3,7 +3,7 @@
 // 세션 판정은 data/candidate-notes.json(CLAUDE.md §3-7) — 이 파일을 직접 고치지 않는다.
 window.CANDIDATES = {
  "asOf": "2026-12-17",
- "T": "2026-12-16",
+ "T": "2026-12-17",
  "screenAsOf": "2026-12-17",
  "screenFresh": true,
  "beta": {
