@@ -38,21 +38,21 @@ window.LIQUIDITY_AUTO = {
  },
  "fed": {
   "asOf": "2026-12-18",
-  "current": 4.138,
+  "current": 4.143,
   "meetings": [
    {
     "date": "2027-01-27",
     "rate": 4.35,
-    "stepBp": 21.2,
-    "cumBp": 21.2,
+    "stepBp": 20.7,
+    "cumBp": 20.7,
     "outcomes": [
      {
       "n": 1,
-      "p": 85
+      "p": 83
      },
      {
       "n": 0,
-      "p": 15
+      "p": 17
      }
     ]
    },
@@ -60,22 +60,22 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-03-17",
     "rate": 4.538,
     "stepBp": 18.8,
-    "cumBp": 40.1,
+    "cumBp": 39.5,
     "outcomes": [
      {
       "n": 2,
-      "p": 60
+      "p": 58
      },
      {
       "n": 1,
-      "p": 40
+      "p": 42
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.6,
-    "stepBp": 6.2,
+    "rate": 4.605,
+    "stepBp": 6.7,
     "cumBp": 46.2,
     "outcomes": [
      {
@@ -90,49 +90,49 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-06-09",
-    "rate": 4.679,
-    "stepBp": 7.9,
-    "cumBp": 54.1,
+    "rate": 4.691,
+    "stepBp": 8.6,
+    "cumBp": 54.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 84
+      "p": 81
      },
      {
       "n": 3,
-      "p": 16
+      "p": 19
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.685,
-    "stepBp": 0.6,
-    "cumBp": 54.7,
+    "rate": 4.7,
+    "stepBp": 0.9,
+    "cumBp": 55.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 81
+      "p": 77
      },
      {
       "n": 3,
-      "p": 19
+      "p": 23
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.685,
+    "rate": 4.7,
     "stepBp": 0,
-    "cumBp": 54.7,
+    "cumBp": 55.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 81
+      "p": 77
      },
      {
       "n": 3,
-      "p": 19
+      "p": 23
      }
     ]
    }
