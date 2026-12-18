@@ -83,7 +83,7 @@ window.COVERAGE_STATUS = {
    "label": "목표가 재검증",
    "fresh": 102,
    "total": 102,
-   "oldestDays": 4,
+   "oldestDays": 3,
    "ok": true
   },
   {
@@ -107,10 +107,10 @@ window.COVERAGE_STATUS = {
   {
    "key": "aiTarget",
    "label": "AI 적정가 재시도",
-   "fresh": 100,
+   "fresh": 102,
    "total": 102,
-   "oldestDays": null,
-   "ok": false
+   "oldestDays": 14,
+   "ok": true
   },
   {
    "key": "tier",
@@ -122,7 +122,7 @@ window.COVERAGE_STATUS = {
    "ok": true
   }
  ],
- "ok": false,
+ "ok": true,
  "overdue": [],
- "dataHash": "1bacd9a46912"
+ "dataHash": "f4ecf8531f94"
 };
