@@ -112,6 +112,13 @@ window.STOCK_QUOTES = {
    "close": 21400,
    "closeDate": "2026-12-18"
   },
+  "356860": {
+   "price": 45000,
+   "date": "2026-12-18",
+   "changePct": -0.6,
+   "close": 45000,
+   "closeDate": "2026-12-18"
+  },
   "361610": {
    "price": 10870,
    "date": "2026-12-18",
@@ -685,6 +692,13 @@ window.STOCK_QUOTES = {
    "changePct": -2.3,
    "close": 188.12,
    "closeDate": "2026-12-17"
+  },
+  "MNST": {
+   "price": 43.81,
+   "date": "2026-12-17",
+   "changePct": -0.3,
+   "close": 43.81,
+   "closeDate": "2026-12-17"
   }
  },
  "indices": {
@@ -695,7 +709,7 @@ window.STOCK_QUOTES = {
    "changePct": -0.1,
    "close": 5150.48,
    "closeDate": "2026-12-18",
-   "at": "2026-12-18T09:12:33Z"
+   "at": "2026-12-18T09:24:55Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -704,7 +718,7 @@ window.STOCK_QUOTES = {
    "changePct": 3.2,
    "close": 7196.6,
    "closeDate": "2026-12-17",
-   "at": "2026-12-18T09:12:33Z"
+   "at": "2026-12-18T09:24:55Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -713,7 +727,7 @@ window.STOCK_QUOTES = {
    "changePct": 1.7,
    "close": 212.57,
    "closeDate": "2026-12-17",
-   "at": "2026-12-18T09:12:33Z"
+   "at": "2026-12-18T09:24:55Z"
   }
  }
 };
