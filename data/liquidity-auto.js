@@ -5,12 +5,12 @@ window.LIQUIDITY_AUTO = {
  "asOf": "2026-12-18",
  "note": "Yahoo 시장지표 기반 자동 baseline(금리·일드커브·VIX·HY신용·달러·원달러·코스피). 거시 이벤트·내러티브는 미반영 — 온디맨드 유동성이 보정.",
  "inputs": {
-  "us10y": "4.97",
+  "us10y": "4.98",
   "curve": "0.69",
-  "vix": "20.4",
-  "hyg20": "0.0",
-  "dxy": "106.1",
-  "usdkrw": "1353"
+  "vix": "17.4",
+  "hyg20": "-0.1",
+  "dxy": "106.4",
+  "usdkrw": "1343"
  },
  "us": {
   "shortTerm": "신중",
@@ -21,18 +21,18 @@ window.LIQUIDITY_AUTO = {
    "10Y 추세 (+1)",
    "달러 추세 (−1)",
    "일드커브 (+1)",
-   "VIX 20.4 (·0)"
+   "VIX 17.4 (·0)"
   ]
  },
  "korea": {
   "shortTerm": "신중",
   "midTerm": "부정",
-  "shortScore": 0.08,
-  "midScore": -1.07,
+  "shortScore": 0.32,
+  "midScore": -0.83,
   "drivers": [
    "코스피 모멘텀(20d) (+2)",
-   "원/달러 추세 (−1)",
    "달러 추세 (−1)",
+   "원/달러 추세 (·0)",
    "글로벌 변동성 VIX (·0)"
   ]
  },
@@ -58,24 +58,24 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-03-17",
-    "rate": 4.538,
-    "stepBp": 18.8,
-    "cumBp": 39.5,
+    "rate": 4.527,
+    "stepBp": 17.7,
+    "cumBp": 38.4,
     "outcomes": [
      {
       "n": 2,
-      "p": 58
+      "p": 54
      },
      {
       "n": 1,
-      "p": 42
+      "p": 46
      }
     ]
    },
    {
     "date": "2027-04-28",
     "rate": 4.605,
-    "stepBp": 6.7,
+    "stepBp": 7.8,
     "cumBp": 46.2,
     "outcomes": [
      {
@@ -90,49 +90,49 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-06-09",
-    "rate": 4.691,
-    "stepBp": 8.6,
-    "cumBp": 54.7,
+    "rate": 4.698,
+    "stepBp": 9.3,
+    "cumBp": 55.5,
     "outcomes": [
      {
       "n": 2,
-      "p": 81
+      "p": 78
      },
      {
       "n": 3,
-      "p": 19
+      "p": 22
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.7,
-    "stepBp": 0.9,
-    "cumBp": 55.7,
+    "rate": 4.715,
+    "stepBp": 1.7,
+    "cumBp": 57.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 77
+      "p": 71
      },
      {
       "n": 3,
-      "p": 23
+      "p": 29
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.7,
-    "stepBp": 0,
-    "cumBp": 55.7,
+    "rate": 4.725,
+    "stepBp": 1,
+    "cumBp": 58.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 77
+      "p": 67
      },
      {
       "n": 3,
-      "p": 23
+      "p": 33
      }
     ]
    }
@@ -224,14 +224,7 @@ window.LIQUIDITY_AUTO = {
      "rmse": 0.94,
      "method": "변화 없음"
     }
-   ],
-   "taylor": {
-    "rate": 5.37,
-    "infl": 2.85,
-    "inflAt": "2026-11",
-    "unemp": 2.5,
-    "ustar": 3.3
-   }
+   ]
   }
  }
 };
