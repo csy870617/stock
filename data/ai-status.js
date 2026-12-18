@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-17T13:44:31.558Z",
+  "at": "2026-12-18T00:14:03.166Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,57 +18,57 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-12-17T13:48:17.998Z",
+  "at": "2026-12-18T00:18:19.840Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 97,
   "fetched": 97,
-  "called": 81,
-  "lines": 77,
+  "called": 80,
+  "lines": 75,
   "usage": {
-   "calls": 81,
-   "input": 131365,
-   "output": 6317,
+   "calls": 80,
+   "input": 129838,
+   "output": 5452,
    "cacheRead": 0,
    "searches": 0,
    "usd": 0.016
   }
  },
  "daily": {
-  "at": "2026-12-17T13:45:46.798Z",
+  "at": "2026-12-18T00:15:33.926Z",
   "T": "2026-12-17",
   "basis": {
    "kr": "2026-12-17",
-   "us": "2026-12-16"
+   "us": "2026-12-17"
   },
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-17T13:48:17.924Z",
+   "at": "2026-12-18T00:18:19.735Z",
    "basis": {
     "kr": "2026-12-17",
-    "us": "2026-12-16"
+    "us": "2026-12-17"
    },
    "items": {
     "market": {
-     "sig": "12/16 미국 반도체 급등에 이어 12/17 코스피도 +2.26% 오른#nbo7a3",
+     "sig": "반도체 반등이 미국과 한국 증시를 함께 끌어올렸다. 미국은 엔비디아 12#13c8o7u",
      "basis": {
       "kr": "2026-12-17",
-      "us": "2026-12-16"
+      "us": "2026-12-17"
      }
     },
     "liquidity": {
-     "sig": "미국은 신용 경고와 연준 추가 인상 기대로 돈이 빠지는 국면이다. 한국은#1xv52ml",
+     "sig": "미국은 신용 경고가 켜진 채 돈이 빠지는 국면이고, 한국은 예탁금·신용융#1lb4ss6",
      "basis": {
       "kr": "2026-12-17",
-      "us": "2026-12-16"
+      "us": "2026-12-17"
      }
     },
     "indexNotes": {
-     "sig": "하락세다. 일봉 구름 아래에 있고 위쪽 매물이 83%다. 다만 전환선이 #tbnax5",
+     "sig": "하락세 — 일봉 구름 아래·전환<기준이지만 MACD가 시그널을 상회하고 #tbw5d6",
      "basis": {
       "kr": "2026-12-17",
-      "us": "2026-12-16"
+      "us": "2026-12-17"
      }
     },
     "topPicks": {
@@ -81,26 +81,29 @@ window.AI_STATUS = {
    }
   },
   "inputs": {
-   "market": "bqvw7o",
-   "indexNotes": "4tjyyk"
+   "market": "1urt66s",
+   "indexNotes": "xvhhhc"
   },
   "wrote": [
-   "liquidity"
+   "liquidity",
+   "indexNotes",
+   "market"
   ],
   "sig": {
-   "liquidity": "미국은 신용 경고와 연준 추가 인상 기대로 돈이 빠지는 국면이다. 한국은#1xv52ml",
-   "indexNotes": "하락세다. 일봉 구름 아래에 있고 위쪽 매물이 86%다. 다만 전환선이 #1pevg5q",
-   "market": "12/16 미국과 한국 증시는 반도체를 중심으로 반등했다. 나스닥은 +1#hijtd2",
+   "liquidity": "미국은 신용 경고가 켜진 채 돈이 빠지는 국면이고, 한국은 예탁금·신용융#1lb4ss6",
+   "indexNotes": "하락세 — 일봉 구름 아래·전환<기준이지만 MACD가 시그널을 상회하고 #tbw5d6",
+   "market": "반도체 반등이 미국과 한국 증시를 함께 끌어올렸다. 미국은 엔비디아 12#13c8o7u",
    "topPicks": "건강 조건을 통과했고 3년 매출 연평균 20.7% 성장으로 성장 점수가 #2s5452"
   },
-  "sources": 37,
+  "sources": 40,
   "usage": {
    "calls": 2,
-   "input": 133592,
-   "output": 15195,
+   "input": 381102,
+   "output": 15865,
    "cacheRead": 0,
    "searches": 6,
-   "usd": 0.838
-  }
+   "usd": 1.842
+  },
+  "note": "새 종가로 세션 문장 갱신: market, indexNotes"
  }
 };

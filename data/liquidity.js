@@ -1,46 +1,47 @@
 // 유동성 판단(온디맨드) — 시장지표 baseline(data/liquidity-auto.js, 매일 자동)을 거시 이벤트·내러티브로 보정/덮어쓰기.
 // 앱은 이 파일이 있으면 우선 표시하고 baseline 을 병기, 없으면 baseline 을 게이지로 쓴다.
 window.LIQUIDITY_DATA = {
- "asOf": "2026-12-17",
- "headline": "미국은 신용 경고와 연준 추가 인상 기대로 돈이 빠지는 국면이다. 한국은 예탁금·신용융자 감소와 외국인 매도로 단기 여건이 약하다.",
- "headlineUS": "미국 흐름 점수는 -0.76으로 최근 5년 하위 10%이고, 신용 경고가 2/4 켜져 있다. 단기는 부정, 중기는 신중이다.",
- "headlineKR": "한국 흐름 점수는 -0.19로 보통이지만, 예탁금 3개월 -14.8%·신용융자 3개월 -23.1%로 개인 자금이 줄고 있다. 단기는 부정, 중기는 신중이다.",
+ "asOf": "2026-12-18",
+ "headline": "미국은 신용 경고가 켜진 채 돈이 빠지는 국면이고, 한국은 예탁금·신용융자 감소와 외국인 매도로 단기 여건이 약하다.",
+ "headlineUS": "미국 흐름 점수 -0.81로 최근 5년 하위 7%이고 신용 경고 2/4가 켜졌다. 연준은 1월 추가 인상이 유력하게 반영돼 있다.",
+ "headlineKR": "한국 흐름 점수는 -0.12로 중간이지만 예탁금(3개월 -11.6%)과 신용융자(3개월 -23.6%)가 줄고 있다. 외국인 순매도가 이어지고 있다.",
  "us": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "흐름 점수는 -0.76으로 최근 5년 하위 10% 위치이고, 연준 순유동성은 5.88조 달러(3개월 +0.3%)로 보통이다.",
-   "신용 스프레드 1.65%p(3개월 +17bp)와 금융여건지수 3개월 +0.098로 신용 경고 2/4가 켜져 있다 — 과거 이 경우 3개월 안 S&P500 −10% 하락 비율은 28%(그 밖 7%)였다.",
-   "시장 심리 9.6은 극도의 공포 구간이다 — 과거 20 미만인 달 뒤 3개월 안에 10% 넘게 더 빠진 경우가 31%였다.",
-   "중기를 baseline(부정)보다 한 단계 높게 본 근거: 흐름 점수 하위 3분의 1 구간 뒤에도 다음 12개월 평균 초과수익이 +9.9%로 중간 구간(+13.6%)과 차이가 크지 않았다. 다만 연방기금 선물은 2027년 6월 4.68%까지 인상 경로를 반영한다."
+   "신용 스프레드 1.65%p(3개월 +22bp)와 금융여건지수(3개월 +0.098)가 함께 악화돼 신용 경고 2/4가 켜졌고, 과거 이 구간에서 3개월 안 S&P500 -10% 하락이 28%(그 밖 7%)였다.",
+   "시장 심리 14.6 극도의 공포 구간으로, 과거 이 구간 뒤 3개월 안 10% 넘는 추가 하락이 31%(그 밖 8%)였다.",
+   "흐름 점수 -0.81(최근 5년 하위 7%)로 과거 하위 3분의 1 구간의 다음 12개월 평균 초과수익은 +9.9%로 세 구간 중 가장 낮았지만 플러스였다.",
+   "달러인덱스 3개월 +5.8%와 연방기금금리 선물의 1월 인상 확률 85%가 유동성을 조이는 쪽이고, 연준 순유동성은 5.89조 달러(3개월 +0.4%)로 보통이다."
   ]
  },
  "korea": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "투자자예탁금 89.8조원(3개월 -14.8%), 신용융자 24.9조원(3개월 -23.1%)으로 함께 줄었다 — 과거 예탁금 증가 하위 3분의 1 구간 뒤 3개월 코스피 초과수익은 평균 −1.9%였다.",
-   "외국인은 60일간 48조3,577억원을 순매도했고, 10일 연속 순매도 중이다.",
-   "중기를 baseline(부정)보다 한 단계 높게 본 근거: 흐름 점수 -0.19(하위 42%)는 보통이고, 원/달러는 3개월 -2.3%, 회사채 스프레드는 0.68%p(3개월 -2bp)로 안정적이다. 흐름 점수 중간 구간 뒤 다음 12개월 평균은 +5.0%였다.",
-   "한은 기준금리는 3.25%이고, 시장은 1년 안 인상 약 1.4회분을 반영하고 있다."
+   "투자자예탁금 88조원(3개월 -11.6%), 신용융자 25조원(3개월 -23.6%)이 줄어, 과거 줄어든 쪽 3분의 1 구간 다음 3개월 코스피 평균 초과수익은 -1.9%·-0.7%였다.",
+   "외국인은 누적 -52.2조원 순매도로 빠지는 흐름이고, 코스피에서 10거래일 연속 순매도했다.",
+   "흐름 점수 -0.12(최근 5년 하위 43%)로 중간 구간이며, 과거 중간 구간의 다음 12개월 평균은 +5.0%였다.",
+   "원/달러 3개월 -2.7%로 원화 쪽은 들어오는 흐름이지만, 한국은행 기준금리 3.25%에 1년 안 인상 기대가 반영돼 있다."
   ]
  },
- "nextCheck": "코스피 5,104·나스닥 23,357 지지 여부, 12/30 FOMC 의사록, 2027-01-27 FOMC 인상 확률(현재 +25bp 85%)을 확인한다.",
+ "nextCheck": "마이크론 실적 뒤 반도체 반응, 코스피 5,104·나스닥 23,904 유지 여부, 외국인 연속 순매도 지속 여부, 2027-01-27 FOMC 인상 확률을 확인한다.",
  "sources": [
-  "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
-  "https://admiralmarkets.com/analytics/traders-blog/fomc-minutes-preview-30-december-2026",
-  "https://www.ddaily.co.kr/page/view/2026121716390548838"
+  "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html",
+  "https://wtaq.com/2026/12/17/trading-day-nvidia-supercharges-wall-street-surge/",
+  "https://finance.yahoo.com/economy/policy/articles/fed-williams-says-more-rate-200000012.html",
+  "https://investing.com/news/economy-news/feds-hammack-says-a-few-more-rate-hikes-needed-5092442"
  ],
  "policyNews": {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "us": {
    "stance": "매파",
-   "note": "연준은 12/9 FOMC에서 기준금리를 0.25%p 올려 4.00~4.25%로 했고, 점도표는 2027년 두 차례 추가 인상을 시사했다. 윌리엄스 뉴욕연은 총재는 12/15 물가를 잡으려면 추가 인상이 필요하다고 말했다.",
+   "note": "윌리엄스 뉴욕연은 총재는 12/15 인플레이션을 잡으려면 금리를 더 올려야 한다고 했고, 해맥 클리블랜드연은 총재는 12/17 2027년에 몇 차례 더 인상해야 한다고 밝혔다. 보먼 부의장은 금융 여건 반응을 본 뒤 다음 행동을 정해야 한다고 했다.",
    "sources": [
-    "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
-    "https://theintelligent.us/economy/2026/fed-officials-signal-resolve-tackle-stubborn-inflation",
-    "https://admiralmarkets.com/analytics/traders-blog/fomc-minutes-preview-30-december-2026",
-    "https://bloomberg.com/news/articles/2026-12-15/fed-s-williams-says-more-tightening-needed-to-curb-inflation"
+    "https://finance.yahoo.com/economy/policy/articles/fed-williams-says-more-rate-200000012.html",
+    "https://www.bloomberg.com/news/articles/2026-12-15/fed-s-williams-says-more-tightening-needed-to-curb-inflation",
+    "https://investing.com/news/economy-news/feds-hammack-says-a-few-more-rate-hikes-needed-5092442",
+    "https://kfgo.com/2026/12/17/feds-hammack-says-a-few-more-rate-hikes-needed/"
    ]
   },
   "korea": {

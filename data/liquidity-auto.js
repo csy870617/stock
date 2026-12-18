@@ -74,65 +74,65 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-04-28",
-    "rate": 4.615,
-    "stepBp": 7.2,
-    "cumBp": 47.2,
+    "rate": 4.61,
+    "stepBp": 6.7,
+    "cumBp": 46.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 89
+      "p": 87
      },
      {
       "n": 1,
-      "p": 11
+      "p": 13
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.694,
-    "stepBp": 7.9,
-    "cumBp": 55.1,
+    "rate": 4.696,
+    "stepBp": 8.6,
+    "cumBp": 55.3,
     "outcomes": [
      {
       "n": 2,
-      "p": 80
+      "p": 79
      },
      {
       "n": 3,
-      "p": 20
+      "p": 21
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.71,
-    "stepBp": 1.6,
-    "cumBp": 56.7,
+    "rate": 4.705,
+    "stepBp": 0.9,
+    "cumBp": 56.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 73
+      "p": 75
      },
      {
       "n": 3,
-      "p": 27
+      "p": 25
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.71,
+    "rate": 4.705,
     "stepBp": 0,
-    "cumBp": 56.7,
+    "cumBp": 56.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 73
+      "p": 75
      },
      {
       "n": 3,
-      "p": 27
+      "p": 25
      }
     ]
    }
