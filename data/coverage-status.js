@@ -3,21 +3,21 @@
 window.COVERAGE_STATUS = {
  "asOf": "2026-12-19",
  "T": "2026-12-18",
- "total": 102,
+ "total": 103,
  "cycleDays": 7,
  "daily": [
   {
    "key": "techNote",
    "label": "기술 대응",
-   "done": 102,
-   "total": 102,
+   "done": 103,
+   "total": 103,
    "ok": true
   },
   {
    "key": "valueNote",
    "label": "밸류 설명",
-   "done": 102,
-   "total": 102,
+   "done": 103,
+   "total": 103,
    "ok": true
   },
   {
@@ -30,9 +30,9 @@ window.COVERAGE_STATUS = {
   {
    "key": "topPicks",
    "label": "Top Pick",
-   "done": 0,
+   "done": 6,
    "total": 6,
-   "ok": false
+   "ok": true
   },
   {
    "key": "liquidity",
@@ -65,9 +65,9 @@ window.COVERAGE_STATUS = {
   {
    "key": "trend",
    "label": "현재 추세",
-   "done": 99,
-   "total": 99,
-   "ok": true
+   "done": 98,
+   "total": 100,
+   "ok": false
   },
   {
    "key": "defects",
@@ -81,8 +81,8 @@ window.COVERAGE_STATUS = {
   {
    "key": "verified",
    "label": "목표가 재검증",
-   "fresh": 102,
-   "total": 102,
+   "fresh": 103,
+   "total": 103,
    "oldestDays": 4,
    "ok": true
   },
@@ -107,10 +107,10 @@ window.COVERAGE_STATUS = {
   {
    "key": "aiTarget",
    "label": "AI 적정가 재시도",
-   "fresh": 101,
-   "total": 102,
-   "oldestDays": 15,
-   "ok": false
+   "fresh": 103,
+   "total": 103,
+   "oldestDays": 4,
+   "ok": true
   },
   {
    "key": "tier",
@@ -123,12 +123,6 @@ window.COVERAGE_STATUS = {
   }
  ],
  "ok": false,
- "overdue": [
-  {
-   "key": "aiTarget",
-   "label": "AI 적정가 재시도",
-   "days": 15
-  }
- ],
- "dataHash": "8b0c230f4686"
+ "overdue": [],
+ "dataHash": "c2f5ab3cc5a1"
 };
