@@ -10,7 +10,7 @@ window.LIQUIDITY_AUTO = {
   "vix": "17.4",
   "hyg20": "-0.1",
   "dxy": "106.4",
-  "usdkrw": "1343"
+  "usdkrw": "1344"
  },
  "us": {
   "shortTerm": "신중",

@@ -1042,16 +1042,16 @@
         ]
       },
       "066570": {
-        "verdict": "없음",
-        "note": "2026-11-22 스크린에서 EBIT/EV 7.1%·FCF/시총 7.9%로 정체성 조건을 문턱 바로 위에서 통과해 자료 공백이 풀렸다. 3분기 영업이익 +13.5%, 1~3분기 누적 +55.9% — 주가가 오르면 다시 미달할 수 있다.",
-        "asOf": "2026-11-22",
+        "verdict": "형식",
+        "note": "EBIT/EV 6.1%·FCF/시총 6.3%로 문턱(6.2%·6.5%)에 각각 0.1%p·0.2%p 못 미쳤다 — 주가 상승에 따른 경계 이탈이고 3분기 영업이익은 전년 대비 13.5% 늘어 실적은 유지됐다.",
+        "asOf": "2026-12-18",
         "flags": [
           "theme"
         ],
+        "by": "ai",
         "sources": [
-          "https://kr.investing.com/news/transcripts/article-93CH-2145027",
           "https://www.lge.co.kr/story/newsroom/236203",
-          "https://www.businessplus.kr/news/articleView.html?idxno=117814"
+          "https://zdnet.co.kr/view/?no=20261009222654"
         ]
       }
     },
