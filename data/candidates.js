@@ -2,9 +2,9 @@
 // groups["<country>|<theme>"] = {defects 편성 결격(state 결격|점검 필요|감시), list 후보(status 검증 통과|보류|검증 대기|근접 후보)}
 // 세션 판정은 data/candidate-notes.json(CLAUDE.md §3-7) — 이 파일을 직접 고치지 않는다.
 window.CANDIDATES = {
- "asOf": "2026-12-19",
+ "asOf": "2026-12-20",
  "T": "2026-12-18",
- "screenAsOf": "2026-12-18",
+ "screenAsOf": "2026-12-20",
  "screenFresh": true,
  "beta": {
   "korea": 0.8,
@@ -1080,18 +1080,18 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/ITW/total"
     },
     {
-     "ticker": "TM",
-     "name": "TOYOTA MOTOR CORPORATION",
-     "status": "검증 대기",
-     "why": "배당성향 74.1% · 배당 3.1%",
-     "url": "https://m.stock.naver.com/worldstock/stock/TM/total"
-    },
-    {
      "ticker": "AIG",
      "name": "American International",
      "status": "검증 대기",
      "why": "배당 비감소 9년 · 배당성향 31.5% · 배당 2.7%",
      "url": "https://m.stock.naver.com/worldstock/stock/AIG/total"
+    },
+    {
+     "ticker": "TM",
+     "name": "TOYOTA MOTOR CORPORATION",
+     "status": "검증 대기",
+     "why": "배당성향 74.1% · 배당 3.1%",
+     "url": "https://m.stock.naver.com/worldstock/stock/TM/total"
     },
     {
      "ticker": "VALE",
