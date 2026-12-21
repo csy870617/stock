@@ -38,11 +38,11 @@ window.LIQUIDITY_AUTO = {
  },
  "fed": {
   "asOf": "2026-12-21",
-  "current": 4.138,
+  "current": 4.143,
   "meetings": [
    {
     "date": "2027-01-27",
-    "rate": 4.345,
+    "rate": 4.35,
     "stepBp": 20.7,
     "cumBp": 20.7,
     "outcomes": [
@@ -58,7 +58,7 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-03-17",
-    "rate": 4.522,
+    "rate": 4.527,
     "stepBp": 17.7,
     "cumBp": 38.4,
     "outcomes": [
@@ -74,65 +74,65 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-04-28",
-    "rate": 4.6,
-    "stepBp": 7.8,
-    "cumBp": 46.2,
+    "rate": 4.62,
+    "stepBp": 9.3,
+    "cumBp": 47.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 85
+      "p": 91
      },
      {
       "n": 1,
-      "p": 15
+      "p": 9
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.693,
-    "stepBp": 9.3,
-    "cumBp": 55.5,
+    "rate": 4.72,
+    "stepBp": 10,
+    "cumBp": 57.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 78
+      "p": 69
      },
      {
       "n": 3,
-      "p": 22
+      "p": 31
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.71,
-    "stepBp": 1.7,
-    "cumBp": 57.2,
+    "rate": 4.75,
+    "stepBp": 3,
+    "cumBp": 60.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 71
+      "p": 57
      },
      {
       "n": 3,
-      "p": 29
+      "p": 43
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.71,
-    "stepBp": 0,
-    "cumBp": 57.2,
+    "rate": 4.76,
+    "stepBp": 1,
+    "cumBp": 61.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 71
+      "p": 53
      },
      {
       "n": 3,
-      "p": 29
+      "p": 47
      }
     ]
    }
@@ -140,11 +140,11 @@ window.LIQUIDITY_AUTO = {
   "source": "CBOT 연방기금금리 선물(ZQ, 야후) — 월물 가격으로 회의별 기대 금리를 푼 값(CME FedWatch 방식)"
  },
  "bok": {
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-21",
   "base": 3.25,
   "call": 3.291,
   "cd91": 3.42,
-  "y1": 3.671,
+  "y1": 3.648,
   "y2": 3.617,
   "y3": 3.516,
   "exp3m": {
@@ -154,10 +154,10 @@ window.LIQUIDITY_AUTO = {
    "label": "3개월 동결 기대"
   },
   "exp12m": {
-   "rate": 3.621,
-   "chg": 0.371,
+   "rate": 3.598,
+   "chg": 0.348,
    "sd": 0.17,
-   "label": "1년 인상 기대 — 기간 평균 금리가 지금보다 인상 약 1.5회분 높다"
+   "label": "1년 인상 기대 — 기간 평균 금리가 지금보다 인상 약 1.4회분 높다"
   },
   "source": "네이버 증권 — 한국은행 기준금리·콜·CD 91일·국고채 1~3년. 기대 금리 = 시장 금리 − 과거 평균 기간 프리미엄(CD 0.18%p·국고 1년 0.05%p)"
  },
