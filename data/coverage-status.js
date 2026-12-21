@@ -1,23 +1,23 @@
 // 자동 생성 — scripts/coverage.js --emit (refresh-quotes Action, 토큰 0)
 // 앱 상단 '데이터 신선도' 패널이 읽는다. 직접 수정하지 말 것.
 window.COVERAGE_STATUS = {
- "asOf": "2026-12-20",
- "T": "2026-12-18",
- "total": 103,
+ "asOf": "2026-12-21",
+ "T": "2026-12-21",
+ "total": 102,
  "cycleDays": 7,
  "daily": [
   {
    "key": "techNote",
    "label": "기술 대응",
-   "done": 103,
-   "total": 103,
+   "done": 102,
+   "total": 102,
    "ok": true
   },
   {
    "key": "valueNote",
    "label": "밸류 설명",
-   "done": 103,
-   "total": 103,
+   "done": 102,
+   "total": 102,
    "ok": true
   },
   {
@@ -65,8 +65,8 @@ window.COVERAGE_STATUS = {
   {
    "key": "trend",
    "label": "현재 추세",
-   "done": 100,
-   "total": 100,
+   "done": 99,
+   "total": 99,
    "ok": true
   },
   {
@@ -81,9 +81,9 @@ window.COVERAGE_STATUS = {
   {
    "key": "verified",
    "label": "목표가 재검증",
-   "fresh": 103,
-   "total": 103,
-   "oldestDays": 3,
+   "fresh": 102,
+   "total": 102,
+   "oldestDays": 4,
    "ok": true
   },
   {
@@ -92,7 +92,7 @@ window.COVERAGE_STATUS = {
    "fresh": 8,
    "total": 8,
    "unit": "그룹",
-   "oldestDays": 0,
+   "oldestDays": 1,
    "ok": true
   },
   {
@@ -101,14 +101,14 @@ window.COVERAGE_STATUS = {
    "fresh": 1,
    "total": 1,
    "unit": "회",
-   "oldestDays": 0,
+   "oldestDays": 1,
    "ok": true
   },
   {
    "key": "aiTarget",
    "label": "AI 적정가 재시도",
-   "fresh": 103,
-   "total": 103,
+   "fresh": 102,
+   "total": 102,
    "oldestDays": 3,
    "ok": true
   },
@@ -118,11 +118,11 @@ window.COVERAGE_STATUS = {
    "fresh": 8,
    "total": 8,
    "unit": "그룹",
-   "oldestDays": 0,
+   "oldestDays": 1,
    "ok": true
   }
  ],
  "ok": true,
  "overdue": [],
- "dataHash": "6ec0a3479652"
+ "dataHash": "f6189560c90c"
 };
