@@ -9,7 +9,7 @@ window.LIQUIDITY_AUTO = {
   "curve": "0.71",
   "vix": "17.0",
   "hyg20": "0.9",
-  "dxy": "106.3",
+  "dxy": "106.2",
   "usdkrw": "1342"
  },
  "us": {
@@ -42,72 +42,72 @@ window.LIQUIDITY_AUTO = {
   "meetings": [
    {
     "date": "2027-01-27",
-    "rate": 4.35,
-    "stepBp": 20.7,
-    "cumBp": 20.7,
+    "rate": 4.355,
+    "stepBp": 21.2,
+    "cumBp": 21.2,
     "outcomes": [
      {
       "n": 1,
-      "p": 83
+      "p": 85
      },
      {
       "n": 0,
-      "p": 17
+      "p": 15
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.549,
-    "stepBp": 19.9,
-    "cumBp": 40.6,
+    "rate": 4.543,
+    "stepBp": 18.8,
+    "cumBp": 40.1,
     "outcomes": [
      {
       "n": 2,
-      "p": 62
+      "p": 60
      },
      {
       "n": 1,
-      "p": 38
+      "p": 40
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.62,
-    "stepBp": 7.1,
-    "cumBp": 47.7,
+    "rate": 4.625,
+    "stepBp": 8.2,
+    "cumBp": 48.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 91
+      "p": 93
      },
      {
       "n": 1,
-      "p": 9
+      "p": 7
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.72,
+    "rate": 4.725,
     "stepBp": 10,
-    "cumBp": 57.7,
+    "cumBp": 58.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 69
+      "p": 67
      },
      {
       "n": 3,
-      "p": 31
+      "p": 33
      }
     ]
    },
    {
     "date": "2027-07-28",
     "rate": 4.75,
-    "stepBp": 3,
+    "stepBp": 2.5,
     "cumBp": 60.7,
     "outcomes": [
      {
@@ -122,17 +122,17 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-09-15",
-    "rate": 4.75,
-    "stepBp": 0,
-    "cumBp": 60.7,
+    "rate": 4.76,
+    "stepBp": 1,
+    "cumBp": 61.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 57
+      "p": 53
      },
      {
       "n": 3,
-      "p": 43
+      "p": 47
      }
     ]
    }
@@ -142,11 +142,11 @@ window.LIQUIDITY_AUTO = {
  "bok": {
   "asOf": "2026-12-21",
   "base": 3.25,
-  "call": 3.291,
+  "call": 3.266,
   "cd91": 3.42,
   "y1": 3.648,
-  "y2": 3.599,
-  "y3": 3.521,
+  "y2": 3.566,
+  "y3": 3.475,
   "exp3m": {
    "rate": 3.24,
    "chg": -0.01,
