@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-21T16:35:01.161Z",
+  "at": "2026-12-22T02:15:53.942Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,61 +18,61 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-12-21T16:36:36.037Z",
+  "at": "2026-12-22T02:19:36.791Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 99,
   "fetched": 99,
-  "called": 92,
-  "lines": 63,
+  "called": 78,
+  "lines": 65,
   "usage": {
-   "calls": 92,
-   "input": 132836,
-   "output": 5204,
+   "calls": 78,
+   "input": 124278,
+   "output": 5141,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.016
+   "usd": 0.015
   }
  },
  "daily": {
-  "at": "2026-12-18T23:57:28.277Z",
-  "T": "2026-12-18",
+  "at": "2026-12-22T02:17:03.628Z",
+  "T": "2026-12-21",
   "basis": {
-   "kr": "2026-12-18",
-   "us": "2026-12-18"
+   "kr": "2026-12-21",
+   "us": "2026-12-21"
   },
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-21T16:36:35.927Z",
+   "at": "2026-12-22T02:19:36.690Z",
    "basis": {
     "kr": "2026-12-21",
-    "us": "2026-12-18"
+    "us": "2026-12-21"
    },
    "items": {
     "market": {
-     "sig": "미국 증시가 3거래일 연속 크게 오른 뒤 코스피도 기관 매수와 반도체·자#ow55zb",
+     "sig": "12/21 미국은 AI 종목 강세로 S&P500이 4거래일 연속 올랐고,#15kfsrd",
      "basis": {
       "kr": "2026-12-21",
-      "us": "2026-12-18"
+      "us": "2026-12-21"
      }
     },
     "liquidity": {
-     "sig": "미국은 연준 추가 인상 기대·달러 강세에 신용 경고까지 켜져 여건이 약하#rc2c5r",
+     "sig": "미국은 돈의 흐름이 최근 5년 하위 10%로 빠지는 중이고 신용 경고가 #1l57mu",
      "basis": {
       "kr": "2026-12-21",
-      "us": "2026-12-18"
+      "us": "2026-12-21"
      }
     },
     "indexNotes": {
-     "sig": "횡보. 일봉 구름 아래이나 MACD가 시그널을 웃돌고 RSI는 51.8이#1u4mzh1",
+     "sig": "횡보. 구름 아래에서 MACD는 시그널을 웃돌고 RSI는 51.8이다. #i5rby7",
      "basis": {
       "kr": "2026-12-21",
-      "us": "2026-12-18"
+      "us": "2026-12-21"
      }
     },
     "topPicks": {
-     "sig": "3년 매출 연 +20.7%와 3분기 영업이익 +33.9%로 성장 쪽 만점#18c4ocu",
+     "sig": "3년 매출 연 +20.7%와 3분기 영업이익 +33.9%로 성장 쪽 만점#ce0i78",
      "basis": {
       "kr": "2026-12-21",
       "us": "2026-12-18"
@@ -81,8 +81,8 @@ window.AI_STATUS = {
    }
   },
   "inputs": {
-   "market": "1e5qc28",
-   "indexNotes": "12qu6gk"
+   "market": "1y2fw34",
+   "indexNotes": "x5y78e"
   },
   "wrote": [
    "liquidity",
@@ -90,22 +90,20 @@ window.AI_STATUS = {
    "market"
   ],
   "sig": {
-   "liquidity": "미국은 연준 추가 인상 기대와 달러 강세로, 한국은 예탁금·신용융자 급감#y4w2vx",
-   "indexNotes": "하락세. 일봉 구름 아래에 머리 위 매물이 83%이고, 거래가 몰린 가격#10v0xr0",
-   "market": "미국은 AI 매수세로 3거래일 연속 크게 올랐지만, 한국은 마이크론 가이#1pjh1yi",
+   "liquidity": "미국은 돈의 흐름이 최근 5년 하위 10%로 빠지는 중이고 신용 경고가 #1l57mu",
+   "indexNotes": "횡보. 구름 아래에서 MACD는 시그널을 웃돌고 RSI는 51.8이다. #i5rby7",
+   "market": "12/21 미국은 AI 종목 강세로 S&P500이 4거래일 연속 올랐고,#15kfsrd",
    "topPicks": "건강 조건을 통과했고 3년 매출 연평균 20.7% 성장으로 성장 점수가 #2s5452"
   },
   "sources": 40,
   "usage": {
    "calls": 2,
-   "input": 465959,
-   "output": 15595,
+   "input": 343504,
+   "output": 14340,
    "cacheRead": 0,
    "searches": 6,
-   "usd": 2.176
+   "usd": 1.661
   },
-  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes",
-  "checkedAt": "2026-12-21T16:36:35.927Z",
-  "skipped": "오늘(2026-12-21) 몫이 이미 최신 — 루틴 세션이 작성"
+  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes"
  }
 };
