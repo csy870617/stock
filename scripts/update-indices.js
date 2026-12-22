@@ -24,6 +24,7 @@ const TA = require("./lib-ta.js");   // 공유 기술적 분석 라이브러리(
 const { settleDailyBars, fillPrevSessionClose, exchangeDate } = require("./lib-quote");
 const { writeChart } = require("./lib-chart");
 const LF = require("./lib-flows");   // 코스피·코스닥 투자자별 순매수(지수 상세 '수급' — 차트 아래 막대·수급 표, data/market-flows.json)
+const { indexValuation } = require("./lib-index-val");   // 지수 PER·선행 PER·PBR 추정(구성 종목 합산 — 지수 상세 '밸류에이션')
 const KR_VOL_THOUSANDS = { kospi: 1, kosdaq: 1 };   // 지수 상세 캔들 차트 data/chart/idx-<key>.json(앱 '오늘의 시장' 지수 칸을 누르면 연다)   // 일봉을 끝난 장 기준으로 정리(장중 미완성 봉 제외·빈 종가 채움)
 
 const ROOT = path.join(__dirname, "..");
@@ -524,6 +525,16 @@ function loadPrevAsOf() {
   // 수급 요약(최근일·5·20·60일 합·연속 일수) — 지수 조회가 실패해 이전 값으로 폴백한 날에도 수급은 새로 받은 기록으로
   indices.forEach((x) => { const fr = flowRows(x.key); if (fr) x.flows = LF.flowSummary(fr); });
 
+  // PER·PBR 추정 — 못 받은 지수는 이전 값을 그 날짜(val.asOf) 그대로 둔다(화면이 기준일을 보인다)
+  const day = (k) => (fetched[k] && fetched[k].lastDate) || null;
+  let vals = {};
+  try { vals = await indexValuation({ korea: day("kospi") || day("kosdaq"), us: day("nasdaq") || day("dow") }); } catch (_e) { /* 아래 경고 */ }
+  indices.forEach((x) => {
+    const v = vals[x.key], old = prev[x.key] && prev[x.key].val;
+    if (v && v.asOf) x.val = v; else if (old) x.val = old;
+    if (!(v && v.asOf)) console.warn((process.env.GITHUB_ACTIONS ? "::warning::" : "  ⚠ ") + "지수 PER·PBR: " + x.name + " 계산 실패" + (old ? " — " + old.asOf + " 값 유지" : ""));
+  });
+
   // 환율·원자재 — 지수와 같은 엔진·같은 차트 형식. asOf 는 항목마다(파일 asOf 에 섞지 않는다 — MACRO 주석)
   const macro = [];
   const idxRows = { kospi: fetched.kospi, nasdaq: fetched.nasdaq };
@@ -565,7 +576,8 @@ function loadPrevAsOf() {
 
   const fl = indices.filter((x) => x.flows).map((x) => x.key + " " + x.flows.asOf + " 외국인 " + x.flows.last.f + "억");
   console.log("indices.js 갱신: " + indices.length + "개 지수 + 환율·원자재 " + macro.length + " (" + asOf + ") — 실시간 " +
-    live + " · 폴백 " + fellBack + " · 차트 " + charts + (fl.length ? " · 수급(" + flowState + ") " + fl.join(", ") : " · 수급 없음"));
+    live + " · 폴백 " + fellBack + " · 차트 " + charts + (fl.length ? " · 수급(" + flowState + ") " + fl.join(", ") : " · 수급 없음") +
+    " · PER/PBR " + indices.filter((x) => x.val).map((x) => x.key + " " + x.val.per + "/" + x.val.pbr).join(", "));
 
   // 섹터 — 지수 파일을 쓴 뒤 따로(실패해도 indices.js 는 이미 저장됨). --no-sectors 면 건너뛴다.
   if (process.argv.indexOf("--no-sectors") < 0) {

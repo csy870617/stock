@@ -4010,6 +4010,31 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     return "수급(투자자별 순매수, 한국거래소 집계 — " + F.asOf + "까지): " + [part("최근일", F.last), part("5일", F.s5), part("20일", F.s20), part("60일", F.s60)].join(" | ") +
       " | 연속: " + FL_WHO.map(function (w) { return w[1] + " " + (sk[w[0]] > 0 ? "순매수 " : "순매도 ") + Math.abs(sk[w[0]] || 0) + "일"; }).join("·");
   }
+  // 지수 PER·선행 PER·PBR — 구성 종목 합산 추정(indices.js val, scripts/lib-index-val.js — 2026-12-22 사용자 요청)
+  function idxValHtml(x) {
+    var v = x && x.val;
+    if (!v || (v.per == null && v.pbr == null)) return "";
+    var t = function (n) { return n == null ? "–" : n.toFixed(1) + "배"; }, dow = x.key === "dow", us = IDX_REGION[x.key] === "us";
+    var how = dow ? "구성 30종목 주가 합 ÷ " : "구성 종목 시가총액 합 ÷ ", young = (v.young || []).slice(0, 3).join("·");
+    var perT = "PER = " + how + (dow ? "최근 4분기 주당순이익 합(주가 가중 지수라서)" : "최근 4분기 순이익 합. 적자 기업의 손실도 포함") + ". 순이익엔 평가이익 같은 일회성 손익도 들어간다.";
+    var fT = v.fper == null ? "예상 실적이 있는 종목이 적어 계산하지 않음" : "선행 PER = " + how + (dow ? "예상 주당순이익 합" : "예상 순이익 합") + ". " + v.fwd + " 기준" +
+      (us ? "(야후 집계)" : "(FnGuide 추정, 네이버 증권)") + (v.fcov < 100 ? " · 예상치가 있는 종목 = 시총의 " + v.fcov + "%" : "") + ". 예상은 빗나갈 수 있다.";
+    var bT = "PBR = " + how + (dow ? "주당순자산 합" : "순자산 합") + ".";
+    var src = "거래소 공식 값이 아니라 구성 종목 실적을 직접 더한 추정값. " +
+      (us ? "자료: 야후·네이버 증권" + (dow ? "" : ". 상장 1년 미만" + (young ? "(" + young + " 등)" : "") + "과 달러로 보고하지 않는 회사는 뺌 — 반영한 종목 = 시총의 " + v.cov + "%")
+          : "자료: 네이버 증권, 보통주 기준. 최근 4분기 실적을 쓰므로 직전 결산으로 재는 한국거래소 값과 다르다. 지주사 이익엔 자회사 몫이 겹쳐 들어간다") + ".";
+    var posShow = v.perPos != null && v.per != null && v.per / v.perPos > 1.3;
+    return '<section class="dt-sec"><h3>밸류에이션 추정 <span class="md-as">' + esc(mdOf(v.asOf)) + " 종가 기준</span></h3><div class=\"kv\">" +
+      kv("PER", esc(t(v.per)), posShow ? "흑자 기업만 " + esc(t(v.perPos)) : "최근 4분기 실적", perT) +
+      kv("선행 PER", esc(t(v.fper)), v.fper == null ? "예상치 부족" : esc(v.fwd), fT, v.fper == null) +
+      kv("PBR", v.pbr == null ? "–" : v.pbr.toFixed(2) + "배", "순자산 대비", bT) + '<div class="kv-c"></div></div>' +
+      '<p class="kv-note">구성 종목을 더해 잰 값 · <button class="lnk" type="button" data-basis="' + esc(src) + '">계산 방법과 출처</button></p></section>';
+  }
+  function idxValCtx(x) {   // AI 질문 맥락 한 줄
+    var v = x && x.val; if (!v) return "";
+    return "밸류에이션(구성 종목 합산 추정 — 거래소 공식 값 아님, " + v.asOf + " 종가): PER " + v.per + "배(최근 4분기" + (v.perPos != null ? ", 흑자 기업만 " + v.perPos + "배" : "") + ")" +
+      (v.fper != null ? " · 선행 PER " + v.fper + "배(" + v.fwd + ")" : "") + " · PBR " + v.pbr + "배";
+  }
   function indexDetailHtml(x) {
     var q = idxQuote(x), dir = q.ch == null ? "flat" : (q.ch > 0 ? "up" : q.ch < 0 ? "down" : "flat");
     var asOf = window.INDEX_TA && window.INDEX_TA.asOf;
@@ -4027,7 +4052,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
         (nAs && asOf && nAs < asOf ? ' <span class="tn-stale" title="오늘 데이터(' + esc(asOf) + ')로 아직 갱신 안 됨.">미갱신</span>' : staleChip(noteStale("indexNotes", IDX_REGION[x.key] === "us" ? "us" : "korea"))) + "</h3>" +
         line("밸류", n.value, null, idxLiqChip(x.key)) + line("단기", n.short, n.sigShort) + line("중기", n.mid, n.sigMid) + line("장기", n.long, n.sigLong) + "</section>" : "";
     var acts = x.chartUrl ? '<div class="dt-act"><a class="btn" href="' + esc(safeUrl(x.chartUrl)) + '" target="_blank" rel="noopener" title="네이버 증권에서 보기">' + ICON.ext + " 네이버</a></div>" : "";
-    return top + chartHtml("idx-" + x.key) + sig + idxFlowHtml(x) + notes +
+    return top + chartHtml("idx-" + x.key) + sig + idxValHtml(x) + idxFlowHtml(x) + notes +
       '<section class="dt-sec"><h3>AI에게 묻기</h3>' + aiSectionHtml("i:" + x.key, { kind: "index", key: x.key }) + "</section>" + acts;
   }
   // ── 환율·원자재(원/달러·달러인덱스·WTI·금) 상세 — 캔들 차트 + 단·중·장 신호 + 관련 정보(매일 자동 계산한 사실 숫자) + 분석(세션·AI) + AI 질문 ──
@@ -7857,7 +7882,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     var lq = x ? idxQuote(x) : null;
     return [x ? "지수: " + idxLine(x) + " (" + ((window.INDEX_TA || {}).asOf || "") + " 종가 기준)" : "",
       lq && lq.fresh ? "지금 시세(" + (lq.live ? "장중 실시간" : lq.date + " 종가") + "): " + lq.lv + " " + lq.chTxt : "",
-      idxFlowCtx(x),
+      idxValCtx(x), idxFlowCtx(x),
       n ? "앱의 지수 대응(" + (window.INDEX_NOTES.asOf || "") + "): 밸류 — " + n.value + " | 단기 — " + n.short + " | 중기 — " + n.mid + " | 장기 — " + n.long : "",
       liqTxt(reg)].filter(Boolean).join("\n");
   }
