@@ -42,40 +42,40 @@ window.LIQUIDITY_AUTO = {
   "meetings": [
    {
     "date": "2027-01-27",
-    "rate": 4.355,
-    "stepBp": 21.2,
-    "cumBp": 21.2,
+    "rate": 4.35,
+    "stepBp": 20.7,
+    "cumBp": 20.7,
     "outcomes": [
      {
       "n": 1,
-      "p": 85
+      "p": 83
      },
      {
       "n": 0,
-      "p": 15
+      "p": 17
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.543,
-    "stepBp": 18.8,
-    "cumBp": 40.1,
+    "rate": 4.549,
+    "stepBp": 19.9,
+    "cumBp": 40.6,
     "outcomes": [
      {
       "n": 2,
-      "p": 60
+      "p": 62
      },
      {
       "n": 1,
-      "p": 40
+      "p": 38
      }
     ]
    },
    {
     "date": "2027-04-28",
     "rate": 4.625,
-    "stepBp": 8.2,
+    "stepBp": 7.6,
     "cumBp": 48.2,
     "outcomes": [
      {
@@ -106,33 +106,33 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-07-28",
-    "rate": 4.75,
-    "stepBp": 2.5,
-    "cumBp": 60.7,
+    "rate": 4.755,
+    "stepBp": 3,
+    "cumBp": 61.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 57
+      "p": 55
      },
      {
       "n": 3,
-      "p": 43
+      "p": 45
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.76,
-    "stepBp": 1,
-    "cumBp": 61.7,
+    "rate": 4.755,
+    "stepBp": 0,
+    "cumBp": 61.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 53
+      "p": 55
      },
      {
       "n": 3,
-      "p": 47
+      "p": 45
      }
     ]
    }
@@ -140,11 +140,11 @@ window.LIQUIDITY_AUTO = {
   "source": "CBOT 연방기금금리 선물(ZQ, 야후) — 월물 가격으로 회의별 기대 금리를 푼 값(CME FedWatch 방식)"
  },
  "bok": {
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "base": 3.25,
   "call": 3.266,
   "cd91": 3.42,
-  "y1": 3.648,
+  "y1": 3.641,
   "y2": 3.566,
   "y3": 3.475,
   "exp3m": {
@@ -154,8 +154,8 @@ window.LIQUIDITY_AUTO = {
    "label": "3개월 동결 기대"
   },
   "exp12m": {
-   "rate": 3.598,
-   "chg": 0.348,
+   "rate": 3.591,
+   "chg": 0.341,
    "sd": 0.17,
    "label": "1년 인상 기대 — 기간 평균 금리가 지금보다 인상 약 1.4회분 높다"
   },

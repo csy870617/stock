@@ -3,7 +3,7 @@
 // 거시 유동성 '게이지 등급'은 판단 영역이라 data/liquidity.js 에서 온디맨드로 남는다.
 window.INDEX_TA = {
  "asOf": "2026-12-22",
- "builtAt": "2026-12-22T12:54:35Z",
+ "builtAt": "2026-12-22T14:32:39Z",
  "note": "기술적 지표는 Yahoo 일봉에서 매일 자동 계산(LLM 토큰 0). 이동평균(SMA·EMA)과 오실레이터(RSI·MACD·스토캐스틱·CCI·Williams %R·ADX·모멘텀)를 종합 투표한 5단계 신호 — 단기=일봉, 중기=주봉, 장기=월봉 3기간.",
  "indices": [
   {
@@ -128,13 +128,13 @@ window.INDEX_TA = {
    },
    "val": {
     "asOf": "2026-12-21",
-    "per": 27.85,
-    "perPos": 23.76,
+    "per": 27.87,
+    "perPos": 23.77,
     "fper": 17.86,
     "pbr": 6.74,
     "cov": 86,
     "fcov": 86,
-    "n": 3089,
+    "n": 3090,
     "fwd": "다음 회계연도 예상 실적",
     "young": [
      "스페이스X",
@@ -267,7 +267,7 @@ window.INDEX_TA = {
     "asOf": "2026-12-21",
     "per": 19.31,
     "perPos": null,
-    "fper": 17.18,
+    "fper": 17.2,
     "pbr": 5.29,
     "cov": 100,
     "fcov": 100,
