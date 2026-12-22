@@ -6,9 +6,9 @@ window.LIQUIDITY_AUTO = {
  "note": "Yahoo 시장지표 기반 자동 baseline(금리·일드커브·VIX·HY신용·달러·원달러·코스피). 거시 이벤트·내러티브는 미반영 — 온디맨드 유동성이 보정.",
  "inputs": {
   "us10y": "5.01",
-  "curve": "0.71",
-  "vix": "17.0",
-  "hyg20": "0.9",
+  "curve": "0.68",
+  "vix": "17.4",
+  "hyg20": "0.5",
   "dxy": "106.2",
   "usdkrw": "1342"
  },
@@ -58,72 +58,72 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-03-17",
-    "rate": 4.549,
-    "stepBp": 19.9,
-    "cumBp": 40.6,
+    "rate": 4.538,
+    "stepBp": 18.8,
+    "cumBp": 39.5,
     "outcomes": [
      {
       "n": 2,
-      "p": 62
+      "p": 58
      },
      {
       "n": 1,
-      "p": 38
+      "p": 42
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.625,
-    "stepBp": 7.6,
-    "cumBp": 48.2,
+    "rate": 4.62,
+    "stepBp": 8.2,
+    "cumBp": 47.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 93
+      "p": 91
      },
      {
       "n": 1,
-      "p": 7
+      "p": 9
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.725,
-    "stepBp": 10,
-    "cumBp": 58.2,
+    "rate": 4.727,
+    "stepBp": 10.7,
+    "cumBp": 58.4,
     "outcomes": [
      {
       "n": 2,
-      "p": 67
+      "p": 66
      },
      {
       "n": 3,
-      "p": 33
+      "p": 34
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.755,
-    "stepBp": 3,
-    "cumBp": 61.2,
+    "rate": 4.745,
+    "stepBp": 1.8,
+    "cumBp": 60.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 55
+      "p": 59
      },
      {
       "n": 3,
-      "p": 45
+      "p": 41
      }
     ]
    },
    {
     "date": "2027-09-15",
     "rate": 4.755,
-    "stepBp": 0,
+    "stepBp": 1,
     "cumBp": 61.2,
     "outcomes": [
      {
@@ -164,32 +164,32 @@ window.LIQUIDITY_AUTO = {
  "rateModel": {
   "validatedAt": "2026-10-20",
   "us": {
-   "asOf": "2026-12-18",
+   "asOf": "2026-12-21",
    "policy": 4.14,
    "forecasts": [
     {
      "h": 3,
-     "rate": 4.46,
-     "chg": 0.32,
+     "rate": 4.5,
+     "chg": 0.36,
      "rmse": 0.33,
      "noChangeRmse": 0.47,
-     "market": 4.3
+     "market": 4.34
     },
     {
      "h": 6,
-     "rate": 4.75,
-     "chg": 0.61,
+     "rate": 4.84,
+     "chg": 0.7,
      "rmse": 0.52,
      "noChangeRmse": 0.86,
-     "market": 4.45
+     "market": 4.5
     },
     {
      "h": 12,
-     "rate": 5.05,
-     "chg": 0.91,
+     "rate": 5.1,
+     "chg": 0.96,
      "rmse": 1.08,
      "noChangeRmse": 1.53,
-     "market": 4.74
+     "market": 4.76
     }
    ],
    "taylor": {
