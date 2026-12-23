@@ -25,7 +25,7 @@
 //   ⑤ 성장 기둥(2026-11-26 사용자 요청 "추천 종목에 안정성도 중요하지만 동일하게 성장성도 중요해. 성장을 통한 주가 상승을 기대할 수 있는
 //      주식 추천을 중요한 기준으로 추가해줘"): 점수 = ② 의 백분위 평균(주주환원·자본효율 기둥) 절반 + 성장 기둥 절반(GROWTH).
 //      성장 기둥 = 같은 나라 관문 통과 종목 안의 백분위 평균, 값이 있는 것만(둘 다 없으면 0.5 — 가운데로 본다):
-//        예상 이익 성장(eg) = 증권사 컨센서스 선행 EPS ÷ 지난 EPS − 1(fundamentals.js feps·eps — 한국 FnGuide 올해 추정·미국 다음 4분기 합)
+//        예상 이익 성장(eg) = 증권사 컨센서스 선행 EPS ÷ 지난 EPS − 1(한국 fundamentals.js feps·eps — FnGuide 올해 추정, 미국 feps ÷ events.js 최근 4분기 조정 EPS 합 — 둘 다 나스닥·Zacks)
 //          — 앞으로 이익이 얼마나 늘 것으로 보나. 선행 EPS 가 0 이하(적자 예상)면 −100% 로 본다.
 //        3년 매출 연평균 성장(sg3, 비금융만 — 금융의 '매출'은 이자·보험 수익이라 주제 스크린처럼 뺀다) — 지난 3년 꾸준히 컸나
 //          (주제 연구 2차에서 다음 해 매출 성장을 가장 잘 이어 간 재료, 순위 IC +0.18).
@@ -103,12 +103,22 @@ function pctRank(vals) {
 
 // 예상 이익 성장(%) — 증권사 컨센서스 선행 EPS ÷ 지난 EPS − 1(fundamentals.js). 지난 EPS 가 0 이하이면 성장률이 뜻이 없어 비우고(적자는 관문이 뺀다),
 //   선행 EPS 가 0 이하(적자 예상)면 가장 낮게(−100%) 본다. 위 ⑤
-function expGrowth(fu) {
-  if (!fu || !ok(fu.eps) || !(fu.eps > 0) || !ok(fu.feps)) return null;
-  return fu.feps > 0 ? (fu.feps / fu.eps - 1) * 100 : -100;
+//   미국의 지난 EPS 는 선행 EPS 와 같은 출처·같은 기준(나스닥·Zacks 조정 EPS)의 최근 4분기 실제 합(events.js hist)이다. 2026-12-23 버그 수정: 그 전엔
+//   네이버의 회계기준(GAAP) EPS 로 나눠 상각·일회성 손익과 통화 차이가 '성장'으로 잡혔다 — MDT +128%(같은 기준 +6%)·SSNC +78%(+14%)·
+//   TSM −96%(대만달러로 나눔, +37%)·GM −33%(+2%). 4분기가 다 없으면 비운다.
+function epsBase(country, fu, ev) {
+  if (country !== "us") return fu.eps;
+  const h = (ev && ev.hist) || [];
+  return h.length === 4 && h.every((x) => ok(x.eps)) ? h.reduce((s, x) => s + x.eps, 0) : null;
+}
+function expGrowth(fu, country, ev) {
+  if (!fu || !ok(fu.feps)) return null;
+  const b = epsBase(country, fu, ev);
+  if (!ok(b) || !(b > 0)) return null;
+  return fu.feps > 0 ? (fu.feps / b - 1) * 100 : -100;
 }
 // 편성 종목의 재무 값 — {niPos, iss, shy, roic, ag, sroa, dy, fin, post, eg, sg3}(%), 없으면 null. fu = fundamentals.js 항목(배당수익률·결산 뒤 주식 수 변화·선행 EPS)
-function finOf(DC, country, theme, ticker, fu) {
+function finOf(DC, country, theme, ticker, fu, ev) {
   const g = DC && DC.groups && DC.groups[country + "|" + theme];
   const inc = PERSONAL_FX.has(theme) ? ((DC && DC.personal && DC.personal[country]) || {})[ticker] : g && (g.incumbents || []).find((x) => x.ticker === ticker);
   if (!inc) return null;
@@ -125,7 +135,7 @@ function finOf(DC, country, theme, ticker, fu) {
   const dy = dyKnown != null ? dyKnown : country === "korea" && !(fu && fu.dyFlag) && fx.payoutFy === 0 ? 0 : null;
   return { niPos: fx.niPos == null ? null : fx.niPos, iss: iss(fx.iss), issCa: ca(fx.iss), shy: ok(fx.shy) ? fx.shy : null, roic: ok(fx.roic) ? fx.roic : null,
     ag: ok(fx.ag) ? fx.ag : null, sroa: ok(fx.sroa) ? fx.sroa : null, dy, fin: !!inc.fin, post, src: "fx",
-    eg: expGrowth(fu), sg3: !inc.fin && ok(fx.sg3) ? fx.sg3 : null };
+    eg: expGrowth(fu, country, ev), sg3: !inc.fin && ok(fx.sg3) ? fx.sg3 : null };
 }
 
 // 건강 관문 — 걸린 사유(첫 번째 하나) 또는 null. rv = revisions.js 항목(목표가 3개월 변화)
@@ -203,11 +213,14 @@ function pickTop(ranked, diversify, n) {
 //       RV: revisions items(티커별, 선택 — 한국 목표가 3개월 변화) }
 // → { korea: {ranked, excluded, unscored, top, diversify}, us: {…} } — ranked 는 점수 내림차순(1위가 첫째), top = 오늘의 Top Pick 티커 3개(③ 적용)
 function rankPicks(S) {
-  const ta = (S.TA && S.TA.ta) || {}, EV = S.EV || {}, defState = {}, dupSlot = new Set();
+  const ta = (S.TA && S.TA.ta) || {}, EV = S.EV || {}, defState = {}, dupSlot = new Set(), realOf = new Set();
   // 결격 상태는 (국가|주제|티커)로 본다 — '중복' 자리는 회사 결격이 아니라 편성 구성 문제라 그 자리만 건너뛴다(check-defects 의 dup 판정)
   Object.keys((S.CA && S.CA.groups) || {}).forEach((g) => (S.CA.groups[g].defects || []).forEach((d) => {
     if (d.dup) dupSlot.add(g + "|" + d.ticker);
     else defState[g + "|" + d.ticker] = d.state;
+    // 회사 결격(실질)은 자리와 무관하다 — 같은 종목이 다른 자리(정식·주목·관심)에 함께 있어도 뺀다(2026-12-23: 실질 판정이 적힌 자리가 '중복'으로 처리되거나
+    //   관심에도 담긴 종목이면 제외가 풀려 1위로 돌아오는 것을 합성 자료로 확인). 중복 자리는 원래 판정(orig)을 본다
+    if (d.dup ? d.orig === "실질" : d.state === "결격") realOf.add(g.split("|")[0] + "|" + d.ticker);
   }));
   const out = {};
   ["korea", "us"].forEach((c) => {
@@ -224,11 +237,11 @@ function rankPicks(S) {
     const healthy = [], excluded = [], unscored = [], health = {};
     rep.forEach((s) => {
       const x = ta[s.ticker] || {}, sig = ["short", "mid", "long"].map((k) => (x[k] && x[k].signal) || "–");
-      const f = finOf(S.DC, c, s.theme, s.ticker, (S.FU || {})[s.ticker]);
+      const f = finOf(S.DC, c, s.theme, s.ticker, (S.FU || {})[s.ticker], EV[s.ticker]);
       const rv = (S.RV || {})[s.ticker];
-      const ds = defState[c + "|" + s.theme + "|" + s.ticker];
+      const ds = realOf.has(c + "|" + s.ticker) ? "결격" : defState[c + "|" + s.theme + "|" + s.ticker];
       const why = unhealthy(c, s, sig, EV[s.ticker], ds, f, rv);
-      health[s.ticker] = { why: why || undefined, checks: healthChecks(c, sig, EV[s.ticker], ds, f, rv, FORMAL.has(s.theme)) };
+      health[s.ticker] = { why: why || undefined, checks: healthChecks(c, sig, EV[s.ticker], ds, f, rv, FORMAL.has(s.theme) || ds === "결격") };
       const base = { ticker: s.ticker, name: s.name, theme: s.theme, tier: FORMAL.has(s.theme) ? s.tier : undefined, tag: s.watchTag || undefined };   // 정식 밖 자리엔 tier 가 없다(카드에 남은 값은 싣지 않는다)
       if (why) excluded.push(Object.assign(base, { why }));
       else if (!f || !SCORE[c].some((k) => ok(f[k]))) unscored.push(Object.assign(base, { why: "점수 자료 없음(" + SCORE[c].map((k) => SCORE_KO[k]).join("·") + ")" }));
@@ -253,7 +266,7 @@ function rankPicks(S) {
     ((S.D && S.D[c]) || []).forEach((s) => {
       if (canPick(s.theme) || health[s.ticker]) return;
       const x = ta[s.ticker] || {}, sig = ["short", "mid", "long"].map((k) => (x[k] && x[k].signal) || "–");
-      const f = finOf(S.DC, c, s.theme, s.ticker, (S.FU || {})[s.ticker]), rv = (S.RV || {})[s.ticker];
+      const f = finOf(S.DC, c, s.theme, s.ticker, (S.FU || {})[s.ticker], EV[s.ticker]), rv = (S.RV || {})[s.ticker];
       health[s.ticker] = { why: unhealthy(c, s, sig, EV[s.ticker], undefined, f, rv) || undefined, checks: healthChecks(c, sig, EV[s.ticker], undefined, f, rv, false), hold: true };
     });
     out[c] = { ranked, excluded, unscored, top, diversify: !!DIVERSIFY[c], health };

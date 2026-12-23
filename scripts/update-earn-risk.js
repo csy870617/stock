@@ -18,6 +18,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+const { unent } = require("./lib-text");
 const { execFile } = require("child_process");
 const { settleDailyBars } = require("./lib-quote");
 
@@ -146,7 +147,7 @@ async function krReports(code, T) {
     for (const x of j) {
       if (!x.writeDate || x.writeDate <= from) { older = true; continue; }
       if (x.writeDate > T) continue;
-      out.push({ d: x.writeDate, by: x.brokerName || "", txt: String(x.title || "") + " " + String(x.previewContent || "").slice(0, PREVIEW_CHARS) });
+      out.push({ d: x.writeDate, by: x.brokerName || "", txt: unent(x.title) + " " + unent(x.previewContent).slice(0, PREVIEW_CHARS) });
     }
     if (older || j.length < 20) break;
     await wait(150);

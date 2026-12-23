@@ -29,13 +29,14 @@ const { exchangeDate, settleDailyBars } = require("./lib-quote");   // 봉마다
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "data", "liquidity-flow.js");
 const HIST = path.join(ROOT, "data", "liquidity-hist.json");
+const FCACHE = path.join(ROOT, "data", "fred-cache.json");   // FRED 최근 값(받기 실패 때 14일까지 이어 쓴다)
 const FLOWS = path.join(ROOT, "data", "market-flows.json");
 const ECOS_KEY = process.env.ECOS_KEY || "sample";
 const REBUILD = process.argv.includes("--rebuild");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const curl = (args) => new Promise((res) => execFile("curl", ["-s", "--max-time", "60"].concat(args), { maxBuffer: 256 << 20 }, (e, out) => res(e ? null : String(out))));
 // 월말 신호·z·흐름 점수의 식은 공용 모듈(lib-liqflow.js — 앱 지표 상세의 긴 추이 build-liquidity-ind.js 와 같은 식)
-const { ok, mean, sd, rnd, addM, DIRN, COMP, RISK_P, signals } = require("./lib-liqflow");
+const { ok, mean, sd, rnd, addM, DIRN, COMP, RISK_P, signals, fillMonths } = require("./lib-liqflow");
 const endOf = (ym) => { const [y, m] = ym.split("-").map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); };
 const minusD = (iso, d) => new Date(Date.parse(iso + "T00:00:00Z") - d * 864e5).toISOString().slice(0, 10);
 const today = new Date().toISOString().slice(0, 10);
@@ -125,14 +126,27 @@ const monthlyOf = (map) => { const o = {}; Object.keys(map || {}).forEach((d) =>
   // 미국(FRED 전체 CSV — 가볍다)·야후(지수·환율 — 처음엔 23년, 이후 2년)
   const ids = ["WALCL", "WTREGEN", "RRPONTSYD", "M2SL", "CPIAUCSL", "BAA10Y", "NFCI"];
   const F = {}; for (const id of ids) F[id] = await fred(id);
+  // FRED 받기에 실패한 계열은 지난번에 받은 최근 값(data/fred-cache.json, 14일 안)으로 잇는다 — 2026-12-18~21 에 계열 2~5개가 실패해
+  //   미국 흐름 점수가 사라지고 신용 경고 2/4 가 '없음 0/0'으로 보였다
+  let FC = {}; try { FC = JSON.parse(fs.readFileSync(FCACHE, "utf8")); } catch (_e) { FC = {}; }
+  const fredFail = ids.filter((id) => !F[id]), fromCache = {};
+  fredFail.forEach((id) => { const c = FC[id]; if (c && c.v && (Date.parse(today) - Date.parse(c.at)) / 864e5 <= 14) { F[id] = c.v; fromCache[id] = Object.keys(c.v).sort()[0]; } });
+  ids.forEach((id) => {
+    if (!F[id] || fromCache[id]) return;
+    const from = minusD(today, id === "M2SL" || id === "CPIAUCSL" ? 1200 : 520), v = {};
+    Object.keys(F[id]).forEach((d) => { if (d >= from) v[d] = F[id][d]; });
+    FC[id] = { at: today, v };
+  });
+  if (ids.some((id) => FC[id])) fs.writeFileSync(FCACHE, JSON.stringify(FC));
+  if (fredFail.length) console.log("::warning::update-liquidity-flow: FRED 받기 실패 " + fredFail.join(", ") + " — 지난 값으로 이음: " + (Object.keys(fromCache).map((id) => id + "(" + FC[id].at + " 받음)").join(", ") || "없음"));
   const yy = first ? 23 : 2;
   const Y = { DXY: await yahoo("DX-Y.NYB", false, yy), KRW: await yahoo("KRW=X", false, yy), SPY: await yahoo("SPY", true, yy, true), KS: await yahoo("^KS11", false, yy, true),
     SPX: await yahoo("^GSPC", false, Math.max(yy, 6), true) };   // 화면 그래프용 S&P500 지수(연구 수익은 SPY 배당 포함)
   // 투자자예탁금·신용융자 — 네이버 증권 증시자금동향(금융투자협회 집계) 일별, 쌓아 둔 전체 이력(lib-deposit). 받기에 실패하면 쌓아 둔 값(stale)
   const DP = await require("./lib-deposit").loadDeposit({ full: REBUILD, log: console.log });
   const K = { DEP: DP.dep, MRG: DP.mrg };
-  const stale = DP.stale && DP.rows ? ["DEP", "MRG"] : [];
-  if (stale.length) console.log("::warning::update-liquidity-flow: 증시자금(네이버) 받기 실패 — 쌓아 둔 " + DP.latest + " 값까지로 계산");
+  const stale = (DP.stale && DP.rows ? ["DEP", "MRG"] : []).concat(Object.keys(fromCache));
+  if (stale.indexOf("DEP") >= 0) console.log("::warning::update-liquidity-flow: 증시자금(네이버) 받기 실패 — 쌓아 둔 " + DP.latest + " 값까지로 계산");
   const eFrom = first ? "200301" : addM(today.slice(0, 7), -24).replace("-", "");
   const E = { corp3: await ecos("721Y001", "7020000", eFrom), ktb3: await ecos("721Y001", "5020000", eFrom) };
   const miss = [].concat(ids.filter((k) => !F[k]), Object.keys(Y).filter((k) => !Y[k]), Object.keys(K).filter((k) => !K[k]), Object.keys(E).filter((k) => !E[k]));
@@ -145,7 +159,8 @@ const monthlyOf = (map) => { const o = {}; Object.keys(map || {}).forEach((d) =>
   allMonths.forEach((ym) => {
     const e = endOf(ym), o = Object.assign({}, H.months[ym] || {});
     const put = (k, v) => { if (ok(v)) o[k] = rnd(v, 6); };
-    if (S.WALCL && S.WTREGEN) { const w = val(atS(S.WALCL, minusD(e, 2), 10)), t = val(atS(S.WTREGEN, minusD(e, 2), 10)), r = S.RRPONTSYD ? val(atS(S.RRPONTSYD, e, 10)) : null; if (ok(w) && ok(t)) put("NL", w - t - (ok(r) ? r * 1000 : 0)); }
+    // 역레포 계열을 못 받았거나(이어 쓴 값의 시작 전 달) 하면 순유동성을 쓰지 않고 저장된 값을 둔다 — 0 으로 놓으면 지난 이력 전체가 2조 달러 넘게 부푼다
+    if (S.WALCL && S.WTREGEN && S.RRPONTSYD && !(fromCache.RRPONTSYD && minusD(e, 10) < fromCache.RRPONTSYD)) { const w = val(atS(S.WALCL, minusD(e, 2), 10)), t = val(atS(S.WTREGEN, minusD(e, 2), 10)), r = S.RRPONTSYD ? val(atS(S.RRPONTSYD, e, 10)) : null; if (ok(w) && ok(t)) put("NL", w - t - (ok(r) ? r * 1000 : 0)); }
     if (F.M2SL) put("M2", M2[addM(ym, -1)]);
     if (F.CPIAUCSL) put("CPI", CPI[addM(ym, -1)]);
     if (S.BAA10Y) put("CS", val(atS(S.BAA10Y, e, 10)));
@@ -178,7 +193,7 @@ const monthlyOf = (map) => { const o = {}; Object.keys(map || {}).forEach((d) =>
   const L = (k) => (S[k] ? lastOf(S[k]) : null);
   const ago = (k, iso, d) => (S[k] && iso ? val(atS(S[k], minusD(iso, d), 10)) : null);
   const nlNow = (() => {
-    if (!S.WALCL || !S.WTREGEN) return null;
+    if (!S.WALCL || !S.WTREGEN || !S.RRPONTSYD) return null;
     const w = L("WALCL"), t = val(atS(S.WTREGEN, w.d, 10)), r = S.RRPONTSYD ? val(atS(S.RRPONTSYD, w.d, 10)) : null;
     const w3 = atS(S.WALCL, minusD(w.d, 91), 10), t3 = w3 ? val(atS(S.WTREGEN, w3.d, 10)) : null, r3 = w3 && S.RRPONTSYD ? val(atS(S.RRPONTSYD, w3.d, 10)) : null;
     const now = ok(t) ? w.v - t - (ok(r) ? r * 1000 : 0) : null, past = w3 && ok(t3) ? w3.v - t3 - (ok(r3) ? r3 * 1000 : 0) : null;
@@ -186,6 +201,7 @@ const monthlyOf = (map) => { const o = {}; Object.keys(map || {}).forEach((d) =>
   })();
   const lv = (k) => L(k);
   const cs = lv("BAA10Y"), fci = lv("NFCI"), dxy = lv("DXY"), krw = lv("KRW"), dep = lv("DEP"), mrg = lv("MRG");
+  fillMonths(CPI); fillMonths(M2);   // 발표를 건너뛴 달(2025-10 물가)은 앞뒤 달로 메운다 — 월말 신호와 같은 처리(lib-liqflow)
   const m2k = Object.keys(M2).sort().pop(), cpk = Object.keys(CPI).sort().pop();
   const m2r = m2k && cpk ? (() => { const k = [m2k, cpk].sort()[0]; const a = pchg(M2[k], M2[addM(k, -12)]), b = pchg(CPI[k], CPI[addM(k, -12)]); return ok(a) && ok(b) ? { d: k, v: a - b, m2: a, cpi: b } : null; })() : null;
   const kcsM = MS.filter((m) => ok(h(m, "KCS"))).pop();
@@ -250,7 +266,7 @@ const monthlyOf = (map) => { const o = {}; Object.keys(map || {}).forEach((d) =>
   };
   const pctOf = (ser) => (day, v) => pchg(v, ago91(ser, day)), difOf = (ser) => (day, v) => dif(v, ago91(ser, day));
   const nlSer = (() => {   // 연준 순유동성 — 연준 자산이 나온 날(주별)마다 같은 식(재무부 계좌·역레포는 그날 이전 마지막 값)
-    if (!S.WALCL || !S.WTREGEN) return null;
+    if (!S.WALCL || !S.WTREGEN || !S.RRPONTSYD) return null;
     const ks = [], vs = [];
     S.WALCL.ks.forEach((d, j) => { const t = val(atS(S.WTREGEN, d, 10)), r = S.RRPONTSYD ? val(atS(S.RRPONTSYD, d, 10)) : null; if (ok(t)) { ks.push(d); vs.push(S.WALCL.vs[j] - t - (ok(r) ? r * 1000 : 0)); } });
     return { ks, vs };
@@ -312,8 +328,10 @@ const monthlyOf = (map) => { const o = {}; Object.keys(map || {}).forEach((d) =>
       const NAME = { CS: "신용 스프레드 수준", CS3: "신용 스프레드 3개월 변화", FCI: "금융여건 수준", FCI3: "금융여건 3개월 변화" };
       items.forEach((x) => { x.name = NAME[x.key]; });
       const on = items.filter((x) => x.on).length;
-      o.risk = { on, of: items.filter((x) => x.on != null).length, items, level: on >= 2 ? "경고" : on === 1 ? "주의" : "없음",
-        note: on >= 2 ? "과거 4개 중 2개 이상이 켜졌을 때 다음 3개월 안 S&P500 −10% 하락 28%(그 밖 7%)" : on === 1 ? "켜진 신호 하나 — 그 신호만 켜졌던 때의 과거 확률은 아래" : "신용·금융여건이 최근 5년 중 나쁜 3분의 1에 들지 않았다" };
+      const known = items.filter((x) => x.on != null).length;
+      // 판정하지 못한 신호를 '꺼짐'으로 세지 않는다 — 넷 다 확인했을 때만 '없음'이다
+      o.risk = { on, of: known, items, level: on >= 2 ? "경고" : on === 1 ? "주의" : known === 4 ? "없음" : null,
+        note: !known ? "신용·금융여건 자료를 받지 못해 판정하지 못했다" : known < 4 && on < 2 ? "4개 중 " + known + "개만 확인 — 나머지는 자료를 받지 못했다" : on >= 2 ? "과거 4개 중 2개 이상이 켜졌을 때 다음 3개월 안 S&P500 −10% 하락 28%(그 밖 7%)" : on === 1 ? "켜진 신호 하나 — 그 신호만 켜졌던 때의 과거 확률은 아래" : "신용·금융여건이 최근 5년 중 나쁜 3분의 1에 들지 않았다" };
     } else {
       o.comps = [
         { key: "KDEP3", name: "투자자예탁금", sub: "주식 사려고 증권 계좌에 넣어 둔 돈", unit: "조원", value: dep ? rnd(dep.v / 1e6, 1) : null, chg: rnd(x100(NOW.KDEP3), 1), chgUnit: "%", z: rnd(zNow.KDEP3, 2),

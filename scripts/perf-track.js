@@ -184,8 +184,8 @@ async function main() {
       for (let k = f; k < days.length; k++) { v *= 1 + days[k].r; nav[k + 1] = r4(v); }
       const w = LP.windows(days, base);
       if (g === "picks") {   // 새 규칙 구간 — 그 규칙으로 고른 기록일에서 시작한 구간부터
-        const k0 = days.findIndex((x, k) => k > 0 && days[k - 1].d >= PICKS_RULE.from);
-        const st = k0 > 0 ? LP.stats(days, k0, base) : null;
+        const k0 = days.findIndex((x) => x.s >= PICKS_RULE.from);
+        const st = k0 >= 0 ? LP.stats(days, k0, base) : null;
         if (st) w.rule = st;
       }
       groups[g] = { w, nav,
@@ -254,8 +254,8 @@ async function main() {
       // 편출 후 — 편출일 종가 → 마지막 종가, 같은 기간 지수 대비(양수면 뺀 뒤에 지수보다 더 올랐다)
       const m = charts[c + ":" + x.t], now = lastClose(m), pdx = ex ? ex.d : null;
       if (ex && now && now.d > pdx) {
-        // 종목 마지막 종가와 같은 날의 지수로 비교(지수·종목 일봉의 마지막 날이 다를 수 있다). 남은 종목은 그날 야후 종가부터(분할 조정이 같게)
-        const p1 = (stayRow && m[pdx]) || ex.p;
+        // 종목 마지막 종가와 같은 날의 지수로 비교(지수·종목 일봉의 마지막 날이 다를 수 있다). 출발도 같은 일봉의 그날 종가로(편출 뒤 분할돼도 눈금이 같게)
+        const p1 = m[pdx] || ex.p;
         const ia = closeAt(idx[c], pdx), iz = closeAt(idx[c], now.d), post = (now.p / p1 - 1) * 100;
         row.post = r2(post);
         if (ia && iz) row.postEx = r2(post - (iz / ia - 1) * 100);

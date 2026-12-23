@@ -4,7 +4,8 @@
 //   생존 편향 없음). 예외: 한국 정식 전체는 2026-10-26 구간부터 지수 대표 2종목 비중(ANCHORS)을 쓴다.
 //   기록일 사이에 빠진 종목은 다음 기록일 스냅샷에 가격이 없으므로, 그날 종가(exitPx — 야후, perf.json cache)로
 //   마지막 하루를 잰다(2026-10-23 전에는 이 하루가 빠져 주제별로 최대 2%p 어긋났다).
-// 거래일: 지수 종가가 바뀐 기록일만 거래일로 센다 — 주말·휴장일 기록(수익 0)은 다음 거래일에 합친다.
+// 거래일: 그 나라 가격 기준일(pd)이 앞으로 간 기록일만 거래일로 센다 — 주말·휴장일 기록(수익 0)은 다음 거래일에 합친다.
+//   (2026-12-23 전엔 지수 값이 달라졌나로 셌다 — 같은 종가의 소수 자리 차이(7659.4399 vs 7659.44)와 장중 기록 때문에 미국 거래일이 3일 더 세어져 '최근 3개월' 창이 밀렸다)
 // β: 거래일 일간 수익률을 지수에 회귀(20거래일 이상) — 주간 7기록 묶음(12점)은 오차가 커서(미국 주제별 ±0.4~0.9) 바꿨다.
 // t: 일간 초과수익(편성 − 지수)의 평균 ÷ 표준오차, β 반영 초과는 회귀 절편의 t — |t| < 2 면 우연과 구별되지 않는 차이.
 "use strict";
@@ -20,12 +21,41 @@ const MIN_DAYS = 20;   // β·t 를 계산하는 최소 거래일
 //   종목 차트 파일과 대조한 17종목 중 12종목). 그 가격에서 출발해 한국 첫 거래일이 −4.6%(코스피 −0.5%)로 잡혀 '전체' 기간 성적이 통째로 어긋났다
 //   (한국 정식 −23.5% → 07-06 부터 재면 −20.2%). 07-06 부터는 전 종목의 가격 기준일이 기록일과 같다. history.js 는 지우지 않고 성과 계산만 여기서 시작한다.
 const PERF_BASE = "2026-07-06";
-const perfHistory = (H) => (H || []).filter((h) => h.date >= PERF_BASE);
+const perfHistory = (H) => adjustSplits((H || []).filter((h) => h.date >= PERF_BASE));
 // 낡은 가격으로 들어온 줄 — 그 줄의 가격 기준일이 그 기록일의 그 나라 기준일보다 5일 넘게 늦으면 구간의 출발 가격으로 쓰지 않는다
 //   (새로 편입한 날 시세를 못 받아 예전 가격이 적힌 줄: 파마리서치 07-10 편입에 06-05 가격 → 하루 +11.5%, iM금융지주 07-16 편입에 04-30 가격 → +5.2%.
 //   07-06 이후 5일 넘게 늦은 줄은 이 둘뿐이다). 다음 기록일에 그날 가격이 들어오면 그때부터 잰다.
 const STALE_PD_DAYS = 5;
 const staleRow = (e, snapPd) => !!(e && e.pd && snapPd && (Date.parse(snapPd) - Date.parse(e.pd)) / 864e5 > STALE_PD_DAYS);
+// 액면분할·무상증자 — 스냅샷 가격은 그날 값 그대로라 2:1 분할이 하루 −50% 로 잡혀 묶음 성적에 영구히 남는다(2026-12-23 점검, 합성 시험).
+//   하루 비율이 0.55~1.45 를 벗어나면 종목 차트 파일(분할 조정된 종가)의 같은 두 날짜 비율과 견줘, 다르면 그 앞 가격들을 같은 눈금으로 맞춘다
+//   (읽은 기록만 — history.js 는 그대로 둔다). 차트에서도 같은 폭이면 진짜 급등락이라 손대지 않는다.
+const SPLIT_LO = 0.55, SPLIT_HI = 1.45;
+const chartMemo = {};
+function chartRatio(t, d0, d1) {
+  if (chartMemo[t] === undefined) {
+    chartMemo[t] = null;
+    try { const m = {}; JSON.parse(require("fs").readFileSync(require("./lib-chart").chartFile(t), "utf8")).d.forEach((r) => { m[r[0]] = r[4]; }); chartMemo[t] = m; } catch (_e) { /* 차트 없음 */ }
+  }
+  const m = chartMemo[t], a = m && m[+String(d0).replace(/-/g, "")], b = m && m[+String(d1).replace(/-/g, "")];
+  return a > 0 && b > 0 ? b / a : null;
+}
+function adjustSplits(H, ratioOf) {
+  const seen = {}, f = ratioOf || chartRatio, out = H.map((h) => Object.assign({}, h, { stocks: (h.stocks || []).map((e) => Object.assign({}, e)) }));
+  out.forEach((h) => h.stocks.forEach((e) => {
+    if (!(e.p > 0)) return;
+    const k = e.c + ":" + e.t, L = seen[k] = seen[k] || [], a = L[L.length - 1];
+    if (a) {
+      const r = e.p / a.p;
+      if (r < SPLIT_LO || r > SPLIT_HI) {
+        const q = f(e.t, a.pd || a.d, e.pd || h.date);
+        if (q != null && Math.abs(r / q - 1) > 0.2) { const g = r / q; L.forEach((x) => { x.p *= g; x.e.p = x.p; }); }
+      }
+    }
+    L.push({ p: e.p, pd: e.pd, d: h.date, e });
+  }));
+  return out;
+}
 const HELD_DAYS = 90;  // '지금 편성'의 시장 민감도를 재는 최근 기록 창(달력일) — 결격 점검의 β 밴드·앱 '지금 비중 기준 β'
 
 // 정식 전체 비중(2026-10-25 사용자 결정 — CLAUDE.md §6): 코스피 시총의 절반이 삼성전자·SK하이닉스라 동일비중 편성은
@@ -74,6 +104,7 @@ function chain(H, country, sel, exitPx, anchorMode, pre) {
   if (!H.length) return [];
   lv(H[0], bk); lv(H[0], "rsp");
   const days = [];
+  let lastPd = pdOf(H[0], country);
   let acc = null;   // 거래일이 아닌 기록(주말·휴장)의 수익을 다음 거래일에 합친다
   // 그 묶음에 들어온 뒤 '그날 가격'이 한 번이라도 적힌 종목 — 낡은 가격 줄을 건너뛰는 것은 편입 때 시세를 못 받은 줄뿐이다.
   //   보유 중인 종목이 거래정지·시세 실패로 5일 넘게 같은 가격에 머문 것까지 건너뛰면 정지 앞뒤의 움직임이 통째로 빠진다(2026-11-14 검토).
@@ -95,8 +126,10 @@ function chain(H, country, sel, exitPx, anchorMode, pre) {
     const b1 = lv(b, bk), e1 = lv(b, "rsp");
     // 지수 기준값을 아직 모르는 앞 구간(첫 기록에 지수가 비어 있을 때 — 미국 2026-07-06 기록)은 재지 않는다:
     //   종목 수익만 잡히고 지수는 0% 로 남아 편성과 지수의 기간이 어긋난다. 지수가 처음 적힌 기록(baseOf)부터 잰다.
-    if (b0 == null) continue;
-    const trade = b[bk] != null && b0 != null && b[bk] !== b0;
+    const pdB = pdOf(b, country);
+    if (b0 == null) { lastPd = pdB; continue; }
+    const trade = b[bk] != null && pdB > lastPd;
+    if (trade) lastPd = pdB;
     const pb = {};
     (b.stocks || []).forEach((e) => { if (e.c === country && e.p) pb[e.t] = e.p; });
     const seen = {};
@@ -123,7 +156,8 @@ function chain(H, country, sel, exitPx, anchorMode, pre) {
     if (!acc) acc = { r: 0, rb: 0, re: 0, eq: true, n: 0 };
     acc.r = (1 + acc.r) * (1 + r) - 1; acc.rb = (1 + acc.rb) * (1 + rb) - 1; acc.re = (1 + acc.re) * (1 + re) - 1;
     acc.eq = acc.eq && eq; acc.n = Math.max(acc.n, n);
-    if (trade) { days.push({ d: b.date, r: acc.r, rb: acc.rb, re: acc.re, eq: acc.eq, n: acc.n }); acc = null; }
+    // s = 이 거래일의 편성을 정한 기록일(휴장일에 바꾼 편성도 그 뒤 첫 거래일이 새 편성의 첫날이다)
+    if (trade) { days.push({ d: b.date, s: a.date, r: acc.r, rb: acc.rb, re: acc.re, eq: acc.eq, n: acc.n }); acc = null; }
   }
   if (acc && days.length) {   // 마지막 기록이 주말이면 마지막 거래일에 합친다(대개 0)
     const z = days[days.length - 1];
@@ -200,4 +234,4 @@ function recentSnaps(H, days) {
   return H.filter((h) => h.date >= cut);
 }
 
-module.exports = { PERSONAL, MIN_DAYS, HELD_DAYS, ANCHORS, PERF_BASE, perfHistory, STALE_PD_DAYS, staleRow, anchorsFor, inGroup, pdOf, idxKey, baseOf, chain, stats, windows, recentSnaps, reg, tMean, r2 };
+module.exports = { adjustSplits, chartRatio, SPLIT_LO, SPLIT_HI, PERSONAL, MIN_DAYS, HELD_DAYS, ANCHORS, PERF_BASE, perfHistory, STALE_PD_DAYS, staleRow, anchorsFor, inGroup, pdOf, idxKey, baseOf, chain, stats, windows, recentSnaps, reg, tMean, r2 };

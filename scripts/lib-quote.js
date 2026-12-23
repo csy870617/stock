@@ -141,6 +141,16 @@ async function yahooQuote(symbol, opts) {
   // 일봉 종가는 float32 잔여(336.6700134277344)가 붙어 오므로 소수 4자리로 정리
   ts.forEach(function (t, i) { const c = cl[i]; if (typeof c === "number" && isFinite(c)) bars.push({ d: exchangeDate(t, m), c: Math.round(c * 10000) / 10000 }); });
 
+  // 5일 일봉에서 빠진 거래일은 지난 차트 파일의 종가로 메운다(opts.prevBars — lib-bars). 이틀치 움직임이 '전일 대비'가 되지 않게
+  if (opts.prevBars && opts.prevBars.length) {
+    const have = {}; bars.forEach((b) => { have[b.d] = b.c; });
+    const both = opts.prevBars.filter((p) => have[p.d]);
+    if (both.length >= 2 && both.filter((p) => Math.abs(p.close / have[p.d] - 1) <= 0.006).length >= both.length * 0.7) {
+      opts.prevBars.forEach((p) => { if (!have[p.d] && bars.length && p.d > bars[0].d && p.d < date) bars.push({ d: p.d, c: p.close }); });
+      bars.sort((a, b) => (a.d < b.d ? -1 : 1));
+    }
+  }
+
   // 직전 거래일 종가 — price 날짜보다 앞선 마지막 일봉. 없으면 야후 previousClose
   let prevClose = null;
   for (let i = bars.length - 1; i >= 0; i--) { if (bars[i].d < date) { prevClose = bars[i].c; break; } }
@@ -187,10 +197,12 @@ function fillLastClose(res, nowMs) {
   if (q.close[i] != null || exchangeDate(res.timestamp[i], m) !== rd) return false;
   const px = m.regularMarketPrice;
   q.close[i] = px;
-  if (Array.isArray(q.high)) q.high[i] = typeof m.regularMarketDayHigh === "number" ? m.regularMarketDayHigh : px;
-  if (Array.isArray(q.low)) q.low[i] = typeof m.regularMarketDayLow === "number" ? m.regularMarketDayLow : px;
+  // 다음 장이 열리기 전 meta 는 당일 고가·저가·거래량이 0 이다(코스피·코스닥 07시대 KST) — 0 을 그대로 채우면 저가 0 이 일목·ADX·스토캐스틱에
+  // 들어가 같은 종가인데 신호가 한 단계 내려갔다가 다음 실행에서 되돌아왔다(2026-12-15~23 미국 마감 회차 7번 중 6번)
+  if (Array.isArray(q.high)) q.high[i] = m.regularMarketDayHigh > 0 ? Math.max(m.regularMarketDayHigh, px) : px;
+  if (Array.isArray(q.low)) q.low[i] = m.regularMarketDayLow > 0 ? Math.min(m.regularMarketDayLow, px) : px;
   if (Array.isArray(q.open) && q.open[i] == null) q.open[i] = px;
-  if (Array.isArray(q.volume) && q.volume[i] == null && typeof m.regularMarketVolume === "number") q.volume[i] = m.regularMarketVolume;
+  if (Array.isArray(q.volume) && q.volume[i] == null && m.regularMarketVolume > 0) q.volume[i] = m.regularMarketVolume;
   const adj = res.indicators.adjclose && res.indicators.adjclose[0];
   if (adj && Array.isArray(adj.adjclose) && adj.adjclose[i] == null) adj.adjclose[i] = px;
   return true;
@@ -215,8 +227,10 @@ async function prevCloseOf(symbol, timeoutMs) {
 async function fillPrevSessionClose(res, symbol, nowMs) {
   if (!res || !Array.isArray(res.timestamp) || !res.timestamp.length) return false;
   const m = res.meta || {}, off = m.gmtoffset || 0;
-  // 한국 거래소만 — 관찰된 빈 종가가 한국 것이고, 선물·외환은 일요일 저녁 장 같은 빈 봉이 있어 '앞 장'으로 볼 수 없다
-  if (!(m.exchangeTimezoneName ? m.exchangeTimezoneName === "Asia/Seoul" : off === 32400)) return false;
+  // 한국 거래소와 미국 정규장 종목·지수만(미국도 전날 봉이 통째로 빈 날이 있었다 — 2026-12-23 저녁, 12-22 봉).
+  // 선물·외환은 일요일 저녁 장 같은 빈 봉이 있어 '앞 장'으로 볼 수 없다
+  const kr = m.exchangeTimezoneName ? m.exchangeTimezoneName === "Asia/Seoul" : off === 32400;
+  if (!kr && !(m.exchangeTimezoneName === "America/New_York" && !roundClock(m))) return false;
   const q = res.indicators && res.indicators.quote && res.indicators.quote[0];
   if (!q || !Array.isArray(q.close) || !m.regularMarketTime) return false;
   const ref = openSessionDate(m, nowMs) || exchangeDate(m.regularMarketTime, m);
@@ -227,6 +241,10 @@ async function fillPrevSessionClose(res, symbol, nowMs) {
   if (i < 0 || q.close[i] != null) return false;
   const px = await prevCloseOf(symbol);
   if (px == null) return false;
+  if (!kr) {   // 쉬는 날에 붙은 빈 봉이면 '전 장 종가'가 그 앞 봉의 종가와 같다 — 헛봉을 만들지 않는다
+    let k = i - 1; while (k >= 0 && q.close[k] == null) k--;
+    if (k >= 0 && Math.abs(q.close[k] / px - 1) < 1e-6) return false;
+  }
   q.close[i] = px;
   ["open", "high", "low"].forEach(function (k) { if (Array.isArray(q[k]) && q[k][i] == null) q[k][i] = px; });
   const adj = res.indicators.adjclose && res.indicators.adjclose[0];

@@ -108,6 +108,7 @@ async function rankKR(market, pages) {
   const out = [];
   for (let p = 1; p <= pages; p++) {
     const j = await getJson("https://m.stock.naver.com/api/stocks/marketValue/" + market + "?page=" + p + "&pageSize=100");
+    if (!(j && j.stocks && j.stocks.length)) throw new Error("시총 순위 " + market + " " + p + "쪽 받기 실패 — 이전 결과를 둔다");
     (j && j.stocks || []).forEach((s) => out.push(s));
   }
   return out.filter((s) => s.stockEndType === "stock" && /0$/.test(s.itemCode) && !/스팩|SPAC/i.test(s.stockName))
@@ -118,6 +119,7 @@ async function rankUS(exch, pages) {
   const out = [];
   for (let p = 1; p <= pages; p++) {
     const j = await getJson("https://api.stock.naver.com/stock/exchange/" + exch + "/marketValue?page=" + p + "&pageSize=100");
+    if (!(j && j.stocks && j.stocks.length)) throw new Error("시총 순위 " + exch + " " + p + "쪽 받기 실패 — 이전 결과를 둔다");
     (j && j.stocks || []).forEach((s) => out.push(s));
   }
   return out.filter((s) => s.stockEndType === "stock" && s.reutersCode)
@@ -162,7 +164,7 @@ async function enrichKR(s) {
     fin, price,
     revG: growth(last(rev.act), last(rev.act, 2)), revE: growth(rev.est, last(rev.act)),
     opG: growth(last(op.act), last(op.act, 2)), opE: growth(op.est, last(op.act)),
-    qRevYoY: qrev.act.length >= 5 ? growth(last(qrev.act), last(qrev.act, 5)) : null,
+    qRevYoY: qrev.act.length >= 5 ? growth(last(qrev.act) || null, last(qrev.act, 5)) : null,   // 분기 매출 0 = 출처 결측(−100% 가 아니다)
     qOpYoY: qop.act.length >= 5 ? growth(last(qop.act), last(qop.act, 5)) : null,
     opPos: op.act.length >= 2 && last(op.act) > 0 && last(op.act, 2) > 0, ttmOp: sum4(qop.act),
     npPos: last(np.act) != null && last(np.act) > 0, npE: np.est,
@@ -190,7 +192,7 @@ async function enrichUS(s) {
   return Object.assign(s, {
     fin: US_FIN_RE.test(s.industry || ""), cycl: US_CYCL_RE.test(s.industry || ""), lp: PARTNERSHIP_RE.test(s.name || ""),
     revG: growth(last(rev.act), last(rev.act, 2)),
-    qRevYoY: qrev.act.length >= 5 ? growth(last(qrev.act), last(qrev.act, 5)) : null,
+    qRevYoY: qrev.act.length >= 5 ? growth(last(qrev.act) || null, last(qrev.act, 5)) : null,   // 분기 매출 0 = 출처 결측(−100% 가 아니다)
     ebitYoY: qebit.act.length >= 5 ? growth(last(qebit.act), last(qebit.act, 5)) : null,
     ttmEbit, ttmNi, ebitM: ttmEbit != null && ttmRev > 0 ? ttmEbit / ttmRev : null,
     roa: last(roa.act), per: num(ti.per), pbr: num(ti.pbr),
@@ -426,6 +428,18 @@ function view(s, score) {
   await addKrFactors(all.filter((s) => s.c === "korea"), console.log);
   await addUsFactors(all.filter((s) => s.c === "us"), console.log);
 
+  // 저장 전 검사(2026-12-23) — 순위 한 쪽이나 재무 자료를 못 받은 채 저장하면 AAPL·MSFT 같은 종목에 '시총 순위 밖'이라는 거짓 주제 미달이 붙고,
+  //   새 시각이 찍혀 약 18시간 동안 다시 돌지도 않는다. 이전 결과보다 20% 넘게 줄었으면 쓰지 않고 실패로 끝낸다(이전 파일 유지).
+  if (!LIMIT) {
+    let pv = null; try { const w = {}; new Function("window", fs.readFileSync(path.join(ROOT, "data", "discovery-candidates.js"), "utf8"))(w); pv = w.DISCOVERY_CANDIDATES; } catch (_e) { pv = null; }
+    let pu = null; try { pu = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "screen-universe.json"), "utf8")).items; } catch (_e) { pu = null; }
+    ["korea", "us"].forEach((c) => {
+      const nowN = all.filter((s) => s.c === c).length, nowFx = all.filter((s) => s.c === c && s.fx).length;
+      const wasN = pv && pv.universe ? pv.universe[c] : 0, wasFx = pu ? pu.filter((s) => s.c === c && s.fx).length : 0;
+      if (nowN < wasN * 0.8 || nowFx < wasFx * 0.8) throw new Error(c + " 지표 " + nowN + "종목(이전 " + wasN + ")·재무 팩터 " + nowFx + "(이전 " + wasFx + ") — 받기 실패로 보고 이전 결과를 둔다");
+    });
+  }
+
   const groups = {};
   ["korea", "us"].forEach((c) => {
     const pool = all.filter((s) => s.c === c);
@@ -543,4 +557,4 @@ function view(s, score) {
     "window.DISCOVERY_CANDIDATES = " + JSON.stringify(outObj, null, 1) + ";\n");
   console.log("discovery-candidates.js 기록 — " + Object.keys(groups).map((k) => k + " 적격 " + groups[k].eligible).join(" · ") +
     " (" + Math.round((Date.now() - t0) / 1000) + "초)");
-})().catch((e) => { console.error("screen-discovery 실패:", e && e.message); process.exit(1); });
+})().catch((e) => { console.error((process.env.GITHUB_ACTIONS ? "::warning::" : "") + "screen-discovery 실패: " + (e && e.message)); process.exit(1); });

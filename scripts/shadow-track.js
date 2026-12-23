@@ -106,12 +106,18 @@ async function formalCloses(c, need, maxD) {
   return out;
 }
 // 바구니의 동일비중 수익(지난 가격 대비) — 두 날짜 모두 가격이 있는 종목만. filter 로 주제별 부분 바구니
+let d0 = null;   // 지난 기록일(그 나라) — 분할 점검용
+const LPERF = require("./lib-perf");
 function basketRet(items, now, filter) {
   const r = [];
   items.forEach((it) => {
     if (filter && !filter(it)) return;
     const x = now[it.t];
-    if (x && it.p > 0 && x.p > 0) r.push(x.p / it.p - 1);
+    if (!(x && it.p > 0 && x.p > 0)) return;
+    // 액면분할·무상증자(하루 비율 0.55~1.45 밖) — 분할 조정된 차트의 같은 두 날짜 비율과 다르면 차트 값을 쓴다(성과 기록과 같은 보정, lib-perf). 진짜 급등락은 그대로
+    let q = x.p / it.p;
+    if (d0 && (q < LPERF.SPLIT_LO || q > LPERF.SPLIT_HI)) { const cr = LPERF.chartRatio(it.t, d0, x.d); if (cr != null && Math.abs(q / cr - 1) > 0.2) q = cr; }
+    r.push(q - 1);
   });
   return r.length ? r.reduce((a, b) => a + b, 0) / r.length : null;
 }
@@ -151,6 +157,7 @@ async function main() {
     const dNow = idx.closeDate, last = C.series[C.series.length - 1];
     // 지수 날짜가 거꾸로 가면(야후 일시 오류로 옛 시세) 아무것도 바꾸지 않는다 — 옛 가격으로 기준을 덮으면 다음 날 수익이 두 번 잡힌다
     if (last && dNow < last.d) { console.log("shadow-track " + c + ": 지수 날짜 " + dNow + " < 마지막 기록 " + last.d + " — 건너뜀"); continue; }
+    d0 = last ? last.d : null;
     const hold = C.hold && C.hold.items && C.hold.items.length ? C.hold : null;
     const prevFormal = C.formal || [];
     const fNowList = formalNow(c);

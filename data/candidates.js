@@ -89,21 +89,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/domestic/stock/021240/total"
     },
     {
-     "ticker": "278470",
-     "name": "에이피알",
-     "status": "검증 대기",
-     "why": "3년 평균 ROIC 37.1% · 매출 성장 111.3% · 주식 수 연 -1.8%",
-     "url": "https://m.stock.naver.com/domestic/stock/278470/total"
-    },
-    {
-     "ticker": "138040",
-     "name": "메리츠금융지주",
-     "status": "검증 대기",
-     "why": "3년 평균 ROIC 7.4% · 매출 성장 16.3% · 주식 수 연 -8.1%",
-     "cap": "금융 상한",
-     "url": "https://m.stock.naver.com/domestic/stock/138040/total"
-    },
-    {
      "ticker": "307950",
      "name": "현대오토에버",
      "status": "근접 후보",
@@ -128,6 +113,31 @@ window.CANDIDATES = {
      "near": "정체성 조건 미달: 시총 순위 74위 — 상위 60 안이어야 한다",
      "cap": "금융 상한",
      "url": "https://m.stock.naver.com/domestic/stock/071050/total"
+    },
+    {
+     "ticker": "278470",
+     "name": "에이피알",
+     "status": "검증 대기",
+     "why": "3년 평균 ROIC 37.1% · 매출 성장 111.3% · 주식 수 연 -1.8%",
+     "out": {
+      "d": "2026-11-18",
+      "th": "core",
+      "why": "추세 붕괴(단·중·장기 모두 하락세) — 3분기 영업이익이 원화 강세에 따른 외화 평가손실로 컨센서스를 밑돌고 이익률이 낮아졌다. 대체 없이 28일이 넘어 11-18 규칙대로 스크린 하드 조건을 통과한 최상위 후보 SK스퀘어(시장 민감도가 높아 한국 편성 β 를 1 쪽으로 올림)로 교체"
+     },
+     "url": "https://m.stock.naver.com/domestic/stock/278470/total"
+    },
+    {
+     "ticker": "138040",
+     "name": "메리츠금융지주",
+     "status": "검증 대기",
+     "why": "3년 평균 ROIC 7.4% · 매출 성장 16.3% · 주식 수 연 -8.1%",
+     "cap": "금융 상한",
+     "out": {
+      "d": "2026-12-05",
+      "th": "value",
+      "why": "이익 개선 조건이 걸렸다 — 추정 영업이익 −3.8%, 3분기 영업이익 −39.7%(5199억원). 투자손익 악화로 순이익도 −26.6%라 사업 실적 감소이고 회복 실적은 확인되지 않았다."
+     },
+     "url": "https://m.stock.naver.com/domestic/stock/138040/total"
     }
    ]
   },
@@ -245,13 +255,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/domestic/stock/058470/total"
     },
     {
-     "ticker": "329180",
-     "name": "HD현대중공업",
-     "status": "검증 대기",
-     "why": "3년 매출 연평균 24.8% · FCF 마진 17.1% · 3년 평균 ROIC 8.5%",
-     "url": "https://m.stock.naver.com/domestic/stock/329180/total"
-    },
-    {
      "ticker": "006260",
      "name": "LS",
      "status": "검증 대기",
@@ -264,6 +267,13 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "3년 매출 연평균 5.2% · FCF 마진 2.5% · 3년 평균 ROIC 10.6%",
      "url": "https://m.stock.naver.com/domestic/stock/007340/total"
+    },
+    {
+     "ticker": "000500",
+     "name": "가온전선",
+     "status": "검증 대기",
+     "why": "3년 매출 연평균 21.6% · FCF 마진 0.7% · 3년 평균 ROIC 6%",
+     "url": "https://m.stock.naver.com/domestic/stock/000500/total"
     }
    ]
   },
@@ -636,13 +646,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/VRTX.O/total"
     },
     {
-     "ticker": "NVDA",
-     "name": "Nvidia",
-     "status": "검증 대기",
-     "why": "3년 평균 ROIC 101.5% · 매출 성장 65.5% · 주식 수 연 -1.2%",
-     "url": "https://m.stock.naver.com/worldstock/stock/NVDA.O/total"
-    },
-    {
      "ticker": "APP",
      "name": "AppLovin",
      "status": "검증 대기",
@@ -697,6 +700,13 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "매출 성장 23.4% · 주식 수 연 1.8%",
      "url": "https://m.stock.naver.com/worldstock/stock/IBKR.O/total"
+    },
+    {
+     "ticker": "BRK.A",
+     "name": "Berkshire Hathaway Class A",
+     "status": "검증 대기",
+     "why": "매출 성장 -1%",
+     "url": "https://m.stock.naver.com/worldstock/stock/BRKa/total"
     }
    ]
   },
@@ -916,13 +926,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/XYZ/total"
     },
     {
-     "ticker": "UNH",
-     "name": "UnitedHealth Incorporated",
-     "status": "검증 대기",
-     "why": "EBIT/EV 5.3% · FCF/시총 5.2% · 매출 성장 11.8%",
-     "url": "https://m.stock.naver.com/worldstock/stock/UNH/total"
-    },
-    {
      "ticker": "AIG",
      "name": "American International",
      "status": "검증 대기",
@@ -942,6 +945,13 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "EBIT/EV 3% · FCF/시총 7.7% · 매출 성장 7.8%",
      "url": "https://m.stock.naver.com/worldstock/stock/CVS/total"
+    },
+    {
+     "ticker": "MET",
+     "name": "MetLife",
+     "status": "검증 대기",
+     "why": "EBIT/EV 19.5% · 매출 성장 8.5%",
+     "url": "https://m.stock.naver.com/worldstock/stock/MET/total"
     }
    ]
   },
@@ -1063,13 +1073,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/MET/total"
     },
     {
-     "ticker": "UNH",
-     "name": "UnitedHealth Incorporated",
-     "status": "검증 대기",
-     "why": "배당 비감소 9년 · 배당성향 65.7% · 배당 2.7%",
-     "url": "https://m.stock.naver.com/worldstock/stock/UNH/total"
-    },
-    {
      "ticker": "TFC",
      "name": "Truist Financial",
      "status": "검증 대기",
@@ -1110,6 +1113,13 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "배당 비감소 9년 · 배당성향 56.1% · 배당 3.1%",
      "url": "https://m.stock.naver.com/worldstock/stock/AEP.O/total"
+    },
+    {
+     "ticker": "TM",
+     "name": "TOYOTA MOTOR CORPORATION",
+     "status": "검증 대기",
+     "why": "배당성향 74.1% · 배당 2.8%",
+     "url": "https://m.stock.naver.com/worldstock/stock/TM/total"
     }
    ]
   }

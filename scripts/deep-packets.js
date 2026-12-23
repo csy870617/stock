@@ -86,6 +86,8 @@ if (WITH_BETA) {
   }
 }
 
+let REMOVED = {};
+try { REMOVED = JSON.parse(fs.readFileSync(path.join(ROOT, "data/removed.json"), "utf8")).items || {}; } catch (_e) { REMOVED = {}; }
 const written = [];
 Object.keys(DC.groups).forEach((g) => {
   const [c, th] = g.split("|");
@@ -108,7 +110,9 @@ Object.keys(DC.groups).forEach((g) => {
       screen: scr[s.ticker] ? Object.assign({}, scr[s.ticker]) : null,
     };
   });
-  const withBeta = (arr) => (arr || []).map((x) => (WITH_BETA ? Object.assign({}, x, { beta: beta[c + ":" + x.ticker] || null }) : x));
+  // 최근 90일 안에 '실질' 결격으로 뺀 종목이면 그 날짜·사유를 붙인다(모르고 다시 편입하지 않게 — 사유가 풀렸는지부터 확인)
+  const gone = (x) => { const r = REMOVED[c + "|" + x.ticker]; return r && r.reason && r.reason.verdict === "실질" && (Date.now() - Date.parse(r.removedAt)) / 864e5 <= 90 ? { removedForDefect: { date: r.removedAt, theme: r.th, why: r.reason.note } } : null; };
+  const withBeta = (arr) => (arr || []).map((x) => Object.assign({}, x, WITH_BETA ? { beta: beta[c + ":" + x.ticker] || null } : null, gone(x)));
   const packet = {
     group: g, country: c, theme: th, themeLabel: theme[th].label, themeDefinition: theme[th].desc,
     screenBuiltAt: DC.builtAt, screenRule: G.rule, screenEligible: G.eligible,

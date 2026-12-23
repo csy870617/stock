@@ -23,6 +23,7 @@ const path = require("path");
 const TA = require("./lib-ta.js");   // 공유 기술적 분석 라이브러리(단기/중기/장기)
 const { settleDailyBars, fillPrevSessionClose, exchangeDate } = require("./lib-quote");
 const { writeChart } = require("./lib-chart");
+const BARS = require("./lib-bars");   // 야후가 빼고 준 최근 봉을 지난 차트 파일로 메운다
 const LF = require("./lib-flows");   // 코스피·코스닥 투자자별 순매수(지수 상세 '수급' — 차트 아래 막대·수급 표, data/market-flows.json)
 const { indexValuation } = require("./lib-index-val");   // 지수 PER·선행 PER·PBR 추정(구성 종목 합산 — 지수 상세 '밸류에이션')
 const KR_VOL_THOUSANDS = { kospi: 1, kosdaq: 1 };   // 지수 상세 캔들 차트 data/chart/idx-<key>.json(앱 '오늘의 시장' 지수 칸을 누르면 연다)   // 일봉을 끝난 장 기준으로 정리(장중 미완성 봉 제외·빈 종가 채움)
@@ -72,7 +73,7 @@ const MACRO = [
 //   (앱은 섹터 쪽을 보기 전에 따로 받는다). 한국은 KODEX·TIGER 업종 ETF, 미국은 SPDR 업종 ETF(S&P 500 11개 섹터) + 반도체(SOXX).
 //   시장 대비(rs)는 한국 코스피(^KS11)·미국 S&P 500(^GSPC) 같은 기간 등락과의 차이. 같이 움직인 종목은 그 나라 편성·관심·보유 종목만.
 //   naver = 네이버 증권 코드(미국은 api.stock.naver.com/stock/<코드>/basic 이 200 인 것 — XLRE.K·SOXX.O 만 접미사).
-const SECTOR_BENCH = { korea: { symbol: "^KS11", name: "코스피" }, us: { symbol: "^GSPC", name: "S&P 500" } };
+const SECTOR_BENCH = { korea: { symbol: "^KS11", name: "코스피", chart: "idx-kospi" }, us: { symbol: "^GSPC", name: "S&P 500", chart: "idx-sp500" } };
 const SECTORS = {
   korea: [
     { key: "kr-semi", name: "반도체", etf: "KODEX 반도체", symbol: "091160.KS" },
@@ -119,10 +120,11 @@ const MAX_GAP_DAYS = 3;
 // 야후 간헐 429/5xx 대비 3회 재시도(update-stock-ta.js 와 동일한 이유).
 // 응답이 오더라도 최신 구간에 구멍이 있으면 캐시 우회로 한 번 더 받아 본다 —
 // 등락률은 마지막 두 봉의 차이라 구멍이 곧바로 틀린 숫자가 된다.
-async function fetchSeries(symbol) {
+const patched = [];   // 메운 봉 기록 — 끝에서 한 줄로 알린다
+async function fetchSeries(symbol, chartName, volScale) {
   let best = null;
   for (let i = 0; i < 3; i++) {
-    const rows = await fetchSeriesOnce(symbol, i > 0);
+    const rows = await fetchSeriesOnce(symbol, i > 0, chartName, volScale);
     if (rows) {
       if (!best || rows.lastGapDays < best.lastGapDays) best = rows;
       if (best.lastGapDays <= MAX_GAP_DAYS) return best;
@@ -134,7 +136,7 @@ async function fetchSeries(symbol) {
   return best;   // 끝내 못 메우면 가장 나은 응답을 쓰되, analyze 가 등락률을 감춘다
 }
 
-async function fetchSeriesOnce(symbol, bustCache) {
+async function fetchSeriesOnce(symbol, bustCache, chartName, volScale) {
   if (typeof fetch !== "function") return null;
   const url = "https://query1.finance.yahoo.com/v8/finance/chart/" +
     encodeURIComponent(symbol) + "?interval=1d&range=10y" +
@@ -167,6 +169,10 @@ async function fetchSeriesOnce(symbol, bustCache) {
       low: q.low && q.low[i] != null ? q.low[i] : q.close[i],
       vol: q.volume && q.volume[i] != null ? q.volume[i] : null
     });
+  }
+  if (chartName) {
+    const pt = BARS.patchRecent(rows, BARS.chartBars(chartName, volScale));
+    if (pt.added.length && !patched.some((x) => x.name === chartName)) patched.push({ name: chartName, added: pt.added });
   }
   if (rows.length < TA.MIN_BARS) return null;   // lib 의 최소 봉수와 동일 게이트(불일치 시 조용한 폴백 발생)
   // 마지막 봉의 거래소 현지 날짜 = 실제 최신 거래일. 주말·휴장일에 돌려도 실행일이 아닌
@@ -392,11 +398,13 @@ async function buildSectors(fetchedIdx) {
   const out = { korea: [], us: [] }, bench = {}, asOf = {};
   let ok = 0, fell = 0, charts = 0;
   for (const c of ["korea", "us"]) {
-    const bRows = c === "korea" && fetchedIdx.kospi ? fetchedIdx.kospi : await fetchSeries(SECTOR_BENCH[c].symbol);
+    const bRows = c === "korea" && fetchedIdx.kospi ? fetchedIdx.kospi : await fetchSeries(SECTOR_BENCH[c].symbol, SECTOR_BENCH[c].chart, c === "korea" ? 1000 : 1);
+    // S&P 500 은 화면 지수 칸이 없어도 차트 파일을 남긴다 — 보유 점검의 미국 기준(build-risk.js)·현재 추세의 예비 자료·다음 실행의 빠진 봉 메우기
+    if (c === "us" && bRows) writeChart(SECTOR_BENCH.us.chart, bRows, 2);
     const bF = bRows ? macroFacts(bRows) : null;
     bench[c] = { name: SECTOR_BENCH[c].name, symbol: SECTOR_BENCH[c].symbol, asOf: bF ? bF.asOf : null, chg: bF ? bF.chg : null, nb: bRows ? nextBases(bRows) : null };
     const weekly = stockWeekly(D, c), dp = c === "korea" ? 0 : 2;
-    const rowsBy = await poolMap(SECTORS[c], 4, (cfg) => fetchSeries(cfg.symbol));
+    const rowsBy = await poolMap(SECTORS[c], 4, (cfg) => fetchSeries(cfg.symbol, "idx-sec-" + cfg.key));
     SECTORS[c].forEach((cfg, i) => {
       const rows = rowsBy[i];
       // 연휴처럼 봉 간격이 벌어져도 시장 기준(코스피·S&P 500)과 같은 봉 날짜 쌍이면 정상 휴장 — 등락률을 감추지 않는다
@@ -430,6 +438,7 @@ async function buildSectors(fetchedIdx) {
   fs.writeFileSync(SECTOR_OUT,
     "// 섹터(업종 ETF) 기술적 분석·관련 정보 — scripts/update-indices.js 가 자동 생성(LLM 토큰 0). 앱 홈 '오늘의 시장' 섹터 쪽과 섹터 상세.\n" +
     "window.SECTOR_TA = " + JSON.stringify(S) + ";\n");
+  BARS.report("섹터", patched.splice(0));
   console.log("sectors.js 갱신: 한국 " + out.korea.length + " · 미국 " + out.us.length + " (" + (asOf.korea || "–") + " / " + (asOf.us || "–") + ") — 실시간 " + ok + " · 폴백 " + fell + " · 차트 " + charts);
 }
 
@@ -444,6 +453,11 @@ function loadPrev() {
     (T && T.indices || []).concat((T && T.macro) || []).forEach((x) => { map[x.key] = x; });
     return map;
   } catch (_e) { return {}; }
+}
+
+// 그날(끝난 장) 삼성전자 종가 — 먼저 도는 update-quotes.js 가 쓴 값. 날짜가 다르면 null
+function samsungClose(d) {
+  try { const w = {}; new Function("window", fs.readFileSync(path.join(ROOT, "data", "quotes.js"), "utf8"))(w); const q = w.STOCK_QUOTES.quotes["005930"]; return q && q.closeDate === d && q.close > 0 ? q.close : null; } catch (_e) { return null; }
 }
 
 // 직전 asOf — 전 지수 조회 실패 시 실행일로 덮어쓰지 않기 위한 폴백
@@ -467,7 +481,7 @@ function loadPrevAsOf() {
   // '중간 봉 누락'을 구분할 수 있다 — 성금요일·설날·추석처럼 달력일 간격이 3일을
   // 넘는 완전한 시리즈를 봉 누락으로 오판해 정확한 등락률을 숨기던 문제(감사).
   const fetched = {};
-  for (const cfg of INDICES) fetched[cfg.key] = await fetchSeries(cfg.symbol);
+  for (const cfg of INDICES) fetched[cfg.key] = await fetchSeries(cfg.symbol, "idx-" + cfg.key, KR_VOL_THOUSANDS[cfg.key] ? 1000 : 1);
   const PAIR = { nasdaq: "dow", dow: "nasdaq", kospi: "kosdaq", kosdaq: "kospi" };
   function gapOkFor(key) {
     const rows = fetched[key];
@@ -528,7 +542,7 @@ function loadPrevAsOf() {
   // PER·PBR 추정 — 못 받은 지수는 이전 값을 그 날짜(val.asOf) 그대로 둔다(화면이 기준일을 보인다)
   const day = (k) => (fetched[k] && fetched[k].lastDate) || null;
   let vals = {};
-  try { vals = await indexValuation({ korea: day("kospi") || day("kosdaq"), us: day("nasdaq") || day("dow") }); } catch (_e) { /* 아래 경고 */ }
+  try { const krDay = day("kospi") || day("kosdaq"); vals = await indexValuation({ korea: krDay, us: day("nasdaq") || day("dow"), krRef: samsungClose(krDay) }); } catch (_e) { /* 아래 경고 */ }
   indices.forEach((x) => {
     const v = vals[x.key], old = prev[x.key] && prev[x.key].val;
     if (v && v.asOf) x.val = v; else if (old) x.val = old;
@@ -538,9 +552,13 @@ function loadPrevAsOf() {
   // 환율·원자재 — 지수와 같은 엔진·같은 차트 형식. asOf 는 항목마다(파일 asOf 에 섞지 않는다 — MACRO 주석)
   const macro = [];
   const idxRows = { kospi: fetched.kospi, nasdaq: fetched.nasdaq };
+  const macroRows = [];
+  for (const cfg of MACRO) macroRows.push(await fetchSeries(cfg.symbol, "idx-" + cfg.key));
   for (const cfg of MACRO) {
-    const rows = await fetchSeries(cfg.symbol);
-    const a = rows ? analyze(cfg, rows) : null;
+    const rows = macroRows[MACRO.indexOf(cfg)];
+    // 성탄절·새해처럼 금요일이 쉬는 날이면 봉 간격이 4일로 벌어진다 — 다른 환율·원자재도 같은 날짜 쌍이면 휴장이지 누락이 아니다
+    const gapOk = rows && (rows.lastGapDays <= MAX_GAP_DAYS || macroRows.some((o) => o && o !== rows && o.lastDate === rows.lastDate && o.prevDate === rows.prevDate));
+    const a = rows ? analyze(cfg, rows, gapOk) : null;
     if (a) {
       let rel = null;
       try { rel = macroRelations(cfg, rows, idxRows); } catch (e) { console.warn("  ⚠ " + cfg.key + " 관련 종목 계산 실패: " + e.message); }
@@ -574,6 +592,7 @@ function loadPrevAsOf() {
     "window.INDEX_TA = " + JSON.stringify(T, null, 1) + ";\n";
   fs.writeFileSync(OUT, body);
 
+  BARS.report("지수·환율", patched.splice(0));
   const fl = indices.filter((x) => x.flows).map((x) => x.key + " " + x.flows.asOf + " 외국인 " + x.flows.last.f + "억");
   console.log("indices.js 갱신: " + indices.length + "개 지수 + 환율·원자재 " + macro.length + " (" + asOf + ") — 실시간 " +
     live + " · 폴백 " + fellBack + " · 차트 " + charts + (fl.length ? " · 수급(" + flowState + ") " + fl.join(", ") : " · 수급 없음") +

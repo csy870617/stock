@@ -99,6 +99,10 @@ for (let i = 0; i < 300000; i++) {
   n++;
   if (!(Math.abs(eg({ eps: 100, feps: 120 }) - 20) < 1e-9)) note("예상 이익 성장 계산 이상: " + eg({ eps: 100, feps: 120 }));
   if (eg({ eps: -5, feps: 3 }) !== null || eg({ eps: 0, feps: 3 }) !== null || eg({ eps: 10 }) !== null || eg(null) !== null) note("지난 EPS 0 이하·선행 EPS 없음은 비워야 한다");
+  // 미국은 같은 기준(조정 EPS 최근 4분기 합)으로 나눈다 — 회계기준 EPS·현지 통화 EPS 로 나누지 않는다(2026-12-23)
+  { const q4 = { hist: [1, 1, 1, 2].map((eps) => ({ eps })) };
+    if (Math.abs(eg({ eps: 491, feps: 6 }, "us", q4) - 20) > 1e-9) note("미국 예상 이익 성장이 조정 EPS 기준이 아님: " + eg({ eps: 491, feps: 6 }, "us", q4));
+    if (eg({ eps: 5, feps: 6 }, "us", null) !== null || eg({ eps: 5, feps: 6 }, "us", { hist: q4.hist.slice(0, 3) }) !== null) note("미국은 4분기 실적이 다 없으면 비워야 한다"); }
   if (eg({ eps: 10, feps: -1 }) !== -100 || eg({ eps: 10, feps: 0 }) !== -100) note("적자 예상은 −100 으로 봐야 한다");
   // 같은 주주환원·자본효율 재료면 성장이 큰 쪽이 위 · 금융의 3년 매출 성장은 쓰지 않는다 · 성장 자료가 없으면 성장 기둥 0.5
   const mk = (t) => ({ ticker: t, name: t, theme: "core", tier: 1, market: "KOSPI" });

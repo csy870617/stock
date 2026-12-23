@@ -85,16 +85,17 @@ const sleepMs = (ms) => new Promise((res) => setTimeout(res, ms));
 
 // 야후 간헐 429/5xx 대비 3회 재시도 — 실패 시 이전 파일 폴백인데, 폴백된 종목은
 // 구식 지표가 최신 asOf 아래 표시되므로(종목별 asOf 없음) 실패율을 최대한 낮춘다.
-async function fetchRows(symbol) {
+async function fetchRows(symbol, chartName) {
   for (let i = 0; i < 3; i++) {
-    const rows = await fetchRowsOnce(symbol);
+    const rows = await fetchRowsOnce(symbol, chartName);
     if (rows) return rows;
     if (i < 2) await sleepMs(400 * Math.pow(2, i));
   }
   return null;
 }
 
-async function fetchRowsOnce(symbol) {
+const patched = [];   // 메운 봉 기록 — 끝에서 한 줄로 알린다
+async function fetchRowsOnce(symbol, chartName) {
   if (typeof fetch !== "function") return null;
   const ctrl = new AbortController();
   const to = setTimeout(() => ctrl.abort(), 10000);
@@ -122,6 +123,8 @@ async function fetchRowsOnce(symbol) {
       low: q.low && q.low[i] != null ? q.low[i] : q.close[i],
       vol: q.volume && q.volume[i] != null ? q.volume[i] : null });
   }
+  const pt = patchRecent(rows, chartBars(chartName));   // 야후가 빼고 준 최근 봉을 지난 차트 파일로 메운다(lib-bars)
+  if (pt.added.length) patched.push({ name: chartName, added: pt.added });
   if (rows.length < TA.MIN_BARS) return null;   // lib 의 최소 봉수와 동일 게이트(불일치 시 조용한 폴백 발생)
   // 마지막 봉의 거래소 현지 날짜 = 실제 최신 거래일. 주말·휴장일에 돌려도 실행일이 아닌
   // 이 날짜가 asOf 가 돼야 techNote.asOf 비교에서 전 종목이 '구식'으로 오판되지 않는다.
@@ -133,6 +136,7 @@ async function fetchRowsOnce(symbol) {
 
 // ── 종목 상세 차트 데이터(data/chart/<ticker>.json) — scripts/lib-chart.js(지수 차트와 공유) ──
 const { CHART_DIR, chartFile, writeChart } = require("./lib-chart");
+const { chartBars, patchRecent, report } = require("./lib-bars");   // 야후가 빼고 준 최근 봉을 지난 차트 파일로 메운다
 
 // 실측 리스크 — 최근 60일 실현변동성(연율화 %)·최근 120일 최대낙폭(%).
 // pickScore 의 riskScore 가 종전엔 '리스크 불릿 개수'(내생 변수 — 성실한 공시를 벌점화)였는데,
@@ -218,7 +222,7 @@ async function mapLimit(items, limit, fn) {
   const ta = {};
 
   await mapLimit(stocks, 8, async (s) => {
-    const rows = await fetchRows(s.symbol);
+    const rows = await fetchRows(s.symbol, s.ticker);
     const dp = s.market === "KOSPI" || s.market === "KOSDAQ" ? 0 : 2;   // 한국주=정수, 미국주=소수 2
     const a = rows ? TA.analyzeTimeframes(rows, { dp: dp, srDp: dp }) : null;
     if (a) {
@@ -249,7 +253,7 @@ async function mapLimit(items, limit, fn) {
   const gone = loadRemoved(present);
   let goneCharts = 0;
   await mapLimit(gone, 8, async (s) => {
-    const rows = await fetchRows(s.symbol);
+    const rows = await fetchRows(s.symbol, s.ticker);
     if (rows && writeChart(s.ticker, rows, s.market === "KOSPI" || s.market === "KOSDAQ" ? 0 : 2)) goneCharts++;
   });
 
@@ -257,7 +261,7 @@ async function mapLimit(items, limit, fn) {
   const prevBench = (() => { try { global.window = {}; delete require.cache[require.resolve(OUT)]; require(OUT); return (global.window.STOCK_TA && global.window.STOCK_TA.bench) || {}; } catch (_e) { return {}; } })();
   const bench = {};
   for (const c of Object.keys(BENCH)) {
-    const rows = await fetchRows(BENCH[c].sym);
+    const rows = await fetchRows(BENCH[c].sym, c === "korea" ? "idx-kospi" : "idx-sp500");
     const ol = rows ? outlookOf(rows, 2) : null;
     if (ol) bench[c] = { sym: BENCH[c].sym, name: BENCH[c].name, sd: ol.sd };
     else if (prevBench[c]) bench[c] = prevBench[c];
@@ -294,6 +298,7 @@ async function mapLimit(items, limit, fn) {
     fs.readdirSync(CHART_DIR).forEach((f) => { if (/\.json$/.test(f) && !/^idx-/.test(f) && !keep[f]) { fs.unlinkSync(path.join(CHART_DIR, f)); pruned++; } });
   }
 
+  report("stock-ta", patched);
   console.log("stock-ta.js 갱신: " + Object.keys(ta).length + "/" + stocks.length +
     "종목 (" + asOf + ") — 실시간 " + live + " · 폴백 " + fellBack + " · 차트 " + charts + " · 제외 종목 차트 " + goneCharts + "/" + gone.length + (pruned ?" (정리 " + pruned + ")" : ""));
 })();

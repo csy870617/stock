@@ -27,7 +27,7 @@ function parseKrx(html) {
     const cells = (r.match(/<td[^>]*>([\s\S]*?)<\/td>/g) || []).map((c) => c.replace(/<[^>]+>/g, "").trim());
     if (cells.length < 3) return;
     const name = cells[0], code = cells[2];
-    if (/^\d{6}$/.test(code) && name) out.push({ n: name, t: code, c: "korea" });
+    if (/^\d{4}[0-9A-Z]\d$/.test(code) && name) out.push({ n: name, t: code, c: "korea" });
   });
   return out;
 }
@@ -40,7 +40,7 @@ async function fetchNaverKr() {
       const j = JSON.parse(await getText("https://m.stock.naver.com/api/stocks/marketValue/" + mkt + "?page=" + page + "&pageSize=100"));
       const rows = j.stocks || [];
       rows.forEach((r) => {
-        if (r.stockEndType === "stock" && /^\d{6}$/.test(r.itemCode || "") && r.stockName) out.push({ n: r.stockName, t: r.itemCode, c: "korea" });
+        if (r.stockEndType === "stock" && /^\d{4}[0-9A-Z]\d$/.test(r.itemCode || "") && r.stockName) out.push({ n: r.stockName, t: r.itemCode, c: "korea" });
       });
       if (rows.length < 100 || page * 100 >= (j.totalCount || 0)) break;
     }

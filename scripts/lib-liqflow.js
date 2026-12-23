@@ -18,10 +18,17 @@ const COMP = { us: ["NL3", "CS3", "FCI3", "USD3", "M2R"], korea: ["KDEP3", "KCS3
 // 신용 경고 신호별 과거 확률(S&P500 다음 3개월 −10% 하락 — 비우호 3분위 vs 나머지, research/liquidity/README.md)
 const RISK_P = { CS: [30.0, 10.1], CS3: [26.9, 8.0], FCI: [28.6, 8.0], FCI3: [23.4, 9.9] };
 
+// 한 달만 비고 앞뒤가 있으면 기하평균으로 메운다(제자리) — 2025-10 미국 물가는 정부 폐쇄로 발표되지 않았고, 그 달이 전년 비교에 걸리는 2025-11·2026-11 의
+//   실질 통화량이 비어 흐름 점수가 4개 지표로만 계산됐다가 다음 달 값이 나오자 하루 만에 한 단계 움직였다(2026-12-22)
+function fillMonths(map) {
+  Object.keys(map).sort().forEach((k) => { const a = addM(k, 1), b = addM(k, 2); if (map[a] == null && map[k] > 0 && map[b] > 0) map[a] = Math.sqrt(map[k] * map[b]); });
+  return map;
+}
 // 월말 원자료(data/liquidity-hist.json 의 months) → 월말 신호·z·흐름 점수
 function signals(H) {
   const MS = Object.keys(H.months).sort();
-  const h = (ym, k) => { const o = H.months[ym]; return o && ok(o[k]) ? o[k] : null; };
+  const FM = {}; ["M2", "CPI"].forEach((k) => { FM[k] = {}; MS.forEach((m) => { if (ok(H.months[m][k])) FM[k][m] = H.months[m][k]; }); fillMonths(FM[k]); });
+  const h = (ym, k) => { if (FM[k]) return ok(FM[k][ym]) ? FM[k][ym] : null; const o = H.months[ym]; return o && ok(o[k]) ? o[k] : null; };
   const pchg = (a, b) => (ok(a) && ok(b) && b !== 0 ? a / b - 1 : null);
   const dif = (a, b) => (ok(a) && ok(b) ? a - b : null);
   const SIG = {};
@@ -53,4 +60,4 @@ function signals(H) {
   return { MS, h, pchg, dif, SIG, histOf, zOf, SCORE };
 }
 
-module.exports = { ok, mean, sd, rnd, addM, DIRN, COMP, RISK_P, signals };
+module.exports = { fillMonths, ok, mean, sd, rnd, addM, DIRN, COMP, RISK_P, signals };

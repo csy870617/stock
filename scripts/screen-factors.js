@@ -69,6 +69,13 @@ async function yahooExt(sym) {
     trendBroken, MOM: n >= 13 ? ad[n - 2] / ad[n - 13] - 1 : null, VOL: Math.sqrt(mr.reduce((s, v) => s + (v - m0) ** 2, 0) / (mr.length - 1)) };
 }
 
+// 최근 결산 연도 = 손익만 먼저 나온 해가 아니라 자산(재무상태표)까지 나온 가장 최근 해. 2026-12-23 버그 수정: 해가 바뀌면 6·9월 결산 회사는 새 해 손익이
+//   이미 있어 그 해로 넘어가는데 12월 말 자산은 1~2월 보고서 전까지 없어, 자산 증가율·ROIC 가 비고 건강 관문이 그 항목을 통과시켰다
+//   (ADP 자산 +32%·ABNB 이익 변동 제외가 1/1 에 새 정보 없이 풀리는 것을 합성 자료로 확인). 자산이 어느 해에도 없으면 예전처럼 마지막 해.
+function baseYear(fu, ys) {
+  const a = ys.filter((y) => fu[y].assets > 0);
+  return a.length ? a[a.length - 1] : ys[ys.length - 1];
+}
 // ── 한국 ──
 async function addKrFactors(list, log) {
   let ok = 0;
@@ -84,7 +91,7 @@ async function addKrFactors(list, log) {
     const fu = LF.krFundamentals(T);
     const ys = Object.keys(fu).map(Number).sort((a, b) => a - b);
     if (!ys.length || !(s.mcap > 0)) return;
-    const y = ys[ys.length - 1];
+    const y = baseYear(fu, ys);
     const fx = LF.krFactorsAt(fu, y, s.mcap / 1e8);
     if (!fx) return;
     const ext = await yahooExt(s.ticker + (s.market === "KOSDAQ" ? ".KQ" : ".KS"));
@@ -116,7 +123,7 @@ async function addUsFactors(list, log) {
       if (tk.includes(want(s.ticker))) { s.cik = Number(h._id); break; }
     }
   });
-  const Y1 = new Date().getUTCFullYear() - 1, YEARS = [Y1 - 4, Y1 - 3, Y1 - 2, Y1 - 1, Y1];
+  const Y1 = new Date().getUTCFullYear() - 1, YEARS = [Y1 - 5, Y1 - 4, Y1 - 3, Y1 - 2, Y1 - 1, Y1];
   const FR = {};
   const jobs = [];
   LF.US_DUR.forEach((c) => YEARS.forEach((y) => jobs.push([c, "USD", "CY" + y])));
@@ -156,7 +163,7 @@ async function addUsFactors(list, log) {
       }
     }
     if (!ys.length) return;
-    const y = ys[ys.length - 1];
+    const y = baseYear(fu, ys);
     const ext = await yahooExt(String(s.ticker).replace(".", "-")) || {};
     const fx = LF.usFactorsAt(fu, y, s.mcap, ext);
     if (!fx) return;
@@ -166,4 +173,4 @@ async function addUsFactors(list, log) {
   log("  미국 팩터(SEC·야후) " + ok + "/" + list.length + " (CIK " + list.filter((s) => s.cik).length + ", 재편 CIK 대체 " + moved + ")");
 }
 
-module.exports = { addKrFactors, addUsFactors };
+module.exports = { addKrFactors, addUsFactors, baseYear };

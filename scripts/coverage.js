@@ -377,7 +377,8 @@ const N = all.length;
 // ── --emit: 앱이 읽을 신선도 상태 파일 생성(refresh-quotes Action 이 매일 호출) ──
 // 게이트(exit 1)와 달리 이건 '보고'라 항상 exit 0 으로 끝난다 — 미완료여도 워크플로우를 깨지 않는다.
 if (process.argv.includes("--emit")) {
-  const oldest = (arr, pick) => arr.reduce((m, x) => Math.max(m, daysAgo(pick(x))), 0);
+  // 날짜가 있는 것 중 가장 오래된 것 — 날짜 없는 항목(새 편입)이 하나라도 있으면 무한대가 되어 밀림 경고가 통째로 꺼지던 것을 막는다
+  const oldest = (arr, pick) => arr.reduce((m, x) => { const d = daysAgo(pick(x)); return Number.isFinite(d) ? Math.max(m, d) : m; }, 0);
   const finite = (v) => (Number.isFinite(v) ? v : null);
   const status = {
     asOf: today,
@@ -399,17 +400,19 @@ if (process.argv.includes("--emit")) {
     ],
     rotation: [
       { key: "verified", label: "목표가 재검증", fresh: N - staleVerif.length, total: N,
-        oldestDays: finite(oldest(all, (s) => s.verifiedAt)) },
+        oldestDays: (oldest(all, (s) => s.verifiedAt)) },
       { key: "discovery", label: "신규 후보 탐색", fresh: DISC_GROUPS.length - staleDisc.length,
         total: DISC_GROUPS.length, unit: "그룹",
-        oldestDays: finite(oldest(DISC_GROUPS, (g) => discMap[g])) },
+        oldestDays: (oldest(DISC_GROUPS, (g) => discMap[g])) },
       { key: "deepDiscovery", label: "주간 심층 발굴", fresh: missDeep.length ? 0 : 1, total: 1, unit: "회",
-        oldestDays: finite(deepAge) },
+        // 일부만 마쳐 asOf 를 남기지 않은 회차 뒤에도 밀림을 센다 — 그룹별 탐색일 중 가장 오래된 날
+        oldestDays: Number.isFinite(deepAge) ? deepAge : oldest(DISC_GROUPS, (g) => discMap[g]) },
       { key: "aiTarget", label: "AI 적정가 재시도", fresh: N - staleAi.length, total: N,
-        oldestDays: finite(oldest(all, (s) => s.aiCheckedAt)) },
+        // 주기가 14일인 종목(두 번 연속 실패)은 늘어난 만큼 빼고 센다 — 15일째가 '8일 밀림'이 아니라 주기를 하루 넘긴 것이다
+        oldestDays: all.reduce((m, s) => { const d = daysAgo(s.aiCheckedAt) - (aiCycle(s) - VERIF_CYCLE_DAYS); return Number.isFinite(d) ? Math.max(m, d) : m; }, 0) },
       { key: "tier", label: "tier 재평가", fresh: Object.keys(tierGroups).length - staleTierGroups.length,
         total: Object.keys(tierGroups).length, unit: "그룹",
-        oldestDays: finite(Object.keys(tierGroups).reduce((m, g) => Math.max(m, tierAge(g)), 0)) },
+        oldestDays: Object.keys(tierGroups).reduce((m, g) => { const d = tierAge(g); return Number.isFinite(d) ? Math.max(m, d) : m; }, 0) },
     ],
   };
   status.daily.forEach((r) => (r.ok = r.done === r.total));

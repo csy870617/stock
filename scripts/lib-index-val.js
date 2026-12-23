@@ -46,7 +46,8 @@ function aggregate(rows, total, minCov, trim) {
 // ── 한국 ──
 const KR_LIST = "https://stock.naver.com/api/domestic/market/stock/default?tradeType=KRX&marketType=ALL&orderType=marketSum&pageSize=100&startIdx=";
 const KR_TOP = 200;   // 추정 EPS·BPS 를 종목 통합에서 직접 받는 코스피 종목 수(시총의 94%). 코스닥은 상위 150종목을 받아도 추정치가 시총의 29%뿐이라 선행 PER 을 내지 않는다
-async function korea() {
+// ref = 그날(끝난 장) 삼성전자 확정 종가 — 목록의 현재가가 그날 값인지 전날 값인지 가른다
+async function korea(ref) {
   const all = new Map();
   for (let p = 0; p < 48; p += 6) {
     const got = await Promise.all([0, 1, 2, 3, 4, 5].map((k) => getJson(KR_LIST + (p + k))));
@@ -58,10 +59,14 @@ async function korea() {
   // 보통주만(코드 끝 0) — 리츠·외국주권·펀드(type)는 뺀다
   const list = [...all.values()].filter((x) => x.type === "ST" && /0$/.test(x.itemcode) && (x.sosok === "0" || x.sosok === "1"));
   if (list.length < 1500) return null;
-  // 장중·장 전 거래에 돌면 전날 종가로(끝난 장 기준)
+  // 끝난 장 기준 — 장중·장 전 거래에 돌면 전날 종가로. 상태값(OPEN)만으로 고르면 넥스트레이드 애프터마켓(~20:00 KST) 동안도 OPEN 이라
+  // 저녁 회차가 전날 종가로 계산하고 오늘 날짜를 붙였다(2026-12-23 18:14 KST: 코스피 +0.97%·코스닥 −0.86% 인 날 PER·PBR 이 전날과 모든 자리 같음)
+  // → 그날 확정 종가(ref)를 알면 가까운 쪽을 쓴다.
   const lead = list.reduce((a, x) => (+x.marketSum > +a.marketSum ? x : a));
-  const open = lead.marketStatus === "OPEN" || lead.tradingSessionType === "PRE_MARKET";
   const now_ = (x) => num(x.nowPrice), prevC = (x) => num(x.nowPrice) - (num(x.prevChangePrice) || 0);
+  const sam = ref > 0 && list.find((x) => x.itemcode === "005930");
+  const open = sam ? Math.abs(prevC(sam) / ref - 1) < Math.abs(now_(sam) / ref - 1)
+    : lead.marketStatus === "OPEN" || lead.tradingSessionType === "PRE_MARKET";
   const px = open ? prevC : now_;
   const top = list.filter((x) => x.sosok === "0").sort((a, b) => b.marketSum - a.marketSum).slice(0, KR_TOP);
   const info = {};
@@ -156,10 +161,10 @@ async function us(now) {
   return out;
 }
 
-// dates = {korea, us}(끝난 장 날짜) → {nasdaq, dow, kospi, kosdaq} 중 성공한 것만
+// dates = {korea, us}(끝난 장 날짜), krRef(그날 삼성전자 종가 — quotes.js, 없으면 null) → {nasdaq, dow, kospi, kosdaq} 중 성공한 것만
 async function indexValuation(dates) {
   const now = Date.now();
-  const [k, u] = await Promise.all([korea().catch(() => null), us(now).catch(() => null)]);
+  const [k, u] = await Promise.all([korea(dates.krRef).catch(() => null), us(now).catch(() => null)]);
   const out = {};
   Object.entries(k || {}).forEach(([key, v]) => { out[key] = Object.assign({ asOf: dates.korea || null }, v); });
   Object.entries(u || {}).forEach(([key, v]) => { out[key] = Object.assign({ asOf: dates.us || null }, v); });

@@ -138,6 +138,8 @@ function summarize(c, R, idxMap) {
       ? { index: base, vix: Y["^VIX"] || {}, spy: Y.SPY || {}, ief: Y.IEF || {}, baa: baa || {}, sectors: pick(L.US_SECTORS) }
       : { index: base, krw: Y["KRW=X"] || {}, flows, margin: margin || {}, sectors: pick(L.KR_SECTORS) };
     const s = summarize(c, L.compute(c, dates, inputs), base);
+    // 야후가 마지막 봉을 빼고 주면 기준일이 하루 뒤로 간다 — 2026-12-23 새벽 실행이 미국 12/22 '공포 37' 을 12/21 '중립 51' 로 되돌려 9시간 남았다
+    if (s && prev && prev[c] && prev[c].asOf > s.asOf) { out[c] = prev[c]; console.warn("::warning::심리 온도계 — " + c + " 새 기준일 " + s.asOf + " 이 이전 " + prev[c].asOf + " 보다 앞서 이전 값 유지"); continue; }
     out[c] = s || (prev && prev[c]) || null;
     if (s) console.log("심리 " + c + " " + s.asOf + " 점수 " + s.score + "(" + s.level + ") 지표 " + s.used + "/" + s.total + " · " + s.comps.map((d) => d.key + " " + d.value + "→" + d.pct).join(" · "));
   }

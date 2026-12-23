@@ -278,6 +278,14 @@ const allowedRemoves = [];
 // ── 종목 제거 (add 보다 먼저 — 같은 패치에서 동일 티커 '카드 교체' 시 신규분이 지워지지 않도록) ──
 (patch.remove || []).forEach((r) => {
   if (!r.country || !D[r.country] || !r.ticker) { warnings.push("remove 에 country/ticker 필요"); return; }
+  // 주제를 빼먹으면 같은 종목의 보유·관심·주목 카드까지 함께 지워진다(사용자 목록이 조용히 줄어든다) — 자리를 지정하게 한다
+  if (r.theme == null) {
+    const ths = D[r.country].filter((x) => x.ticker === r.ticker).map((x) => x.theme);
+    if (ths.length > 1 && ths.some((t) => !FORMAL.has(t))) {
+      guardErrors.push("remove " + r.country + ":" + r.ticker + " — theme 를 적어야 한다: 이 종목은 " + ths.join("·") + " 에 함께 있어 주제 없이 빼면 사용자 목록 카드까지 지워진다");
+      return;
+    }
+  }
   const before = D[r.country].length;
   // 편출 카드의 목표가도 오늘 기준선으로 남긴다 — 남기지 않으면 '오늘 편출 → 다음 실행에서 재편입'으로
   // 기준선이 사라져 ±50% 급변 검사를 건너뛴다(실행을 나눈 remove/add 우회).

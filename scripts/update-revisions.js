@@ -10,6 +10,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const { unent } = require("./lib-text");
 const { execFile } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
@@ -51,7 +52,7 @@ async function refresh(code, list, cutoff) {
     for (const x of j) {
       if (!x.writeDate || x.writeDate < cutoff) { older = true; continue; }
       if (known.has(x.researchId)) { allNew = false; continue; }
-      fresh.push({ id: x.researchId, d: x.writeDate, broker: x.brokerName || "", title: String(x.title || "").slice(0, 80), prev: String(x.previewContent || "").replace(/\s+/g, " ").slice(0, 160) });
+      fresh.push({ id: x.researchId, d: x.writeDate, broker: x.brokerName || "", title: unent(x.title).slice(0, 80), prev: unent(x.previewContent).slice(0, 160) });
     }
     if (older || !allNew || j.length < 20) break;
   }
@@ -74,7 +75,7 @@ async function backfillTitles(code, list, since) {
     for (const x of j) {
       if (x.writeDate < oldest) oldest = x.writeDate;
       const e = need.get(x.researchId);
-      if (e) { e[5] = String(x.title || "").slice(0, 80); e[6] = String(x.previewContent || "").replace(/\s+/g, " ").slice(0, 160); need.delete(x.researchId); }
+      if (e) { e[5] = unent(x.title).slice(0, 80); e[6] = unent(x.previewContent).slice(0, 160); need.delete(x.researchId); }
     }
     if (oldest < since || j.length < 20) break;
   }
@@ -109,7 +110,7 @@ function consensus(list, D, adj) {
   const D = load("recommendations.js", "STOCK_DATA");
   if (!D) { console.error("update-revisions: recommendations.js 를 읽지 못함"); process.exit(1); }
   const T = (load("stock-ta.js", "STOCK_TA") || {}).asOf || new Date().toISOString().slice(0, 10);
-  const codes = [...new Set((D.korea || []).map((s) => s.ticker).filter((t) => /^\d{6}$/.test(t)))].sort();
+  const codes = [...new Set((D.korea || []).map((s) => s.ticker).filter((t) => /^\d{4}[0-9A-Z]\d$/.test(t)))].sort();
   let cache = { items: {} };
   try { cache = JSON.parse(fs.readFileSync(CACHE, "utf8")); } catch (_e) { cache = { items: {} }; }
   const cutoff = dayShift(T, -KEEP_DAYS);

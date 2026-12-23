@@ -19,12 +19,14 @@ const path = require("path");
 // 시세 1건 조회(현재가 + 마지막으로 끝난 정규장 종가) — daily-maintenance 와 공용.
 // 7일 넘은 시세(거래정지·상장폐지 심볼)는 lib-quote 가 'stale quote' 로 거부해 폴백시킨다.
 const { yahooQuote } = require("./lib-quote");
+const { chartBars } = require("./lib-bars");   // 야후 5일 일봉에서 빠진 거래일을 지난 차트 파일로 메운다(전일 대비가 이틀치가 되지 않게)
 
 const ROOT = path.join(__dirname, "..");
 const RECO = path.join(ROOT, "data", "recommendations.js");
 const QUOTES = path.join(ROOT, "data", "quotes.js");
 // 성과 기준 지수 — 스냅샷(history.js)이 종목 종가와 '같은 조회'의 지수 종가를 쓰도록 함께 받는다
 const INDEX_SYMBOLS = { kospi: "^KS11", sp500: "^GSPC", rsp: "RSP" };
+const INDEX_CHART = { kospi: "idx-kospi", sp500: "idx-sp500" };
 
 function argVal(name) {
   const i = process.argv.indexOf("--" + name);
@@ -75,13 +77,22 @@ const seen = {};
 // 시세 1건 — 가드(7일 넘은 시세 거부)·등락률(직전 거래일 종가 대비)·끝난 장 종가는 lib-quote 가 처리한다.
 //   price/date   : 화면용 현재가(장중이면 장중가) — 앱 표시·상승여력 계산
 //   close/closeDate: 마지막으로 끝난 정규장 종가 — 스냅샷(history.js) 성과 기록 전용
-function oneQuote(symbol) { return yahooQuote(symbol); }
+function oneQuote(symbol, chart) { return yahooQuote(symbol, chart ? { prevBars: chartBars(chart) } : null); }
 
 // 저장 형태 — close 가 있으면 함께 남긴다(장중 조회면 전 거래일 종가)
 function entryOf(q) {
   const e = { price: q.price, date: q.date, changePct: q.changePct };
   if (typeof q.close === "number" && isFinite(q.close) && q.closeDate) { e.close = q.close; e.closeDate = q.closeDate; }
   return e;
+}
+
+// 야후가 옛 시세를 주면(날짜가 지난번보다 앞섬) 이미 반영한 값을 되돌리지 않는다 — 2026-12-23 새벽 실행이 S&P 500 을 하루 전 종가로 되돌려
+//   그 기록일 스냅샷에 12/21 값이 9시간 남았다. back = 되돌림이라 이전 값을 썼다
+function keepNewer(e, pq) {
+  if (!pq || pq.price == null) return { e, back: false };
+  if (pq.date && e.date && e.date < pq.date) return { e: { price: pq.price, date: pq.date, changePct: pq.changePct, close: pq.close, closeDate: pq.closeDate }, back: true };
+  if (pq.close != null && pq.closeDate && (!e.closeDate || e.closeDate < pq.closeDate)) { e.close = pq.close; e.closeDate = pq.closeDate; return { e, back: true }; }
+  return { e, back: false };
 }
 
 // 동시 요청 수 제한(야후 부하·차단 방지)
@@ -101,6 +112,7 @@ async function mapLimit(items, limit, fn) {
 (async () => {
   const quotes = {};
   let live = 0, fellBack = 0;
+  const back = [];
 
   const canFetch = !SEED_ONLY && typeof fetch === "function";
   const results = await mapLimit(targets, 8, async (t) => {
@@ -109,7 +121,7 @@ async function mapLimit(items, limit, fn) {
       // 'stale quote'(거래정지 심볼)는 재시도해도 같은 결과라 즉시 폴백한다.
       for (let att = 0; att < 3; att++) {
         try {
-          const q = await oneQuote(t.symbol);
+          const q = await oneQuote(t.symbol, t.ticker);
           if (q && q.price != null) return { t, q, ok: true };
           break;
         } catch (e) {
@@ -123,7 +135,8 @@ async function mapLimit(items, limit, fn) {
 
   results.forEach(({ t, q, ok }) => {
     if (ok) {
-      quotes[t.ticker] = entryOf(q);
+      const k = keepNewer(entryOf(q), prev[t.ticker]);
+      quotes[t.ticker] = k.e; if (k.back) back.push(t.ticker);
       live++;
     } else if (prev[t.ticker] && prev[t.ticker].price != null) {
       // 이전 시세 유지 — 단 changePct 는 '그날' 등락률이라 구식 값을 넘기면
@@ -144,11 +157,13 @@ async function mapLimit(items, limit, fn) {
     let q = null;
     if (canFetch) {
       for (let att = 0; att < 3 && !q; att++) {
-        try { q = await oneQuote(sym); } catch (_e) { if (att < 2) await new Promise((r) => setTimeout(r, 400 * Math.pow(2, att))); }
+        try { q = await oneQuote(sym, INDEX_CHART[k]); } catch (_e) { if (att < 2) await new Promise((r) => setTimeout(r, 400 * Math.pow(2, att))); }
       }
     }
     // at = 이 지수를 실제로 받은 시각 — close-gate.js 가 '받았는데 새 종가가 없다(휴장)'와 '받지 못했다(장애)'를 가린다(받지 못하면 이전 값을 두고 at 은 지운다)
-    if (q) indices[k] = Object.assign({ symbol: sym }, entryOf(q), { at: new Date().toISOString().slice(0, 19) + "Z" });
+    const kn = q ? keepNewer(entryOf(q), prevIdx[k]) : null;
+    if (kn && kn.back) back.push(k);
+    if (q) indices[k] = Object.assign({ symbol: sym }, kn.e, { at: kn.back ? null : new Date().toISOString().slice(0, 19) + "Z" });
     else if (prevIdx[k]) indices[k] = Object.assign({}, prevIdx[k], { changePct: null, at: null });   // 못 받음 — 이전 값을 두되 받은 시각은 지운다(close-gate 의 '이번 실행이 받았나' 판정)
   }
 
@@ -164,6 +179,7 @@ async function mapLimit(items, limit, fn) {
     JSON.stringify({ generatedAt, quotes, indices }, null, 1) + ";\n";
   fs.writeFileSync(QUOTES, body);
 
+  if (back.length) console.warn((process.env.GITHUB_ACTIONS ? "::warning::" : "  ⚠ ") + "야후가 지난번보다 옛 시세를 줘 이전 값을 둠: " + back.join(", "));
   console.log("quotes.js 갱신: " + Object.keys(quotes).length + "종목 (" +
     generatedAt + ") — 실시간 " + live + " · 폴백 " + fellBack +
     " · 지수 " + Object.keys(indices).map((k) => k + "=" + (indices[k].close != null ? indices[k].close + "(" + indices[k].closeDate + ")" : indices[k].price)).join(" ") +

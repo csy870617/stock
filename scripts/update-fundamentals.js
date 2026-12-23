@@ -93,7 +93,10 @@ function quarter(t, opTitle) {
   const act = t.periods.filter((p) => !p.est), est = t.periods.find((p) => p.est);
   if (act.length < 5) return null;
   const cur = act[act.length - 1], prev = act[act.length - 5];
-  const pick = (title, p) => (t.rows[title] ? t.rows[title][p.key] : null);
+  const pick0 = (title, p) => (t.rows[title] ? t.rows[title][p.key] : null);
+  // 매출 0 은 실제 0 이 아니라 출처 결측이다 — 씨티그룹이 매출 0·순이익 0 으로 와서 '매출 −100% · 순이익 −100%'가 실적으로 보였다(2026-12-15~23)
+  const gone = pick0("매출액", cur) === 0 && pick0("매출액", prev) > 0;
+  const pick = (title, p) => { const v = pick0(title, p); return gone && p === cur && v === 0 ? null : v; };
   const q = { period: cur.title.slice(0, 7), base: prev.title.slice(0, 7), opLabel: opTitle,
     rev: yoy(pick("매출액", cur), pick("매출액", prev)), op: yoy(pick(opTitle, cur), pick(opTitle, prev)),
     np: yoy(pick("당기순이익", cur), pick("당기순이익", prev)) };
@@ -134,7 +137,11 @@ async function korea(code) {
   };
   const Q = quarter(finTable(q), "영업이익");
   if (Q) o.q = Q;
-  const sh = shareChange(finTable(an), ti);
+  // 올해 추정 EPS 가 요약 칸에 비어 있으면 연간 재무표의 추정 열에서 채운다(한미반도체 — 빈 채로 두면 Top Pick 성장 점수가 매출 성장 하나로만 매겨진다)
+  const at = finTable(an), ey = at && at.periods.find((p) => p.est), ee = ey && at.rows.EPS ? at.rows.EPS[ey.key] : null;
+  if (ey) o.fepsFy = ey.title.slice(0, 7);
+  if (o.feps == null && ee != null) o.feps = ee;
+  const sh = shareChange(at, ti);
   if (sh) o.sh = sh;
   return o;
 }
@@ -243,6 +250,9 @@ function dyCheck(o, card, country, price) {
       }
     }
     const q = QT.quotes && QT.quotes[x.t];
+    // 배당수익률(한국) — 출처 값은 직전 종가 기준이라 그날 크게 움직인 종목이 어긋난다(047050 12/23: 5.04% → 4.53%). 주당배당금 ÷ 끝난 장 종가로 다시 잰다
+    if (x.c === "korea" && v.dps > 0 && v.dy > 0 && q && q.close > 0) { const d = v.dps / q.close * 100; if (d / v.dy > 0.7 && d / v.dy < 1.43) v.dy = r2(d); }
+    if (x.c === "korea" && v.fper == null && v.feps > 0 && q && q.close > 0) v.fper = ratioOk(q.close / v.feps);
     dyCheck(v, x.card, x.c, q && q.price);
     // 선행 PER(미국) — 현재가 ÷ 12개월 선행 EPS(양수일 때만)
     if (x.c === "us" && v.feps > 0 && q && q.price > 0) v.fper = ratioOk(q.price / v.feps);

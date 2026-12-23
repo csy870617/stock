@@ -3,12 +3,12 @@
  "until": "2027-01-21",
  "note": "선정 규칙 동결(CLAUDE.md §6) — 아래 파일·주제 정의가 기준선과 다르면 validate-reco 가 경고한다. 받아들인 변경은 accepted 에 사유와 함께 남는다.",
  "baseline": {
-  "scripts/screen-discovery.js": "60c14a5bbda85c11",
-  "scripts/screen-factors.js": "343af9eeaec1acdc",
+  "scripts/screen-discovery.js": "f5a4d15cf7ca90ab",
+  "scripts/screen-factors.js": "7df9754013d63efc",
   "scripts/lib-factors.js": "022c5e81e2c7d0f5",
-  "scripts/check-defects.js": "4626811c6c5488dd",
+  "scripts/check-defects.js": "5630327b67400cb5",
   "scripts/lib-ta.js": "f9d715583519f6c9",
-  "scripts/shadow-track.js": "58a8f7a9a7cfe8af",
+  "scripts/shadow-track.js": "3e921519576c826c",
   "docs/DEEP-AUDIT-AGENT.md": "84a8d8333ac5486d",
   "docs/DEEP-DISCOVERY-AGENT.md": "af21a0140a2ff2de",
   "recommendations.js themes": "e9c3fe860e73fe46"
@@ -92,6 +92,16 @@
     "scripts/shadow-track.js"
    ],
    "reason": "2026-11-14 사용자 승인('규칙 변경 5개도 필요하면 다 고쳐줘') — screen-discovery: 후보 목록에서 재무 팩터 없는 종목은 뒤에 5개까지·근접 후보 제외, 한 해 20% 넘게 준 주식 수는 점수에서 0 / shadow-track: 재무 팩터 없는 종목·같은 회사 다른 주식 제외(ruleFrom)"
+  },
+  {
+   "at": "2026-12-23",
+   "items": [
+    "scripts/screen-discovery.js",
+    "scripts/screen-factors.js",
+    "scripts/check-defects.js",
+    "scripts/shadow-track.js"
+   ],
+   "reason": "2026-12-23 전체 점검 버그 수정 — 결산 연도(자산이 나온 해)·분기 매출 0 결측·스크린 받기 실패 때 저장 안 함·최근 실질 편출 후보 표시·분할 보정. 주제 정의·필터·점수·결격 기준은 그대로"
   }
  ]
 }

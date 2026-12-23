@@ -1734,7 +1734,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     });
     function candidates(t) {
       if (mktByTicker[t]) return [symbolFor({ ticker: t, market: mktByTicker[t] })];
-      if (/^\d{6}$/.test(t)) return [t + ".KS", t + ".KQ"];
+      if (isKrCode(t)) return [t + ".KS", t + ".KQ"];
       return [t === "BRK.B" ? "BRK-B" : t];
     }
     // 스냅샷에만 있는 종목의 현재가를 한 번의 배치 요청으로 채운 뒤 표의 해당 칸만 갱신한다.
@@ -1745,6 +1745,10 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
         return !Q[s.t] && liveCache[s.t] === undefined && pastLive[s.t] === undefined && !pastInflight[s.t];
       });
       if (!todo.length) return;
+      if (todo.length > 40) {   // 주소가 길어 서버가 거절하면 전부 비므로 나눠 받는다(한국 종목은 후보 심볼이 둘)
+        for (var k = 0; k < todo.length; k += 40) fillPastPrices({ stocks: todo.slice(k, k + 40) }, onDone);
+        return;
+      }
       todo.forEach(function (s) { pastInflight[s.t] = true; });
       var symbols = [], owner = {};
       todo.forEach(function (s) {
@@ -2090,8 +2094,8 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     var parts = mn.split(/\n\s*\n/).map(function (x) { return x.replace(/\s+/g, " ").trim(); }).filter(Boolean);
     if (!parts.length) parts = [mn];
     // 접기 안이라 줄임 없이 전문 — 접힌 상태는 summary 의 첫 줄 미리보기
-    document.getElementById("mktPrev").textContent = parts[0] || "";
     var mst = noteStale("market", c);
+    document.getElementById("mktPrev").innerHTML = (mst ? staleChip(mst).trim() + " " : "") + esc(parts[0] || "");
     document.getElementById("marketNote").innerHTML = mn
       ? '<div class="mn-body">' + (mst ? '<p class="mn-p">' + staleChip(mst).trim() + "</p>" : "") + parts.map(function (p, i) {
           return '<p class="mn-p">' + (i === 0 && aiWrote("market") ? AI_TAG + " " : "") + esc(p) + "</p>";   // '시황' 이름표는 접기 제목과 겹쳐 뺀다
@@ -2407,7 +2411,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
           liveAt[s.ticker] = Date.now();
           if (v && typeof v.price === "number" && isFinite(v.price)) {
             liveCache[s.ticker] = { price: v.price, date: v.date, chg: typeof v.changePct === "number" && isFinite(v.changePct) ? v.changePct : null,
-              o: numOr(v.open), h: numOr(v.high), l: numOr(v.low), vol: numOr(v.volume), t: numOr(v.time) };   // t = 시세 서버가 준 체결 시각(초 — 없으면 null)   // 그날 시가·고가·저가·거래량(시세 서버가 주면 — 상세 차트 장중 봉)
+              o: posOr(v.open), h: posOr(v.high), l: posOr(v.low), vol: numOr(v.volume), t: numOr(v.time) };   // t = 시세 서버가 준 체결 시각(초 — 없으면 null)   // 그날 시가·고가·저가·거래량(시세 서버가 주면 — 상세 차트 장중 봉)
             any = true;
           }
           else if (!liveCache[s.ticker]) { liveCache[s.ticker] = null; }   // 응답에 없으면 받아 둔 값·스냅샷 유지
@@ -2422,6 +2426,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
       });
   }
 
+  function posOr(v) { return typeof v === "number" && isFinite(v) && v > 0 ? v : null; }   // 시가·고가·저가 — 0 은 값 없음
   function numOr(v) { return typeof v === "number" && isFinite(v) ? v : null; }
   // 장중 표시 — 시세 서버가 체결 시각(time)을 주면 '장중 09:44'처럼 그 시각(이 기기 시계 기준)을 붙이고, 3분 넘게 묵은 값이면 몇 분 전인지 적는다.
   //   시각을 주지 않는 예전 시세 서버면 예전 안내 그대로(야후의 한국 시세는 20분 늦다). 2026-11-18 사용자 '실시간 데이터가 최대한 최신으로'.
@@ -2446,18 +2451,39 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
 
   // 지금 그 시장의 정규장이 열려 있고 시세 날짜가 오늘(현지)인가 — 시세 서버는 장이 닫혀도 마지막 종가를 돌려주므로
   // 응답이 왔다는 것만으로 '장중'이라 하지 않는다(휴장일은 날짜가 오늘이 아니라 걸러진다). 한국 09:00~15:30 KST, 미국 09:30~16:00 ET.
+  function mktClock(kr, at) {   // 그 시장의 현지 날짜·요일·분
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: kr ? "Asia/Seoul" : "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+      weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(at || new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { iso: p.year + "-" + p.month + "-" + p.day, wd: p.weekday, m: +p.hour * 60 + +p.minute };
+  }
+  // 그날의 마감 시각(분) — 한국 15:30, 미국 16:00. 미국 조기 마감(13:00): 추수감사절 다음 날·12/24·7/3(월~목일 때 — 금요일이면 대개 대체 휴장)
+  function closeMin(kr, iso) {
+    if (kr) return 930;
+    var d = new Date(iso + "T00:00:00Z"), md = iso.slice(5), wd = d.getUTCDay(), day = d.getUTCDate();
+    var early = (d.getUTCMonth() === 10 && wd === 5 && day >= 23 && day <= 29) || ((md === "12-24" || md === "07-03") && wd >= 1 && wd <= 4);
+    return early ? 780 : 960;
+  }
   function inSession(kr, dateStr) {
     try {
-      var p = {};
-      new Intl.DateTimeFormat("en-US", { timeZone: kr ? "Asia/Seoul" : "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
-        weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-      if (p.weekday === "Sat" || p.weekday === "Sun") return false;
-      if (dateStr !== p.year + "-" + p.month + "-" + p.day) return false;
-      var m = +p.hour * 60 + +p.minute;
-      return kr ? (m >= 540 && m < 930) : (m >= 570 && m < 960);
+      var k = mktClock(kr);
+      if (k.wd === "Sat" || k.wd === "Sun" || dateStr !== k.iso) return false;
+      return k.m >= (kr ? 540 : 570) && k.m < closeMin(kr, k.iso);
     } catch (_e) { return false; }
   }
-  function isKrStock(s) { return s.market === "KOSPI" || s.market === "KOSDAQ" || /^\d{6}$/.test(s.ticker || ""); }
+  // 장이 끝난 뒤에 남아 있는 장중 값인가 — 체결 시각이 그날 마감보다 25분 넘게 앞서면 '종가'라 적지 않는다(마감 뒤 다시 받기 전·늦는 시세)
+  function preClose(kr, dateStr, t) {
+    if (!t || !dateStr) return false;
+    try { var k = mktClock(kr, new Date(t * 1000)); return k.iso === dateStr && k.m < closeMin(kr, dateStr) - 25; } catch (_e) { return false; }
+  }
+  // 시세 줄의 시점 — '장중 09:44'(점) · '12/23 종가' · '12/23 14:05 시세'
+  function pxWhen(kr, dateStr, t, full) {
+    if (inSession(kr, dateStr)) return liveTag("장중", t);
+    var d = dateStr ? (full ? dateStr : mdOf(dateStr)) : "최근";
+    return esc(d) + (preClose(kr, dateStr, t) ? " " + esc(hhmm(t)) + " 시세" : " 종가");
+  }
+  function isKrCode(t) { return /^\d{4}[0-9A-Z]\d$/.test(t || ""); }   // 새 상장 종목은 다섯째 자리에 영문이 들어간다(0126Z0)
+  function isKrStock(s) { return s.market === "KOSPI" || s.market === "KOSDAQ" || isKrCode(s.ticker); }
 
   // 시세 서버 값의 전일 대비 등락률 — ①서버가 준 값(야후 전일 종가 대비) ②스냅샷의 마지막 종가가 바로 앞 평일이면 그 종가 대비로 계산
   // ③시세 날짜가 스냅샷과 같으면 스냅샷 등락률 ④그 밖엔 기준을 모르므로 비운다(엉뚱한 날 기준 등락률을 보이지 않는다)
@@ -2477,9 +2503,10 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   // 종목의 "표시용" 현재가·상승여력 — 시세 서버 값이 있으면 그것으로(장중이면 live), 없으면 스냅샷으로
   function effective(s) {
     var lv = liveCache[s.ticker];
-    if (lv && lv.price != null && liveFresh(lv.date)) {
+    // 시세 서버가 스냅샷보다 옛날 값을 주면(하루 전 종가 등) 스냅샷을 쓴다
+    if (lv && lv.price != null && liveFresh(lv.date) && !(lv.date && s.priceDate && lv.date < s.priceDate)) {
       var up = (s.targetPrice != null && lv.price) ? (s.targetPrice - lv.price) / lv.price * 100 : s.upside;
-      return { price: lv.price, priceDate: lv.date || s.priceDate, upside: up, live: inSession(isKrStock(s), lv.date), fetched: true, chg: liveChg(s, lv), t: lv.t };
+      return { price: lv.price, priceDate: lv.date || s.priceDate, upside: up, live: inSession(isKrStock(s), lv.date), part: preClose(isKrStock(s), lv.date, lv.t), fetched: true, chg: liveChg(s, lv), t: lv.t };
     }
     // 시세 서버가 없을 때의 스냅샷 — Action 이 장중에 받았으면 price 는 장중가(priceDate > 마지막 종가일)라 '종가'로 적지 않는다
     var intra = !!(s._closeDate && s.priceDate && s.priceDate > s._closeDate);
@@ -2671,11 +2698,12 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   //   ①다음 1·3개월 50%·80% 범위(stock-ta.js outlook — 60일 변동성 기반, 2016~2026 한·미 991종목 표본 밖 적중 50~55%·78~82%)
   //   ②다음 실적 일정과 시장 기대치(events.js) ③목표가가 그 범위의 어디에 있는지를 보여준다. 방향 예측은 하지 않는다.
   var WD = ["일", "월", "화", "수", "목", "금", "토"];
-  function evDay(iso) {
+  // kr = 한국 종목인가 — 날짜는 그 시장의 오늘과 견준다(한국에서 보는 미국 발표가 하루 먼저 '오늘'이 되거나 지난 것으로 사라지지 않게)
+  function evDay(iso, kr) {
     var p = String(iso || "").split("-"); if (p.length !== 3) return null;
-    var d = new Date(+p[0], +p[1] - 1, +p[2]), now = new Date();
-    var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return { md: (+p[1]) + "/" + (+p[2]) + "(" + WD[d.getDay()] + ")", dd: Math.round((d - t0) / 86400000) };
+    var d = Date.UTC(+p[0], +p[1] - 1, +p[2]), t0;
+    try { t0 = Date.parse(mktClock(kr).iso + "T00:00:00Z"); } catch (_e) { var n = new Date(); t0 = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+    return { md: (+p[1]) + "/" + (+p[2]) + "(" + WD[new Date(d).getUTCDay()] + ")", dd: Math.round((d - t0) / 86400000) };
   }
   // 실적 발표 전 '실적 주의'(data/earn-risk.js — update-earn-risk.js, 검증 scripts/research/earn-shock/) — 나라마다 뜻이 다르다(근거는 evidenceBy):
   //   미국 = 위험 신호(목표가 하향·직전 실적 충격·주가 약세·목표가 내림 우세) 3개 이상, 발표가 얼마나 남았든 — 발표 때 크게 움직일 가능성(방향 아님).
@@ -2685,7 +2713,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     var R = window.EARN_RISK, x = R && R.items && R.items[t];
     if (!x || !x.risk) return null;
     if (!x.date) return x;
-    var day = evDay(x.date);
+    var day = evDay(x.date, isKrCode(t));
     return day && day.dd >= 0 ? x : null;
   }
   function earnRiskEv(c) { var R = window.EARN_RISK; return (R && R.evidenceBy && R.evidenceBy[c]) || (R && R.evidence) || ""; }
@@ -2705,7 +2733,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   }
   function earnRiskDay(x) {
     if (!x.date) return "";
-    var d = evDay(x.date); return d && d.dd === 0 ? "오늘" : "D-" + (d ? d.dd : x.dn) + (x.basis === "deadline" ? "(보고서 기한)" : x.est || x.tentative ? "(추정)" : "");
+    var d = evDay(x.date, x.kind === "preview"); return (d && d.dd === 0 ? "오늘" : "D-" + (d ? d.dd : x.dn)) + (x.basis === "deadline" ? "(보고서 기한)" : x.est || x.tentative ? "(추정)" : "");
   }
   function earnRiskWhen(x) { return x.date ? (x.basis === "deadline" ? "다음 실적 공개 " : "다음 실적 발표 ") + earnRiskDay(x) : "다음 실적 발표일 미정"; }
   function earnRiskWhat(x) { return x.kind === "preview" ? "프리뷰 부정 우세(" + (x.pre ? x.pre.neg + " vs " + x.pre.pos : "") + ")" : "위험 신호 " + x.n + "/4"; }
@@ -2715,7 +2743,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   function eventLine(s, country) {
     var E = window.STOCK_EVENTS, ev = E && E.items && E.items[s.ticker], n = ev && ev.next;
     if (!n || !n.date) return "";
-    var day = evDay(n.date); if (!day || day.dd < 0) return "";
+    var day = evDay(n.date, country === "korea"); if (!day || day.dd < 0) return "";
     var dTxt = day.dd === 0 ? "오늘" : "D-" + day.dd;
     var parts = [];
     if (country === "korea") parts.push(esc(n.title || "실적 발표"));
@@ -2820,17 +2848,24 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   var WD_K = ["일", "월", "화", "수", "목", "금", "토"];
   function chartFileOf(t) { return "data/chart/" + encodeURIComponent(String(t).replace(/[^A-Za-z0-9.\-]/g, "_")) + ".json"; }
   // 받은 파일은 기억한다. 파일이 없으면(404 — 막 편입된 종목) null 로 기억하고, 네트워크 오류는 다음에 다시 시도한다.
+  function fetchFile(url) {   // 15초 시한 — 응답 없이 멈추면 '불러오는 중'에 갇힌다
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null, to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var end = function () { clearTimeout(to); };
+    return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (j) { end(); return j; }, function (e) { end(); throw e; });
+  }
+  // cb(자료 | null, 실패) — 실패 = 파일이 없는 게 아니라 못 받음(다시 시도할 수 있다)
   function loadChartData(t, cb) {
     if (CH.data[t] !== undefined) { cb(CH.data[t]); return; }
     if (CH.inflight[t]) { CH.inflight[t].push(cb); return; }
     CH.inflight[t] = [cb];
     var v = (window.STOCK_TA && (window.STOCK_TA.builtAt || window.STOCK_TA.asOf)) || "";
     var got;
-    fetch(chartFileOf(t) + (v ? "?v=" + encodeURIComponent(v) : ""))
-      .then(function (r) { if (r.status === 404) { got = null; return null; } if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-      .then(function (j) { if (j) got = Array.isArray(j.d) && j.d.length ? j : null; if (got !== undefined) CH.data[t] = got; })
+    fetchFile(chartFileOf(t) + (v ? "?v=" + encodeURIComponent(v) : ""))
+      .then(function (j) { got = j && Array.isArray(j.d) && j.d.length ? j : null; CH.data[t] = got; })
       .catch(function () {})
-      .then(function () { var q = CH.inflight[t] || []; delete CH.inflight[t]; q.forEach(function (f) { f(got === undefined ? null : got); }); });
+      .then(function () { var q = CH.inflight[t] || []; delete CH.inflight[t]; q.forEach(function (f) { f(got === undefined ? null : got, got === undefined); }); });
   }
   function toBars(a) { return (a || []).map(function (r) { return { t: r[0], o: r[1], h: r[2], l: r[3], c: r[4], v: r[5] || 0, fl: r.length >= 9 ? [r[6], r[7], r[8]] : null }; }); }
   // 종가만 있는 시계열(시세 서버 2년) → 일·주·월 '선' 봉(시=고=저=종)
@@ -2900,6 +2935,12 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     var m = st.el.querySelector(".ch-msg");
     if (m) { m.textContent = msg; m.hidden = !msg; }
   }
+  var RETRY_BTN = ' <button class="lnk" type="button" data-retry>다시 시도</button>';
+  function chartRetry(st, it) {
+    var m = st.el.querySelector(".ch-msg"); if (!m) return;
+    m.innerHTML = "<span>차트 불러오기 실패 ·" + RETRY_BTN + "</span>"; m.hidden = false;
+    m.querySelector("[data-retry]").addEventListener("click", function () { mountChart(it); });
+  }
   // 상세를 그린 뒤 차트를 붙인다(같은 종목·같은 기간이면 십자선 위치를 이어받는다)
   function mountChart(it) {
     var el = shBody.querySelector(".dt-chart");
@@ -2922,17 +2963,18 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     if (it.light) { closeLine(); return; }
     // 편성에서 빠진 종목도 update-stock-ta.js 가 차트 파일을 계속 만든다(data/removed.json 보관 종목, 2026-11-24 사용자 '제외된 종목 차트도 캔들로') — 파일이 없을 때만 종가 선
     if (it.gone) {
-      loadChartData(it.t, function (j) {
+      loadChartData(it.t, function (j, err) {
         if (CH.cur !== st) return;
-        if (!j) { closeLine(); return; }
+        if (!j) { if (err) chartRetry(st, it); else closeLine(); return; }
         var src = { d: toBars(j.d), w: toBars(j.w), m: toBars(j.m) }, lb = chartLive(it);
         if (lb) src = withLiveBar(src, lb);
         setChartSrc(st, src, false, j.asOf, src.live ? lb : null);
       });
       return;
     }
-    loadChartData(it.t, function (j) {
+    loadChartData(it.t, function (j, err) {
       if (CH.cur !== st) return;
+      if (err) { chartRetry(st, it); return; }
       if (!j) { chartMsg(st, "차트 데이터 없음 — 다음 자동 갱신 때 생긴다"); return; }
       // 차트 파일은 마지막 마감까지 — 시세 서버의 지금 값이 그 뒤 날짜면 장중 봉으로 이어 붙인다(2026-11-06 사용자 '차트도 실시간')
       var src = { d: toBars(j.d), w: toBars(j.w), m: toBars(j.m) }, lb = chartLive(it);
@@ -2945,10 +2987,10 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     var L = null, kr = it.c === "korea";
     if (it.sx) { var sx = sectorOf(it.c, it.sx); L = sx ? SECTOR_LIVE[sx.symbol] : null; }
     else if (it.idx) { L = MACRO_LIVE[it.idx]; kr = IDX_REGION[it.idx] ? IDX_REGION[it.idx] === "korea" : null; }   // 환율·원자재(kr == null)는 macroOpen — 뉴욕 시각 거래 시간
-    else if (it.gone) { var gw = wlCache[it.c + ":" + it.t]; L = gw && gw !== "loading" ? { price: gw.price, date: gw.date } : null; }   // 편성에서 빠진 종목 — 시세 서버 지금 값(시·고·저가 없음)
+    else if (it.gone) { var gw = wlCache[it.c + ":" + it.t]; L = gw && gw !== "loading" ? { price: gw.price, date: gw.date, t: gw.t } : null; }   // 편성에서 빠진 종목 — 시세 서버 지금 값(시·고·저가 없음)
     else if (!it.light) { var s = findStock(it.c, it.t, it.th); L = s ? liveCache[s.ticker] : null; if (s) kr = isKrStock(s); }
     if (!L || L.price == null || !L.date || !liveFresh(L.date)) return null;
-    return { date: L.date, price: L.price, o: L.o, h: L.h, l: L.l, vol: L.vol, session: kr == null ? macroOpen(it.idx, L.date) : inSession(kr, L.date), macro: kr == null };
+    return { date: L.date, price: L.price, o: L.o, h: L.h, l: L.l, vol: L.vol, session: kr == null ? macroOpen(it.idx, L.date, L.t) : inSession(kr, L.date), part: kr == null ? false : preClose(kr, L.date, L.t), macro: kr == null };
   }
   function weekStartNum(t) {   // YYYYMMDD → 그 주 월요일(YYYYMMDD) — 주봉 묶음(lib-chart.js 와 같은 월요일 시작 주)
     var x = String(t), d = new Date(Date.UTC(+x.slice(0, 4), +x.slice(4, 6) - 1, +x.slice(6, 8)));
@@ -2963,7 +3005,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     if (!d.length) return src;
     var last = d[d.length - 1], t = +String(lb.date).replace(/-/g, "");
     if (!(t > last.t)) return src;   // 그날 봉이 이미 차트에 있다(끝난 장) — 그대로
-    var o = lb.o != null ? lb.o : last.c, c = lb.price, fin = !!(lb.macro && !lb.session);
+    var o = lb.o != null ? lb.o : last.c, c = lb.price, fin = !lb.session && !lb.part;   // 장이 끝나고 받은 값이면 끝난 봉
     var bar = { t: t, o: o, h: Math.max(o, c, lb.h != null ? lb.h : -Infinity), l: Math.min(o, c, lb.l != null ? lb.l : Infinity), c: c, v: lb.vol || 0, fl: null, live: !fin, fin: fin, approx: lb.o == null };
     return { d: d.concat([bar]), live: true,
       w: mergeLiveBar(src.w, bar, function (b) { return weekStartNum(b.t); }, t),
@@ -2985,7 +3027,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     var flRow = st.el.querySelector(".ch-fl");
     if (flRow) flRow.hidden = !hasFl;
     var a = st.el.querySelector(".ch-asof");
-    if (a && lb) a.textContent = lb.macro && !lb.session ? mdOf(lb.date) + " 마감 반영" + (lb.o == null ? " · 빈 봉" : "")
+    if (a && lb) a.textContent = !lb.session && !lb.part ? mdOf(lb.date) + (lb.macro ? " 마감" : " 종가") + " 반영" + (lb.o == null ? " · 빈 봉" : "")
       : mdOf(lb.date) + (lb.macro ? " 실시간" : lb.session ? " 장중" : " 시세") + " 반영 · 빈 봉";
     else if (a && asOf) a.textContent = String(asOf).slice(5).replace("-", "/").replace(/^0/, "") + (line ? " 종가까지 · 종가 선" : " 종가까지");
     // 기간 버튼 — 자료가 없는 기간(시세만 종목의 월봉 등)은 끈다
@@ -3260,11 +3302,10 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     MV.inflight[t] = [cb];
     var v = (window.STOCK_TA && (window.STOCK_TA.builtAt || window.STOCK_TA.asOf)) || "";
     var got;
-    fetch(moveFileOf(t) + (v ? "?v=" + encodeURIComponent(v) : ""))
-      .then(function (r) { if (r.status === 404) { got = null; return null; } if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-      .then(function (j) { if (j) got = j && j.series && j.legs && j.cls ? j : null; if (got !== undefined) MV.data[t] = got; })
+    fetchFile(moveFileOf(t) + (v ? "?v=" + encodeURIComponent(v) : ""))
+      .then(function (j) { got = j && j.series && j.legs && j.cls ? j : null; MV.data[t] = got; })
       .catch(function () {})
-      .then(function () { var q = MV.inflight[t] || []; delete MV.inflight[t]; q.forEach(function (f) { f(got === undefined ? null : got); }); });
+      .then(function () { var q = MV.inflight[t] || []; delete MV.inflight[t]; q.forEach(function (f) { f(got === undefined ? null : got, got === undefined); }); });
   }
   var mvPct = function (v) { return v == null || !isFinite(v) ? "–" : fmtPct(v * 100); };
   var mvSg = function (v) { return signedSpan(v, mvPct(v)); };
@@ -3363,8 +3404,10 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   }
   function mvFlipText(m) {
     var f = m.flip; if (!f) return "";
-    var up = m.cls === "상승";
-    return "다음 거래일 종가가 <b>" + esc(fmtPrice(f.px, m.c)) + "</b> " + (up ? "아래로 마감하면 하락 추세" : "위로 마감하면 상승 추세") + ' <span class="mv-pm">· 지금보다 ' + mvSg(f.pct) + "</span>";
+    var up = m.cls === "상승", L = liveCache[m.t], now = L && L.price > 0 && L.date && L.date > m.asOf && liveFresh(L.date) ? L.price : null;   // 마지막 마감 뒤의 지금 시세
+    var pct = now ? f.px / now - 1 : f.pct, over = now != null && (up ? now < f.px : now > f.px);
+    return (now ? "이번 거래일" : "다음 거래일") + " 종가가 <b>" + esc(fmtPrice(f.px, m.c)) + "</b> " + (up ? "아래로 마감하면 하락 추세" : "위로 마감하면 상승 추세") +
+      ' <span class="mv-pm">· ' + (over ? "지금 값은 이미 기준 " + (up ? "아래" : "위") : (now ? "지금보다 " : "종가보다 ") + mvSg(pct)) + "</span>";
   }
   // 추세추종 검증 요약(scripts/research/trend-follow — 사전 등록 기준 통과, 2019~2026 956종목; 전액 투자 종목 선택은 trend-select — 통과 없음)
   var TS_NOTE = "현금 없이 매달 상승 추세 종목만 골라 계속 투자하면 처음 산 종목을 그냥 들고 있을 때보다 연수익이 한국 1.8%p·미국 1.7%p 낮았다(2018~2026, 그때 시총 상위 한국 300·미국 500).";
@@ -3591,8 +3634,13 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     if (!sec || it.light || it.idx) return;
     var st = { t: it.t, sec: sec };
     MV.cur = st;
-    loadMoveData(it.t, function (m) {
+    loadMoveData(it.t, function (m, err) {
       if (MV.cur !== st || !sec.isConnected) return;
+      if (err) {
+        sec.innerHTML = '<p class="mv-empty">추세 분석 불러오기 실패 ·' + RETRY_BTN + "</p>";
+        sec.querySelector("[data-retry]").addEventListener("click", function () { sec.innerHTML = '<p class="mv-empty">불러오는 중…</p>'; mountTrend(it); });
+        return;
+      }
       if (!m) {
         sec.innerHTML = '<p class="mv-empty">추세 분석 없음 — 매일 자동 갱신 때 만들어진다(막 편입된 종목이면 다음 갱신에).</p>';
         return;
@@ -3636,10 +3684,10 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
       if (f.hot) out.push('<span class="bd bd-warn" data-basis="외국인+기관 20일 순매수가 거래량의 6.3% 이상 — 2016~2026년 이 구간은 이후 1·3개월 지수보다 약했다">수급 과열</span>');
       else if (Math.abs(f.fStreak || 0) >= 5) out.push('<span class="bd">외국인 ' + Math.abs(f.fStreak) + "일 연속 순" + (f.fStreak > 0 ? "매수" : "매도") + "</span>");
     }
-    var nx = ev && ev.next, day = nx && nx.date ? evDay(nx.date) : null;
+    var nx = ev && ev.next, day = nx && nx.date ? evDay(nx.date, c === "korea") : null;
     var er = earnRisk(s.ticker);
     if (er) out.push('<span class="bd bd-warn" data-basis="' + esc(earnRiskTip(er, c)) + '">실적 주의' + (er.date ? " " + earnRiskDay(er) : "") + "</span>");
-    else if (day && day.dd >= 0 && day.dd <= 30) out.push('<span class="bd bd-ev" title="' + esc(nx.title || "실적 발표") + '">실적 ' + (day.dd === 0 ? "오늘" : "D-" + day.dd) + "</span>");
+    else if (day && day.dd >= 0 && day.dd <= 30) out.push('<span class="bd bd-ev" title="' + esc(nx.title || "실적 발표") + '">실적 ' + (day.dd === 0 ? "오늘" : "D-" + day.dd) + (nx.tentative ? "(추정)" : "") + "</span>");
     return out.join("");
   }
   // 주의 배지(결격·점검·목표가 도달·낙폭발 상승여력·현재가 확인·수급 과열)의 이유 — 배지를 누르지 않아도 상세 위쪽에 펼쳐 보인다
@@ -3779,14 +3827,15 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
       '<p class="kv-note">' + (P.asOf ? esc(mdOf(P.asOf)) + " 기준 · " : "") + '<button class="lnk" type="button" data-basis="' + esc(HC_TIP + "\n\n" + pickBasis()) + '">기준·검증 보기</button></p>';
   }
   function favAct(s, c, k) {
-    var p = plist(k), on = inMyList(k, c, s.ticker);
+    var p = plist(k), on = inMyList(k, c, s.ticker) || (isBaked(k, c, s.ticker) && !isHidden(k, c, s.ticker));   // 정기 분석이 만들어 둔 목록 종목도 담긴 것
     return '<button class="btn' + (on ? " on" : "") + '" type="button" data-fav="' + esc(k + "|" + c + "|" + s.ticker + "|" + s.name) + '"' +
       ' aria-pressed="' + (on ? "true" : "false") + '">' + (on ? ICON.check : ICON.plus) + " " + p.label + "</button>";
   }
   function detailHtml(s, c, it) {
-    var e = effective(s), n = s.techNote || {}, sd = staleDays(s);
+    var e = effective(s), n = s.techNote || {}, sd = staleDays({ priceDate: e.priceDate });
     var meta = (e.live ? liveTag("장중", e.t)
       : e.intra ? '<span title="자동 갱신 시점의 장중 가격 — 실시간 시세를 받지 못함">' + esc(e.priceDate) + " 장중 시세(갱신 시점)</span>"
+      : e.part ? esc(e.priceDate) + " " + esc(hhmm(e.t)) + " 시세"
       : esc(e.priceDate || D.generatedAt) + " 종가" + (sd >= 7 ? " (" + sd + "일 전)" : "")) + " · 전일 대비";
     var badges = detailBadges(s, c, e), alerts = detailAlerts(s, c, e);
     var top = '<div class="dt-top"><div class="dt-pxl"><span class="dt-pv">' + esc(fmtPrice(e.price, c)) + "</span>" + chgHtml(e.chg, "dt-ch") + "</div>" +
@@ -4039,7 +4088,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     var q = idxQuote(x), dir = q.ch == null ? "flat" : (q.ch > 0 ? "up" : q.ch < 0 ? "down" : "flat");
     var asOf = window.INDEX_TA && window.INDEX_TA.asOf;
     var top = '<div class="dt-top"><div class="dt-pxl"><span class="dt-pv">' + esc(q.lv) + '</span><div class="dt-ch ' + dir + '">' + esc(q.chTxt) + "</div></div>" +
-      '<div class="dt-meta">' + (q.live ? liveTag("장중", q.t) : q.date ? esc(mdOf(q.date)) + " 종가" : "") +
+      '<div class="dt-meta">' + (q.date ? pxWhen(IDX_REGION[x.key] === "korea", q.date, q.t) : "") +
       " · 전일 대비" + (q.fresh && idxBarDate(x) && q.date > idxBarDate(x) ? ' · <span title="차트는 장중 값까지, 아래 신호·수급은 ' + esc(mdOf(idxBarDate(x))) + ' 마감까지(매일 장 마감 뒤 자동 갱신)">신호·수급 ' + esc(mdOf(idxBarDate(x))) + " 마감</span>" : "") + "</div></div>";
     var sig = '<div class="dt-sum"><div class="dt-sig">' + [["단기", x.short, "일봉"], ["중기", x.mid, "주봉"], ["장기", x.long, "월봉"]].map(function (p) {
       var g = p[1] && p[1].signal;
@@ -4144,8 +4193,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     if (d === undefined || d === "loading") top = '<div class="dt-top"><div class="dt-meta">시세 불러오는 중…</div></div>';
     else if (d === null) top = '<div class="dt-top"><div class="dt-meta">시세 불러오기 실패 — 코드·시장(한국/미국) 확인 필요.</div></div>';
     else top = '<div class="dt-top"><div class="dt-pxl"><span class="dt-pv">' + esc(fmtPrice(d.price, c)) + "</span>" + chgHtml((d.chg != null ? d.chg : chgNum(d.ta && d.ta.change)), "dt-ch") + "</div>" +
-      '<div class="dt-meta">' + (inSession(c === "korea", d.date) ? liveTag("장중", d.t)
-        : esc(d.date || "최근") + " 종가") + " · 전일 대비</div>" +
+      '<div class="dt-meta">' + pxWhen(c === "korea", d.date, d.t, true) + " · 전일 대비</div>" +
       '<div class="dt-bd"><span class="bd">' + esc(pm.badge) + '</span><span class="bd">분석 전</span></div></div>';
     var reqTag = req ? (req.state === "open"
       ? '<div class="dt-pad"><div class="dt-req">정밀분석 요청됨<span class="eta">· ' + esc(nextAnalysisEta()) + "</span></div></div>"
@@ -4172,10 +4220,10 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   //   2026-11-06 사용자 '제외된 종목도 상세 화면 볼 수 있게'. 지금 시세·2년 종가 선은 시세 서버(fetchWatchOne), 분석은 빠질 때의 카드 그대로(그 뒤 갱신 안 함).
   var GONE = { data: null, req: null };
   function loadGone(cb) {
-    if (GONE.data) { cb(); return; }
+    if (GONE.data && !GONE.data.fail) { cb(); return; }
     if (!GONE.req) GONE.req = (typeof fetch === "function" ? fetch("data/removed.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }) : Promise.resolve(null))
       .catch(function () { return null; })
-      .then(function (j) { GONE.data = j && j.items ? j : { items: {}, fail: true }; });
+      .then(function (j) { GONE.data = j && j.items ? j : { items: {}, fail: true }; if (GONE.data.fail) GONE.req = null; });   // 못 받았으면 다음에 열 때 다시
     GONE.req.then(cb);
   }
   function goneOf(c, t) { return GONE.data && GONE.data.items ? GONE.data.items[c + "|" + t] || null : null; }
@@ -4212,7 +4260,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     var nm = (g && g.n) || it.n || t, asTag = outD ? ' <span class="md-as">' + esc(mdOf(outD)) + " 제외 당시</span>" : "";
     var bds = '<span class="bd bd-gone">편성 제외</span>' + (outD ? '<span class="bd">' + esc(mdOf(outD)) + " 제외 · " + esc(goneSlot(th, g ? g.tier : null, cd.watchTag)) + "</span>" : "");
     var px = ok ? '<div class="dt-pxl"><span class="dt-pv">' + esc(fmtPrice(d.price, c)) + "</span>" + chgHtml(d.chg != null ? d.chg : chgNum(d.ta && d.ta.change), "dt-ch") + "</div>" : "";
-    var meta = ok ? (inSession(c === "korea", d.date) ? liveTag("장중", d.t) : esc(d.date || "최근") + " 종가") + " · 전일 대비"
+    var meta = ok ? pxWhen(c === "korea", d.date, d.t, true) + " · 전일 대비"
       : d === null ? "지금 시세 불러오기 실패" : "시세 불러오는 중…";
     var top = '<div class="dt-top">' + px + '<div class="dt-meta">' + meta + '</div><div class="dt-bd">' + bds + "</div></div>";
     // 요약 — 제외 뒤 등락(빠질 때 카드의 가격 → 지금), 성과 탭을 받아 뒀으면 편성 중 성적
@@ -5320,6 +5368,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
       Object.keys(SXL.at).forEach(function (c) { if (Date.now() - SXL.at[c] >= 60000) SXL.at[c] = 0; });
     }
     if (list.length) ensureLive(list, refreshLive);
+    wlRefresh(back);
     if (typeof ensureMacroLive === "function") ensureMacroLive();
     var cur = SH.open && SH.ctx[SH.idx];
     // 섹터 쪽이 보이거나 섹터 상세가 열려 있으면 섹터 시세도
@@ -5409,7 +5458,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   // 화면에 보이는 순서를 그대로 저장한다. 다른 국가의 순서는 건드리지 않는다(국가별로 따로 담기므로).
   function savePlOrderFromDom(k, country, keys) {
     var others = getPlOrder(k).filter(function (key) { return key.indexOf(country + "|") !== 0; });
-    savePlOrder(k, keys.concat(others));
+    savePlOrder(k, keys.filter(function (x, i) { return keys.indexOf(x) === i; }).concat(others));
   }
   // 목록에서 삭제 — 내가 추가한 종목(localStorage)은 제거, 편성 종목은 이 기기에서 숨김.
   function removeFromList(k, c, t) {
@@ -5507,7 +5556,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
           var ti = (it && it.title) || "";
           if (!ownIssue(it)) return;   // 공개 저장소라 누구나 이슈를 열 수 있다 — 주인 계정의 요청만 본다
           if (ti.indexOf("관심종목 정밀분석 요청") !== 0 && ti.indexOf("보유종목 정밀분석 요청") !== 0) return;
-          var m = ti.match(/(\d{6}|[A-Z][A-Z0-9.\-]{0,6})\s+(?:한국|미국)\s*$/);
+          var m = ti.match(/(\d{4}[0-9A-Z]\d|[A-Z][A-Z0-9.\-]{0,6})\s+(?:한국|미국)\s*$/);
           if (!m) return;
           var tk = m[1], st = it.state === "closed" ? "closed" : "open";
           // desc 정렬이라 최신이 먼저 — open 이 있으면 open 우선(진행중 표시)
@@ -5525,12 +5574,14 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   // 한 종목의 2년 일봉(종가)+실시간 시세를 시세 Worker 로 받아 브라우저에서 등락을 계산
   function fetchWatchOne(item, onDone) {
     var key = item.c + ":" + item.t;
-    if (wlCache[key] !== undefined) return;                 // 이미 조회중/완료
-    if (!liveSupported || !window.LIB_TA) { wlCache[key] = null; if (onDone) onDone(); return; }
+    wlItems[key] = { c: item.c, t: item.t, n: item.n, k: item.k };
+    if (wlCache[key] === null && Date.now() - (wlAt[key] || 0) < 60000) return;   // 방금 실패 — 1분 뒤부터 다시 시도
+    if (wlCache[key]) { if (wlCache[key] !== "loading") wlRefresh(); return; }    // 조회 중이거나 이미 받음(5분 넘었으면 시세만 다시)
+    if (!liveSupported || !window.LIB_TA) { if (wlCache[key] === undefined) { wlCache[key] = null; if (onDone) onDone(); } wlAt[key] = Date.now(); return; }
     wlCache[key] = "loading";
-    var syms = wlSymbols(item.t, item.c);
+    var syms = wlSymbols(item.t, item.c), only = null;   // only = 과거 종가는 모자라지만 지금 시세는 있는 후보(막 상장한 종목)
     (function tryIdx(i) {
-      if (i >= syms.length) { wlCache[key] = null; if (onDone) onDone(); return; }
+      if (i >= syms.length) { wlCache[key] = only; wlAt[key] = Date.now(); if (onDone) onDone(); return; }
       var sym = syms[i];
       var hUrl = QUOTES_API + (QUOTES_API.indexOf("?") >= 0 ? "&" : "?") + "history=1&range=" + HIST_RANGE + "&symbols=" + encodeURIComponent(sym);
       var pUrl = liveUrl([sym]);
@@ -5549,7 +5600,10 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
         getJson(pUrl, { cache: "no-store" }, 9000)
       ]).then(function (res) {
         var hv = res[0] && res[0][sym], pv = res[1] && res[1][sym];
-        if (!hv || !Array.isArray(hv.closes) || hv.closes.length < 35) { tryIdx(i + 1); return; }
+        if (!hv || !Array.isArray(hv.closes) || hv.closes.length < 35) {
+          if (pv && typeof pv.price === "number" && pv.price > 0 && !only) only = { sym: sym, price: pv.price, date: pv.date || "", ta: null, closes: (hv && hv.closes) || [], dates: (hv && hv.dates) || [], chg: numOr(pv.changePct), t: numOr(pv.time) };
+          tryIdx(i + 1); return;
+        }
         var closes = hv.closes, dates = hv.dates || [];
         // Worker history 는 종가만 반환 → high=low=close 로 근사(범위형 오실레이터는 자동 중립 처리)
         var rows = closes.map(function (cl, j) {
@@ -5564,9 +5618,38 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
         // closes·dates 는 상세의 종가 선 차트가 쓴다(시세만 있는 종목 — 시·고·저가 없다)
         wlCache[key] = { sym: sym, price: price, date: date, ta: ta, closes: closes, dates: dates,
           chg: pv && typeof pv.changePct === "number" && isFinite(pv.changePct) ? pv.changePct : null, t: pv ? numOr(pv.time) : null };   // 시세 서버의 전일 대비(장중 기준)
+        wlAt[key] = Date.now();
         if (onDone) onDone();
       }).catch(function () { tryIdx(i + 1); });
     })(0);
+  }
+  // 시세만 있는 종목·편성에서 빠진 종목의 지금 시세를 다시 받는다 — 5분마다(열어 둔 상세는 그 시장 장중 1분마다, 화면에 돌아오면 장중 종목은 1분만 지나도).
+  //   그 전엔 앱을 켜 둔 동안 처음 받은 값이 그대로였다. 추세 신호(ta)와 종가 선은 하루 단위라 그대로 둔다.
+  var wlAt = {}, wlItems = {}, wlBusy = {};
+  function wlRefresh(back) {
+    if (!liveSupported) return;
+    var cur = SH.open && SH.ctx[SH.idx], ck = cur && (cur.light || cur.gone) ? cur.c + ":" + cur.t : "";
+    var ks = Object.keys(wlItems).filter(function (k) {
+      var d = wlCache[k]; if (!d || d === "loading" || wlBusy[k]) return false;
+      return Date.now() - (wlAt[k] || 0) >= ((back || k === ck) && mktOpen(k.indexOf("korea:") === 0) ? 55000 : LIVE_MS);
+    }).slice(0, 60);
+    if (!ks.length) return;
+    ks.forEach(function (k) { wlBusy[k] = 1; });
+    var ctrl = new AbortController(), to = setTimeout(function () { ctrl.abort(); }, 9000);
+    fetch(liveUrl(ks.map(function (k) { return wlCache[k].sym; })), { signal: ctrl.signal, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (map) {
+        ks.forEach(function (k) {
+          var d = wlCache[k], v = map && map[d.sym]; wlAt[k] = Date.now();
+          if (!(v && typeof v.price === "number" && v.price > 0) || (v.date && d.date && v.date < d.date)) return;
+          var ch = numOr(v.changePct), t = numOr(v.time);
+          if (v.price === d.price && ch === d.chg && t === d.t) return;
+          d.price = v.price; d.chg = ch; d.t = t; if (v.date) d.date = v.date;
+          lightRepaint(wlItems[k]);
+        });
+      })
+      .catch(function () { ks.forEach(function (k) { wlAt[k] = Date.now() - LIVE_MS + 60000; }); })
+      .then(function () { clearTimeout(to); ks.forEach(function (k) { delete wlBusy[k]; }); });
   }
 
   // 개인 목록 추가 — 이름/코드 검색 자동완성. 입력창은 목록이 다시 그려져도 그대로 둔다(타이핑 중 검색어 유지).
@@ -5594,9 +5677,9 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     res = res.filter(function (e) { var k = e.c + "|" + e.t; if (seen[k]) return false; seen[k] = 1; return true; });
     res = res.slice(0, 10);
     // 사전에 없는 코드 직접 추가(한국 6자리 / 미국 티커)
-    var up = q.toUpperCase(), isKr = /^\d{6}$/.test(q), isUs = /^[A-Z][A-Z0-9.\-]{0,6}$/.test(up);
-    if ((isKr || isUs) && !res.some(function (e) { return e.t === (isKr ? q : up) && e.c === (isKr ? "korea" : "us"); })) {
-      res.push({ n: "직접 추가", t: isKr ? q : up, c: isKr ? "korea" : "us", raw: true });
+    var up = q.toUpperCase(), isKr = isKrCode(up), isUs = /^[A-Z][A-Z0-9.\-]{0,6}$/.test(up);
+    if ((isKr || isUs) && !res.some(function (e) { return e.t === up && e.c === (isKr ? "korea" : "us"); })) {
+      res.push({ n: "직접 추가", t: up, c: isKr ? "korea" : "us", raw: true });
     }
     return res;
   }
@@ -5715,6 +5798,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     if (r.mineLight.length) fetchWatchReqs(function () { r.mineLight.forEach(lightRepaint); });
   }
   function lightRepaint(w) {
+    if (plDragging) return;   // 끄는 중에 행을 바꾸면 끌던 줄이 사라진다 — 놓으면 목록을 다시 그린다
     var el = document.getElementById("wlr-" + w.c + "-" + w.t);
     if (el) el.outerHTML = lightRowHtml(w, { edit: state.mineEdit });
     var cur = SH.open && SH.ctx[SH.idx];
@@ -5978,7 +6062,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     else if (it.light) fetchWatchOne({ c: it.c, t: it.t, n: it.n, k: it.k }, function () { lightRepaint({ c: it.c, t: it.t, n: it.n, k: it.k }); });
     else {
       var gc = it.c, gt = it.t, again = function () { goneRepaint(gc, gt); };
-      if (!GONE.data) loadGone(again);
+      if (!GONE.data || (GONE.data.fail && !keep)) loadGone(again);
       fetchWatchOne({ c: gc, t: gt, n: it.n }, again);
     }
   }
@@ -6292,7 +6376,11 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     if (fav) {
       var f = fav.getAttribute("data-fav").split("|");   // "list|country|ticker|name"
       var fk = f[0], fc = f[1], ft = f[2], arr = getMyList(fk), had = arr.some(function (w) { return w.c === fc && w.t === ft; });
-      if (had) arr = arr.filter(function (w) { return !(w.c === fc && w.t === ft); });
+      if (isBaked(fk, fc, ft)) {   // 편성된 관심·보유 종목 — 보이는 중이면 숨기기·완전 제외를 묻고, 숨겨 둔 것이면 다시 보이게
+        if (!isHidden(fk, fc, ft)) { openRemoveModal(fk, fc, ft, f.slice(3).join("|")); return; }
+        saveHidden(fk, getHidden(fk).filter(function (w) { return !(w.c === fc && w.t === ft); })); had = false;
+      }
+      else if (had) arr = arr.filter(function (w) { return !(w.c === fc && w.t === ft); });
       else arr.push({ t: ft, n: f.slice(3).join("|"), c: fc });
       saveMyList(fk, arr);
       updateMineCounts();
@@ -6481,6 +6569,10 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     "한국은 투자자예탁금·회사채 스프레드·원/달러·외국인 순매수·미국 순유동성. 단계 = 지금 점수가 최근 5년 중 어디쯤인지(20%씩 5단계).\n\n" +
     "검증(미국 2003~·한국 2005~2026, 결과를 보기 전에 기준을 정한 시험): 미국은 흐름 점수가 높을수록 다음 12개월 S&P500 이 나았고, 한국은 투자자예탁금·신용융자가 늘 때 다음 3개월 코스피가 나았다. " +
     "미국은 신용 스프레드·금융여건이 나빠질 때 3개월 안 −10% 급락이 3배 잦았다. 확실한 예측이 아니라 확률을 조금 기울이는 크기 — 카드를 누르면 자세히, 지표 칸을 누르면 그 지표의 긴 추이·검증.";
+  // 신용 경고 한마디 — 자료를 못 받아 판정하지 못한 신호가 있으면 '없음'이라 하지 않는다
+  function fwRiskWord(r) {
+    return r.on >= 2 ? "⚠ 신용 경고" : r.on === 1 ? "신용 주의" : !r.of ? "신용 경고 판정 못 함" : r.of < (r.items || []).length ? "신용 경고 — 일부만 확인, 켜진 것 없음" : "신용 경고 없음";
+  }
   function flowCardHtml(c) {
     var o = flowOf(c); if (!o) return "";
     var F = window.LIQUIDITY_FLOW, top = fwTop(c);
@@ -6490,7 +6582,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
         '<span class="fw-cn">' + esc(FW_SHORT[x.key] || x.name) + '</span><span class="fw-cv">' + esc(fwChg(x)) + "</span></button>";
     }).join("");
     var r = o.risk, risk = r ? '<div class="fw-risk fw-r' + (r.on >= 2 ? "2" : r.on === 1 ? "1" : "0") + '">' +
-      (r.on >= 2 ? "⚠ 신용 경고" : r.on === 1 ? "신용 주의" : "신용 경고 없음") + ' <span>' + r.on + "/" + r.of + "</span>" +
+      fwRiskWord(r) + ' <span>' + r.on + "/" + r.of + "</span>" +
       (r.on >= 2 ? " · 과거 3개월 안 −10% 급락 28%(평소 7%)" : "") + "</div>" : "";
     var ev = c === "us" ? "흐름 점수가 높을수록 다음 12개월 S&P500 이 나았다(검증)" : "예탁금·신용융자가 늘 때 다음 3개월 코스피가 나았다(검증)";
     // 한국: 검증된 두 지표(예탁금·신용융자 3개월 변화)가 지금 어느 쪽인지 함께 적는다 — 종합 단계(5년 중 위치)와 엇갈릴 수 있다
@@ -6583,7 +6675,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     if (o.risk) {
       var r = o.risk;
       risk = '<section class="dt-sec" id="fw-rk"><h3>급락 위험(신용) <span class="md-as">' + r.on + "/" + r.of + " 켜짐</span></h3>" +
-        '<div class="fw-risk fw-r' + (r.on >= 2 ? "2" : r.on === 1 ? "1" : "0") + '">' + esc(r.on >= 2 ? "⚠ 신용 경고" : r.on === 1 ? "신용 주의" : "신용 경고 없음") + " — " + esc(r.note) + "</div>" +
+        '<div class="fw-risk fw-r' + (r.on >= 2 ? "2" : r.on === 1 ? "1" : "0") + '">' + esc(fwRiskWord(r)) + " — " + esc(r.note) + "</div>" +
         r.items.map(function (x) {
           var rkey = x.key.indexOf("CS") === 0 ? "CS3" : "FCI3";
           return '<div class="fw-ri fw-link" role="button" tabindex="0" data-fi="' + rkey + '" data-fic="' + esc(c) + '" data-fisec="fi-rk" aria-label="' + esc(x.name + " 자세히 보기") + '"><span class="fw-rd ' + (x.on ? "on" : "") + '" aria-hidden="true"></span><span class="fw-rin">' + esc(x.name) + "</span>" +
@@ -7438,7 +7530,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
         syms.forEach(function (sym) {
           var v = map && map[sym];
           if (!(v && typeof v.price === "number" && isFinite(v.price) && liveFresh(v.date))) return;
-          var o = SECTOR_LIVE[sym], n = { price: v.price, date: v.date, chg: numOr(v.changePct), o: numOr(v.open), h: numOr(v.high), l: numOr(v.low), vol: numOr(v.volume), t: numOr(v.time) };
+          var o = SECTOR_LIVE[sym], n = { price: v.price, date: v.date, chg: numOr(v.changePct), o: posOr(v.open), h: posOr(v.high), l: posOr(v.low), vol: numOr(v.volume), t: numOr(v.time) };
           if (!o || o.price !== n.price || o.chg !== n.chg || o.date !== n.date) changed = true;
           SECTOR_LIVE[sym] = n;
         });
@@ -7532,7 +7624,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   function sectorDetailHtml(x, c) {
     var f = x.facts || {}, b = sxBench(c), v = sxPer(x, c, "d1").v, L = sxLive(x), lvP = L && L.date > x.asOf && f.nb ? L : null;
     var lvTxt = L ? (c === "korea" ? Math.round(L.price).toLocaleString("ko-KR") : num2(L.price)) : x.level;
-    var when = L ? (inSession(c === "korea", L.date) ? liveTag("장중", L.t) : esc(mdOf(L.date)) + " 종가") : esc(mdOf(x.asOf)) + " 종가";
+    var when = L ? pxWhen(c === "korea", L.date, L.t) : esc(mdOf(x.asOf)) + " 종가";
     var top = '<div class="dt-top"><div class="dt-pxl"><span class="dt-pv">' + esc(lvTxt) + '<small class="dt-u">' + (c === "korea" ? "원" : "달러") + "</small></span>" + chgHtml(v, "dt-ch") + "</div>" +
       '<div class="dt-meta">' + when + " · 전일 대비 · " + esc(x.etf) + " ETF" + (L && L.date > x.asOf ? ' · <span title="' + (lvP ? "차트·기간 등락" : "차트") + "는 지금 값까지, 신호" + (lvP ? "" : "·기간 등락") + "는 " + esc(mdOf(x.asOf)) + ' 마감까지">신호 ' + esc(mdOf(x.asOf)) + " 마감</span>" : "") + "</div></div>";
     var sig = '<div class="dt-sum"><div class="dt-sig">' + [["단기", x.short, "일봉"], ["중기", x.mid, "주봉"], ["장기", x.long, "월봉"]].map(function (p) {
@@ -7581,12 +7673,9 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   var MACRO_LIVE = {}, macroLiveAt = 0, macroLiveBusy = false;   // 키(usdkrw·kospi …) → {price, date, chg}
   function mktOpen(kr) {   // 지금 그 나라 정규장 시간인가(평일·시각만 — 휴장일은 시세 날짜로 inSession 이 거른다)
     try {
-      var p = {};
-      new Intl.DateTimeFormat("en-US", { timeZone: kr ? "Asia/Seoul" : "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-      if (p.weekday === "Sat" || p.weekday === "Sun") return false;
-      var m = +p.hour * 60 + +p.minute;
-      return kr ? (m >= 540 && m < 935) : (m >= 570 && m < 965);
+      var k = mktClock(kr);
+      if (k.wd === "Sat" || k.wd === "Sun") return false;
+      return k.m >= (kr ? 540 : 570) && k.m < closeMin(kr, k.iso) + 5;
     } catch (_e) { return false; }
   }
   function ensureMacroLive() {
@@ -7605,7 +7694,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
           var v = map && map[m.sym];
           if (v && typeof v.price === "number" && isFinite(v.price) && liveFresh(v.date)) {
             var o = MACRO_LIVE[m.key], n = { price: v.price, date: v.date, chg: typeof v.changePct === "number" && isFinite(v.changePct) ? v.changePct : null,
-              o: numOr(v.open), h: numOr(v.high), l: numOr(v.low), vol: numOr(v.volume), t: numOr(v.time) };
+              o: posOr(v.open), h: posOr(v.high), l: posOr(v.low), vol: numOr(v.volume), t: numOr(v.time) };
             if (!o || o.price !== n.price || o.chg !== n.chg || o.date !== n.date || o.t !== n.t) changed = true;
             MACRO_LIVE[m.key] = n;
           }
@@ -7626,7 +7715,8 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   //   외환(원/달러·달러인덱스): 일 17:00 ~ 금 17:00 ET · CME 선물(WTI·금): 일 18:00 ~ 금 17:00 ET, 평일 17:00~18:00 정산 휴식 제외.
   //   시세 날짜(거래소 현지)가 뉴욕 날짜보다 하루 넘게 묵었으면(휴장·시세 서버 멈춤) 거래 중이 아니다.
   var MACRO_FUT = { wti: 1, gold: 1 };
-  function macroOpen(key, dateStr) {
+  function macroOpen(key, dateStr, t) {
+    if (t && Date.now() / 1000 - t > 3600) return false;   // 휴장·시세 서버 멈춤 — 체결 시각이 한 시간 넘게 묵었다
     try {
       var p = {};
       new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
@@ -7641,7 +7731,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   // 시세 서버 값이 마지막 마감(indices.js asOf — 거래소 현지 날짜) 이후(또는 같은 날)면 그것, 아니면 마감값. 거래 중일 때만 live(점·'실시간')
   function macroQuote(m) {
     var L = MACRO_LIVE[m.key];
-    if (L && (!m.asOf || !L.date || L.date >= m.asOf)) return { lv: num2(L.price), ch: L.chg, chTxt: pct2(L.chg), live: macroOpen(m.key, L.date), date: L.date || m.asOf, t: L.t };
+    if (L && (!m.asOf || !L.date || L.date >= m.asOf)) return { lv: num2(L.price), ch: L.chg, chTxt: pct2(L.chg), live: macroOpen(m.key, L.date, L.t), date: L.date || m.asOf, t: L.t };
     var ch = chgNum(m.change);
     return { lv: m.level, ch: ch, chTxt: ch == null ? "–" : pct2(ch), live: false, date: m.asOf };
   }
@@ -7770,7 +7860,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     var out = [
       "종목: " + s.name + " (" + t + ", " + (c === "us" ? "미국" : "한국") + " " + (s.market || "") + ")" +
         (isPersonal(s.theme) ? " · 사용자의 " + plist(s.theme).label + " 목록" : isSpot(s.theme) ? " · 추천 주제 '주목'(" + (s.watchTag || "") + " — 차트로 지켜볼 자리에 온 훌륭한 기업, 티어 없음)" : " · 추천 주제 '" + themeMeta(s.theme).label + "' Tier " + s.tier),
-      "현재가: " + fmtPrice(e.price, c) + " (" + (e.priceDate || "") + (e.live ? " 장중" : e.intra ? " 장중(갱신 시점)" : " 종가") + (e.chg != null ? ", 전일 대비 " + pctTxt(e.chg) : "") + ")",
+      "현재가: " + fmtPrice(e.price, c) + " (" + (e.priceDate || "") + (e.live ? " 장중" : e.intra ? " 장중(갱신 시점)" : e.part ? " " + hhmm(e.t) + " 시세" : " 종가") + (e.chg != null ? ", 전일 대비 " + pctTxt(e.chg) : "") + ")",
       s.targetPrice ? "증권사 컨센서스 목표가: " + fmtPrice(s.targetPrice, c) + (s.tpLow && s.tpHigh ? " (최저 " + fmtPrice(s.tpLow, c) + " ~ 최고 " + fmtPrice(s.tpHigh, c) + ")" : "") + (s.tpAsOf ? " · 집계 " + s.tpAsOf : "") : "",
       s.aiTarget ? "앱의 AI 적정가: " + fmtPrice(s.aiTarget, c) + " — " + (s.aiBasis || "") : "",
       "밸류: PER " + (f.per != null ? f.per : "–") + " · 선행 PER " + (f.fper != null ? f.fper : "–") + " · PBR " + (f.pbr != null ? f.pbr : "–") + " · 배당수익률 " + (f.dy != null ? f.dy + "%" : "–") + (f.mcap ? " · 시총 " + f.mcap : ""),
@@ -7864,7 +7954,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     if (fo) {
       out.push("돈의 흐름(" + (reg === "us" ? "미국" : "한국") + ", " + window.LIQUIDITY_FLOW.asOf + "): " + fo.level + " — 흐름 점수 " + fo.score + ", 최근 5년 중 상위 " + fwTop(reg) + "%. 구성: " +
         (fo.comps || []).map(function (y) { return y.name + " " + fwValTxt(y) + (y.chg != null ? "(3개월 " + fwChg(y) + ")" : "") + " " + (y.state || ""); }).join(" · ") +
-        (fo.risk ? " | 미국 신용 경고 " + fo.risk.on + "/" + fo.risk.of + "(" + fo.risk.items.filter(function (y) { return y.on; }).map(function (y) { return y.name; }).join("·") + ")" : ""));
+        (fo.risk ? " | 미국 " + fwRiskWord(fo.risk) + " " + fo.risk.on + "/" + fo.risk.of + "(" + fo.risk.items.filter(function (y) { return y.on; }).map(function (y) { return y.name; }).join("·") + ")" : ""));
       out.push("검증(사전 등록 연구): " + [FE.flow, FE.risk].filter(Boolean).join(" ") + " " + (((window.LIQUIDITY_FLOW || {}).evidence || {}).gauge || ""));
     }
     if (!x) return out.join("\n");

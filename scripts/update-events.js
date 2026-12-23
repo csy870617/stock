@@ -190,6 +190,7 @@ async function us(ticker) {
     else none++;
     // 일부 조회만 실패했으면(예: 수급만 실패) 그 항목은 이전 값을 잇는다 — 각 항목에 자체 asOf 가 있어 신선도는 화면에서 보인다
     if (v && r && prev[x.t] && prev[x.t].flow && !v.flow) v = Object.assign({}, v, { flow: prev[x.t].flow });
+    if (v && r && x.c === "us" && prev[x.t] && prev[x.t].hist && !v.hist) v = Object.assign({}, v, { hist: prev[x.t].hist });   // 최근 4분기 실적 — Top Pick 예상 이익 성장의 분모
     // 지난 일정은 '다음 실적'이 아니다 — 날짜가 오늘(UTC)보다 이르면 버리고, 한국은 '직전 발표(last)'로 남긴다
     // (결격 점검 'earn' 이 발표 뒤 10일 동안 보게 — 2026-11-07 점검: 다음 날 지워져 한국 실적 점검 창이 하루뿐이었다)
     if (v && v.next && v.next.date && v.next.date < today) { v = Object.assign({}, v); if (x.c === "korea") v.last = { date: v.next.date, title: v.next.title }; delete v.next; }

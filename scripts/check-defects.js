@@ -284,6 +284,11 @@ function hardSince(g, ticker, fl, v, known) {
   if (cur.trend || cur.theme || cur.gone) HARD[id] = cur;
 }
 const minDate = (...xs) => xs.filter((x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)).sort()[0] || null;
+// 최근 90일 안에 '실질' 결격으로 뺀 종목 — 스크린 상위라는 이유로 아무 표시 없이 후보 앞줄에 다시 오르던 것을 막는다(2026-12-23: 12/4 분기보고서 지연으로 뺀
+//   NVDA 가 미국 우량 '검증 대기' 앞줄, 11/18 뺀 UNH 가 저평가·배당 후보). 후보에서 지우지 않고 제외 날짜·사유를 붙여 검증 대기 뒤로 보낸다.
+const OUT_DAYS = 90;
+const REMOVED = (() => { try { return JSON.parse(fs.readFileSync(path.join(DATA, "removed.json"), "utf8")).items || {}; } catch (_e) { return {}; } })();
+const outOf = (c, t) => { const x = REMOVED[c + "|" + t]; return x && x.reason && x.reason.verdict === "실질" && THEMES.includes(x.th) && dayDiff(T, x.removedAt) <= OUT_DAYS ? { d: x.removedAt, th: x.th, why: String(x.reason.note || "").slice(0, 160) } : null; };
 const LONG_DAYS = 14, LONGER_DAYS = 28;   // 실질 결격이 대체 없이 남은 기간 — 14일: 후보 범위 확대, 28일: 스크린 적격 후보로 교체(CLAUDE.md §3-7)
 const groups = {}, queue = { review: [], swap: [], formal: 0 };
 let baselineTouched = 0;
@@ -308,6 +313,7 @@ COUNTRIES.forEach((c) => THEMES.forEach((th) => {
         flags: [{ k: "dup", msg: "중복 편성 — " + THEME_KO[dupKeep] + " 주제에도 있어 분산이 줄어든다", fresh: false }],
         note: "중복 편성 — " + THEME_KO[dupKeep] + " 주제에 남기고 이 주제는 다른 종목으로 교체", dup: dupKeep };
       if (v && v.triedAt) d.triedAt = v.triedAt;
+      if (v && v.verdict) d.orig = v.verdict;   // 중복 문구에 덮이기 전의 회사 판정 — Top Pick 제외가 본다(lib-picks)
       d.since = minDate(PREV_SINCE[g + "|" + s.ticker], T); d.age = Math.max(0, dayDiff(T, d.since));
       if (d.age >= LONG_DAYS) d.long = d.age >= LONGER_DAYS ? 2 : 1;
       defects.push(d); queue.swap.push({ g, d });
@@ -380,6 +386,7 @@ COUNTRIES.forEach((c) => THEMES.forEach((th) => {
     if (formalElsewhere[t]) it.alsoIn = formalElsewhere[t];
     const cap = capBlock(c, th, it).filter((x) => x !== "중복");   // 중복은 alsoIn 으로 이미 보인다
     if (cap.length) it.cap = cap.join("·");
+    const ox = outOf(c, t); if (ox) it.out = ox;
     it.url = link(c, r || { ticker: t });
     list.push(it);
   };
@@ -387,7 +394,8 @@ COUNTRIES.forEach((c) => THEMES.forEach((th) => {
     const x = byT[t];
     push(t, st, Object.assign({ name: cn[t].name || (D[c].find((s) => s.ticker === t) || {}).name }, cn[t]), x, cn[t].asOf);
   }));
-  rows.forEach((x) => {
+  const behind = (x) => (outOf(c, x.r.ticker) ? 1 : 0);
+  rows.slice().sort((p, q) => behind(p) - behind(q)).forEach((x) => {
     if (list.length >= LIST_MAX) return;
     const t = x.r.ticker;
     if (cn[t] && cn[t].status === "기각") return;

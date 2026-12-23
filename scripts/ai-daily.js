@@ -203,8 +203,8 @@ function flowBlock(FW) {
   const one = (c, nm) => {
     const o = FW[c]; if (!o) return "";
     const comps = (o.comps || []).map((x) => x.name + " " + (x.value == null ? "–" : x.value + (x.unit ? " " + x.unit : "")) + (x.chg != null ? "(3개월 " + (x.chg > 0 ? "+" : "") + x.chg + x.chgUnit + ")" : "") + " " + (x.state || "")).join(" · ");
-    return "돈의 흐름 " + nm + "(" + FW.asOf + "): " + o.level + " — 흐름 점수 " + o.score + ", 최근 5년 중 하위부터 " + Math.round((o.pct || 0) * 100) + "% 위치 · " + comps +
-      (o.risk ? " · 신용 경고 " + o.risk.on + "/" + o.risk.of + "(" + o.risk.items.filter((x) => x.on).map((x) => x.name).join("·") + ")" : "");
+    return "돈의 흐름 " + nm + "(" + FW.asOf + "): " + (o.level ? o.level + " — 흐름 점수 " + o.score + ", 최근 5년 중 하위부터 " + Math.round(o.pct * 100) + "% 위치" : "흐름 점수 계산 못 함(자료 부족 — 단계를 말하지 말 것)") + " · " + comps +
+      (o.risk ? " · 신용 경고 " + (o.risk.of < 4 ? "(4개 중 " + o.risk.of + "개만 확인 — 나머지는 자료 없음) " : "") + o.risk.on + "/" + o.risk.of + "(" + o.risk.items.filter((x) => x.on).map((x) => x.name).join("·") + ")" : "");
   };
   const E = FW.evidence || {};
   return [one("us", "미국"), one("korea", "한국"),

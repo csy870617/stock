@@ -27,6 +27,7 @@ const path = require("path");
 const { execFile } = require("child_process");
 const TR = require("./lib-trend");
 const { settleDailyBars, fillPrevSessionClose } = require("./lib-quote");
+const BARS = require("./lib-bars");   // 야후가 빼고 준 최근 봉을 지난 차트 파일로 메운다
 // 일봉 고정 시작일 — 절대 옮기지 않는다(옮기면 모든 종목의 확인일·시작점이 한 번 다시 그려진다). 연구 비교(scripts/research/trend-repaint)와 같은 시작.
 const DATA_START = "2016-11-07";
 
@@ -89,7 +90,17 @@ const num = (s) => { const v = parseFloat(String(s == null ? "" : s).replace(/[,
 const dstr = (s) => { const m = String(s || "").match(/(\d{4})-?(\d{2})-?(\d{2})/); return m ? m[1] + "-" + m[2] + "-" + m[3] : null; };
 
 // ── 야후 일봉(고정 시작일부터) — 끝난 장 기준으로 정리(lib-quote) ──
-async function yahooBars(sym) {
+const patched = [];   // 메운 봉 기록 — 끝에서 한 줄로 알린다
+// 정수 날짜(t)·{o,h,l,c,v} 형식을 lib-bars 가 쓰는 형식으로 바꿔 메우고 되돌린다
+function patchBars(out, chart) {
+  const iso = (n) => { const s = String(n); return s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8); };
+  const rows = out.slice(-40).map((x) => ({ t: null, d: iso(x.t), open: x.o, high: x.h, low: x.l, close: x.c, vol: x.v }));
+  const r = BARS.patchRecent(rows, BARS.chartBars(chart));
+  if (!r.added.length && !r.fixed.length) return out;
+  if (r.added.length) patched.push({ name: chart, added: r.added });
+  return out.slice(0, -40).concat(rows.map((x) => ({ t: +x.d.replace(/-/g, ""), o: x.open, h: x.high, l: x.low, c: x.close, v: x.vol || 0 })));
+}
+async function yahooBars(sym, chart) {
   const p1 = Math.floor(Date.parse(DATA_START + "T00:00:00Z") / 1000), p2 = Math.floor(Date.now() / 1000) + 86400;
   for (let i = 0; i < 3; i++) {
     const j = await getJson("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?interval=1d&period1=" + p1 + "&period2=" + p2);
@@ -102,7 +113,7 @@ async function yahooBars(sym) {
         if (q.close[k] == null) return;
         out.push({ t: +new Date(ts * 1000 + off).toISOString().slice(0, 10).replace(/-/g, ""), o: q.open[k], h: q.high[k], l: q.low[k], c: q.close[k], v: q.volume[k] || 0 });
       });
-      if (out.length > 60) return out;
+      if (out.length > 60) return chart ? patchBars(out, chart) : out;
     }
     await new Promise((r) => setTimeout(r, 600 * (i + 1)));
   }
@@ -448,9 +459,9 @@ function build(stock, a, extra) {
   const need = new Set(list.map((s) => (s.c === "korea" ? (s.market === "KOSDAQ" ? "kosdaq" : "kospi") : "sp500")));
   const bench = {};
   for (const k of need) {
-    const b = await yahooBars(BSYM[k]);
-    // 야후 실패 시 지수 차트 파일(1년) — 미국은 대신할 파일이 없다
-    bench[k] = b ? b.map((x) => ({ t: x.t, c: x.c })) : k !== "sp500" ? chartBars("idx-" + k).map((x) => ({ t: x.t, c: x.c })) : null;
+    const b = await yahooBars(BSYM[k], "idx-" + k);
+    // 야후 실패 시 지수 차트 파일(1년)
+    bench[k] = b ? b.map((x) => ({ t: x.t, c: x.c })) : chartBars("idx-" + k).map((x) => ({ t: x.t, c: x.c }));
   }
 
   let wrote = 0, kept = 0, skipped = 0, aiKept = 0;
@@ -459,7 +470,7 @@ function build(stock, a, extra) {
     const kr = s.c === "korea";
     const bk = kr ? (s.market === "KOSDAQ" ? "kosdaq" : "kospi") : "sp500";
     const prev = (() => { try { return JSON.parse(fs.readFileSync(fileOf(s.ticker), "utf8")); } catch (_e) { return null; } })();
-    const bars = await yahooBars(yahooSym(s)), src = "yahoo";
+    const bars = await yahooBars(yahooSym(s), s.ticker), src = "yahoo";
     // 야후 실패면 이전 파일을 그대로 둔다 — 1년 일봉으로 다시 계산하면 판정·날짜가 달라진다(Z10F 는 고정 시작일부터의 전체 일봉이 필요)
     if (!bars) { if (prev) kept++; else skipped++; fails.push(s.ticker + "(야후 실패 — 이전 파일 유지)"); return; }
     if (!bench[bk] || bench[bk].length < 60 || bars.length < 60) { if (prev) kept++; else skipped++; fails.push(s.ticker + "(자료 부족)"); return; }
@@ -511,7 +522,8 @@ function build(stock, a, extra) {
   });
   fs.writeFileSync(path.join(ROOT, "data", "trend-summary.js"), "// update-trend.js 가 쓴다 — 종목별 현재 추세 요약(목록·AI 질문용). 손으로 고치지 않는다.\n" +
     "window.TREND_SUMMARY = " + JSON.stringify({ asOf: sumAsOf, builtAt: new Date().toISOString().slice(0, 19) + "Z", rule: "Z10F", items: SUM }) + ";\n");
-  const miss = [...need].filter((k) => !bench[k]).map((k) => BN[k]);
+  BARS.report("현재 추세", patched);
+  const miss = [...need].filter((k) => !(bench[k] && bench[k].length)).map((k) => BN[k]);
   console.log("data/trend 갱신: " + wrote + "/" + list.length + "종목 (이전 유지 " + kept + " · 판정 불가 " + skipped + " · 설명 이어붙임 " + aiKept +
     (removed ? " · 정리 " + removed : "") + ")" + (miss.length ? " · 지수 조회 실패: " + miss.join("·") : "") +
     (fails.length ? "\n  일부 실패: " + fails.slice(0, 20).join(", ") + (fails.length > 20 ? " 외 " + (fails.length - 20) : "") : ""));

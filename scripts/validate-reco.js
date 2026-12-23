@@ -28,7 +28,7 @@ function loadGlobalScript(file, key) {
 }
 
 const RE_DATE = /^\d{4}-\d{2}-\d{2}$/;
-const RE_KR_TICKER = /^\d{6}$/;
+const RE_KR_TICKER = /^\d{4}[0-9A-Z]\d$/;   // 2024년부터 새로 상장하는 종목은 다섯째 자리에 영문이 들어간다(삼성에피스홀딩스 0126Z0)
 const RE_US_TICKER = /^[A-Z][A-Z0-9.\-]{0,6}$/;
 const RE_HANGUL = /[가-힣]/;
 const RE_URL = /^https?:\/\/[^\s"']+$/;
