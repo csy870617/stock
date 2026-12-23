@@ -2,7 +2,7 @@
 // Yahoo 시장지표(금리·일드커브·VIX·HY신용·달러·원달러·코스피)의 가중 합성 → 5단계.
 // 온디맨드 유동성(data/liquidity.js)이 있으면 그것을 우선 표시하고, 이 baseline 을 함께 보여준다.
 window.LIQUIDITY_AUTO = {
- "asOf": "2026-12-22",
+ "asOf": "2026-12-23",
  "note": "Yahoo 시장지표 기반 자동 baseline(금리·일드커브·VIX·HY신용·달러·원달러·코스피). 거시 이벤트·내러티브는 미반영 — 온디맨드 유동성이 보정.",
  "inputs": {
   "us10y": "5.01",
@@ -10,7 +10,7 @@ window.LIQUIDITY_AUTO = {
   "vix": "17.4",
   "hyg20": "0.5",
   "dxy": "106.2",
-  "usdkrw": "1342"
+  "usdkrw": "1332"
  },
  "us": {
   "shortTerm": "신중",
@@ -28,7 +28,7 @@ window.LIQUIDITY_AUTO = {
   "shortTerm": "우호",
   "midTerm": "부정",
   "shortScore": 0.5,
-  "midScore": -0.87,
+  "midScore": -0.63,
   "drivers": [
    "코스피 모멘텀(20d) (+2)",
    "글로벌 신용(20d) (+1)",
@@ -106,33 +106,33 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-07-28",
-    "rate": 4.745,
-    "stepBp": 1.8,
-    "cumBp": 60.2,
+    "rate": 4.75,
+    "stepBp": 2.3,
+    "cumBp": 60.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 59
+      "p": 57
      },
      {
       "n": 3,
-      "p": 41
+      "p": 43
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.755,
-    "stepBp": 1,
-    "cumBp": 61.2,
+    "rate": 4.75,
+    "stepBp": 0,
+    "cumBp": 60.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 55
+      "p": 57
      },
      {
       "n": 3,
-      "p": 45
+      "p": 43
      }
     ]
    }
@@ -146,7 +146,7 @@ window.LIQUIDITY_AUTO = {
   "cd91": 3.42,
   "y1": 3.641,
   "y2": 3.566,
-  "y3": 3.475,
+  "y3": 3.473,
   "exp3m": {
    "rate": 3.24,
    "chg": -0.01,
