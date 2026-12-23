@@ -429,6 +429,8 @@ async function buildSectors(fetchedIdx) {
       if (!asOf[c] || rows.lastDate > asOf[c]) asOf[c] = rows.lastDate;
     });
   }
+  // 그 나라 섹터를 하나도 새로 받지 못했으면 이어 쓴 값의 기준일을 적는다(비워 두면 앱이 기준일 없는 섹터 쪽을 보인다)
+  ["korea", "us"].forEach((c) => { if (!asOf[c]) { const d = out[c].map((x) => x.asOf).filter(Boolean).sort().pop(); if (d) asOf[c] = d; } });
   if (!ok && !fell) { console.warn("  ⚠ 섹터: 전부 조회 실패 — data/sectors.js 그대로 둠"); return; }
   const S = {
     asOf: asOf, builtAt: new Date().toISOString().slice(0, 19) + "Z",
