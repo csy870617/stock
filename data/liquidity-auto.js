@@ -6,7 +6,7 @@ window.LIQUIDITY_AUTO = {
  "note": "Yahoo 시장지표 기반 자동 baseline(금리·일드커브·VIX·HY신용·달러·원달러·코스피). 거시 이벤트·내러티브는 미반영 — 온디맨드 유동성이 보정.",
  "inputs": {
   "us10y": "5.01",
-  "curve": "0.68",
+  "curve": "0.71",
   "vix": "17.0",
   "hyg20": "0.5",
   "dxy": "106.2",
@@ -38,28 +38,28 @@ window.LIQUIDITY_AUTO = {
  },
  "fed": {
   "asOf": "2026-12-23",
-  "current": 4.143,
+  "current": 4.137,
   "meetings": [
    {
     "date": "2027-01-27",
-    "rate": 4.35,
-    "stepBp": 20.7,
-    "cumBp": 20.7,
+    "rate": 4.355,
+    "stepBp": 21.8,
+    "cumBp": 21.8,
     "outcomes": [
      {
       "n": 1,
-      "p": 83
+      "p": 87
      },
      {
       "n": 0,
-      "p": 17
+      "p": 13
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.538,
-    "stepBp": 18.8,
+    "rate": 4.532,
+    "stepBp": 17.7,
     "cumBp": 39.5,
     "outcomes": [
      {
@@ -74,65 +74,65 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-04-28",
-    "rate": 4.62,
-    "stepBp": 8.2,
-    "cumBp": 47.7,
+    "rate": 4.625,
+    "stepBp": 9.3,
+    "cumBp": 48.8,
     "outcomes": [
      {
       "n": 2,
-      "p": 91
+      "p": 95
      },
      {
       "n": 1,
-      "p": 9
+      "p": 5
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.72,
-    "stepBp": 10,
-    "cumBp": 57.7,
+    "rate": 4.718,
+    "stepBp": 9.3,
+    "cumBp": 58.1,
     "outcomes": [
      {
       "n": 2,
-      "p": 69
+      "p": 68
      },
      {
       "n": 3,
-      "p": 31
+      "p": 32
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.745,
-    "stepBp": 2.5,
-    "cumBp": 60.2,
+    "rate": 4.755,
+    "stepBp": 3.7,
+    "cumBp": 61.8,
     "outcomes": [
      {
       "n": 2,
-      "p": 59
+      "p": 53
      },
      {
       "n": 3,
-      "p": 41
+      "p": 47
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.745,
-    "stepBp": 0,
-    "cumBp": 60.2,
+    "rate": 4.765,
+    "stepBp": 1,
+    "cumBp": 62.8,
     "outcomes": [
      {
-      "n": 2,
-      "p": 59
+      "n": 3,
+      "p": 51
      },
      {
-      "n": 3,
-      "p": 41
+      "n": 2,
+      "p": 49
      }
     ]
    }
@@ -140,11 +140,11 @@ window.LIQUIDITY_AUTO = {
   "source": "CBOT 연방기금금리 선물(ZQ, 야후) — 월물 가격으로 회의별 기대 금리를 푼 값(CME FedWatch 방식)"
  },
  "bok": {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "base": 3.25,
   "call": 3.268,
   "cd91": 3.42,
-  "y1": 3.641,
+  "y1": 3.639,
   "y2": 3.557,
   "y3": 3.466,
   "exp3m": {
@@ -154,8 +154,8 @@ window.LIQUIDITY_AUTO = {
    "label": "3개월 동결 기대"
   },
   "exp12m": {
-   "rate": 3.591,
-   "chg": 0.341,
+   "rate": 3.589,
+   "chg": 0.339,
    "sd": 0.17,
    "label": "1년 인상 기대 — 기간 평균 금리가 지금보다 인상 약 1.4회분 높다"
   },
@@ -193,9 +193,9 @@ window.LIQUIDITY_AUTO = {
     }
    ],
    "taylor": {
-    "rate": 5.17,
-    "infl": 3.26,
-    "inflAt": "2026-10",
+    "rate": 5.4,
+    "infl": 3.41,
+    "inflAt": "2026-11",
     "unemp": 4,
     "ustar": 4.39
    }
