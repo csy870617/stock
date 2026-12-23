@@ -138,6 +138,34 @@ async function run(browser, base) {
     await page.waitForFunction(() => document.querySelectorAll("#recoList .row").length > 0, null, T);
   });
   await step("내 종목", async () => { await tab("mine"); await page.waitForFunction(() => !document.getElementById("pg-mine").hidden, null, T); });
+  await step("보유 점검", async () => {   // 보유 목록 위 카드 → 합쳐서 본 위험 → 수량 넣기 → 종목 상세 → 돌아가기
+    if (!(await page.$("#ptCard"))) {   // 편성에 보유 종목이 없거나 보유 목록이 아니면 카드가 없다
+      await page.evaluate(() => { localStorage.setItem("myHold.v1", JSON.stringify([{ t: "005930", n: "삼성전자", c: "korea" }, { t: "AAPL", n: "Apple", c: "us" }, { t: "MA", n: "Mastercard", c: "us" }])); });
+      await page.reload({ waitUntil: "load" }); await tab("mine");
+      if (!(await page.$("#ptCard"))) { const b = await page.$('[data-mine="hold"]'); if (b) await b.click(); }
+    }
+    await page.waitForFunction(() => /연 변동성 \d+%/.test((document.getElementById("ptCard") || {}).textContent || ""), null, T);
+    try {
+      await page.click("#ptCard .fw-main");
+      await page.waitForFunction(() => document.querySelector("#shBody .pt-r") && document.getElementById("pt-ev"), null, T);
+      await page.click("#shBody [data-portedit='1']");
+      const qs = await page.$$("#ptForm [data-pt='n']");   // 두 종목 이상이어야 비중·위험 막대가 나온다
+      for (const q of qs.slice(0, 2)) await q.fill("1,000");
+      await page.click("#ptForm button[type='submit']");
+      await page.waitForFunction(() => !document.getElementById("ptForm") && /평가액/.test(document.getElementById("shBody").textContent), null, T);
+      if (/NaN|undefined|Infinity/.test(await page.evaluate(() => document.getElementById("shBody").textContent))) throw new Error("보유 점검에 계산되지 않은 값이 보인다");
+      await page.click("#shBody .pt-r[data-portopen]");
+      await page.waitForFunction(() => document.querySelector("#shBody .fi-back[data-port]"), null, T);
+      await page.click("#shBody .fi-back[data-port]");
+      await page.waitForFunction(() => document.getElementById("pt-ev"), null, T);
+    } finally {   // 실패해도 창을 닫는다(뒤 단계가 막히지 않게)
+      await page.evaluate(() => localStorage.removeItem("holdQty.v1"));
+      if (await page.evaluate(() => !document.getElementById("sheet").hidden)) {
+        await page.click("#shBack");
+        await page.waitForFunction(() => document.getElementById("sheet").hidden, null, T);
+      }
+    }
+  });
   await step("성과", async () => {
     await tab("perf");
     await page.waitForFunction(() => { const b = document.getElementById("perfBody"); return b && b.querySelector(".blk") && !/불러오는 중/.test(b.textContent); }, null, T);

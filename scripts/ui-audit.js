@@ -130,6 +130,10 @@ function auditIn(rootSel) {
   await tab("reco"); await audit("reco");
   await openSheet("#recoList [data-open]"); await audit("stock-detail", "#sheet"); await closeSheet();
   await tab("mine"); await audit("mine");
+  if (await page.$("#ptCard")) {   // 보유 점검(2026-12-23) — 수량 넣는 칸까지 펼친 화면
+    await openSheet("#ptCard"); await page.evaluate(() => { const b = document.querySelector("#shBody [data-portedit='1']"); if (b) b.click(); }); await page.waitForTimeout(300);
+    await audit("port-detail", "#sheet"); await closeSheet();
+  }
   await tab("perf"); await page.waitForTimeout(1200); await audit("perf");
   await browser.close(); srv.close();
   fs.writeFileSync(path.join(OUT, "ui-audit-" + tag + ".json"), JSON.stringify({ errs, report }, null, 1));
