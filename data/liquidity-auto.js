@@ -7,8 +7,8 @@ window.LIQUIDITY_AUTO = {
  "inputs": {
   "us10y": "5.03",
   "curve": "0.70",
-  "vix": "15.7",
-  "hyg20": "0.8",
+  "vix": "14.8",
+  "hyg20": "0.9",
   "dxy": "106.1",
   "usdkrw": "1336"
  },
@@ -19,7 +19,7 @@ window.LIQUIDITY_AUTO = {
   "midScore": -0.29,
   "drivers": [
    "10Y 추세 (−2)",
-   "VIX 15.7 (+1)",
+   "VIX 14.8 (+1)",
    "HY 신용(20d) (+1)",
    "달러 추세 (−1)"
   ]
@@ -42,97 +42,97 @@ window.LIQUIDITY_AUTO = {
   "meetings": [
    {
     "date": "2027-01-27",
-    "rate": 4.35,
-    "stepBp": 20.7,
-    "cumBp": 20.7,
+    "rate": 4.355,
+    "stepBp": 21.2,
+    "cumBp": 21.2,
     "outcomes": [
      {
       "n": 1,
-      "p": 83
+      "p": 85
      },
      {
       "n": 0,
-      "p": 17
+      "p": 15
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.549,
-    "stepBp": 19.9,
-    "cumBp": 40.6,
+    "rate": 4.543,
+    "stepBp": 18.8,
+    "cumBp": 40.1,
     "outcomes": [
      {
       "n": 2,
-      "p": 62
+      "p": 60
      },
      {
       "n": 1,
-      "p": 38
+      "p": 40
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.625,
-    "stepBp": 7.6,
-    "cumBp": 48.2,
+    "rate": 4.63,
+    "stepBp": 8.7,
+    "cumBp": 48.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 93
+      "p": 95
      },
      {
       "n": 1,
-      "p": 7
+      "p": 5
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.718,
-    "stepBp": 9.3,
-    "cumBp": 57.5,
+    "rate": 4.73,
+    "stepBp": 10,
+    "cumBp": 58.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 70
+      "p": 65
      },
      {
       "n": 3,
-      "p": 30
+      "p": 35
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.745,
-    "stepBp": 2.7,
-    "cumBp": 60.2,
+    "rate": 4.76,
+    "stepBp": 3,
+    "cumBp": 61.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 59
+      "p": 53
      },
      {
       "n": 3,
-      "p": 41
+      "p": 47
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.755,
-    "stepBp": 1,
-    "cumBp": 61.2,
+    "rate": 4.76,
+    "stepBp": 0,
+    "cumBp": 61.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 55
+      "p": 53
      },
      {
       "n": 3,
-      "p": 45
+      "p": 47
      }
     ]
    }
