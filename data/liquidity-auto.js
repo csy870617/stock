@@ -9,7 +9,7 @@ window.LIQUIDITY_AUTO = {
   "curve": "0.69",
   "vix": "15.7",
   "hyg20": "0.8",
-  "dxy": "106.1",
+  "dxy": "106.3",
   "usdkrw": "1336"
  },
  "us": {
@@ -37,22 +37,22 @@ window.LIQUIDITY_AUTO = {
   ]
  },
  "fed": {
-  "asOf": "2026-12-23",
-  "current": 4.143,
+  "asOf": "2026-12-24",
+  "current": 4.137,
   "meetings": [
    {
     "date": "2027-01-27",
     "rate": 4.355,
-    "stepBp": 21.2,
-    "cumBp": 21.2,
+    "stepBp": 21.8,
+    "cumBp": 21.8,
     "outcomes": [
      {
       "n": 1,
-      "p": 85
+      "p": 87
      },
      {
       "n": 0,
-      "p": 15
+      "p": 13
      }
     ]
    },
@@ -60,55 +60,55 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-03-17",
     "rate": 4.543,
     "stepBp": 18.8,
-    "cumBp": 40.1,
+    "cumBp": 40.6,
     "outcomes": [
      {
       "n": 2,
-      "p": 60
+      "p": 62
      },
      {
       "n": 1,
-      "p": 40
+      "p": 38
      }
     ]
    },
    {
     "date": "2027-04-28",
-    "rate": 4.63,
-    "stepBp": 8.7,
-    "cumBp": 48.7,
+    "rate": 4.62,
+    "stepBp": 7.7,
+    "cumBp": 48.3,
     "outcomes": [
      {
       "n": 2,
-      "p": 95
+      "p": 93
      },
      {
       "n": 1,
-      "p": 5
+      "p": 7
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.723,
-    "stepBp": 9.3,
-    "cumBp": 58,
+    "rate": 4.72,
+    "stepBp": 10,
+    "cumBp": 58.3,
     "outcomes": [
      {
       "n": 2,
-      "p": 68
+      "p": 67
      },
      {
       "n": 3,
-      "p": 32
+      "p": 33
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.75,
-    "stepBp": 2.7,
-    "cumBp": 60.7,
+    "rate": 4.745,
+    "stepBp": 2.5,
+    "cumBp": 60.8,
     "outcomes": [
      {
       "n": 2,
@@ -122,17 +122,17 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-09-15",
-    "rate": 4.76,
-    "stepBp": 1,
-    "cumBp": 61.7,
+    "rate": 4.745,
+    "stepBp": 0,
+    "cumBp": 60.8,
     "outcomes": [
      {
       "n": 2,
-      "p": 53
+      "p": 57
      },
      {
       "n": 3,
-      "p": 47
+      "p": 43
      }
     ]
    }
@@ -142,11 +142,11 @@ window.LIQUIDITY_AUTO = {
  "bok": {
   "asOf": "2026-12-23",
   "base": 3.25,
-  "call": 3.268,
+  "call": 3.277,
   "cd91": 3.42,
   "y1": 3.639,
   "y2": 3.557,
-  "y3": 3.466,
+  "y3": 3.456,
   "exp3m": {
    "rate": 3.24,
    "chg": -0.01,
