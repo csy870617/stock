@@ -1,55 +1,55 @@
 // 유동성 판단(온디맨드) — 시장지표 baseline(data/liquidity-auto.js, 매일 자동)을 거시 이벤트·내러티브로 보정/덮어쓰기.
 // 앱은 이 파일이 있으면 우선 표시하고 baseline 을 병기, 없으면 baseline 을 게이지로 쓴다.
 window.LIQUIDITY_DATA = {
- "asOf": "2026-12-23",
+ "asOf": "2026-12-24",
  "headline": "미국은 돈이 빠지는 국면에 신용 경고 2/4가 켜져 있고, 한국은 예탁금·신용융자가 3개월 새 크게 줄어 두 나라 모두 단기 유동성이 약하다.",
- "headlineUS": "흐름 점수 -0.3(최근 5년 하위 37%)으로 빠지는 중이고, 신용 스프레드·금융여건 3개월 악화로 신용 경고 2/4가 켜졌다. 연준 1월 추가 인상 기대가 87%로 단기 부담이 크다.",
- "headlineKR": "투자자예탁금 3개월 -11.2%, 신용융자 -22.2%로 개인 자금이 뚜렷이 줄었다. 외국인 60일 순매도가 46조원을 넘고 한은도 1년 안 인상 기대가 반영돼 있다.",
+ "headlineUS": "흐름 점수 -0.32(최근 5년 하위 33%)로 돈이 빠지는 중이다. 신용 스프레드·금융여건 3개월 악화로 신용 경고 2/4가 켜졌고, 1월 인상 기대가 85%다.",
+ "headlineKR": "예탁금(-12.3%)·신용융자(-21.4%)가 3개월 새 크게 줄었다. 과거 이 구간 다음 3개월 코스피 초과수익은 가장 약했다.",
  "us": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "신용 스프레드 1.56%p(3개월 +14bp)·금융여건지수 -0.438(3개월 +0.082)이 함께 악화해 신용 경고 2/4가 켜졌고, 과거 이 경우 3개월 안 S&P500 -10% 하락이 28%였다(baseline 단기 신중보다 낮춘 근거).",
-   "흐름 점수 -0.3으로 최근 5년 하위 37%에 있어 다음 12개월 기대는 중간 3분의 1 수준이다.",
-   "달러인덱스 106.43(3개월 +5.3%)이 빠짐 쪽이고, 연준 순유동성 5.89조 달러(3개월 +0.4%)는 보통이다.",
-   "실질 M2 2.4% 증가는 들어오는 쪽이라 중기는 baseline 부정보다 한 단계 높은 신중으로 본다."
+   "신용 스프레드 1.58%p(3개월 +16bp)와 금융여건지수 -0.438(3개월 +0.082)가 함께 나빠져 신용 경고 2/4가 켜졌다. 과거 이 조합에서 3개월 안 S&P500 -10% 하락 비율은 28%(그 밖 7%)였고, 이 근거로 baseline 신중보다 낮게 본다.",
+   "흐름 점수 -0.32는 최근 5년 하위 33%다. 과거 하위 3분의 1 다음 12개월 평균 초과수익은 +9.9%로 세 구간 중 가장 낮았다.",
+   "달러인덱스는 106.35(3개월 +5.2%)로 유동성을 빨아들이는 쪽이다. 연준 순유동성은 5.89조 달러(3개월 +0.4%)로 보합이다.",
+   "연방기금금리 선물은 1월 +25bp 85%, 4월까지 +50bp 95%를 반영해 긴축 경로가 이어진다."
   ]
  },
  "korea": {
   "shortTerm": "부정",
   "midTerm": "신중",
   "drivers": [
-   "투자자예탁금 87.2조원(3개월 -11.2%)이 줄어, 과거 예탁금 감소 구간은 다음 3개월 코스피 초과수익이 낮았다(baseline 단기 우호와 다른 근거).",
-   "신용융자 25.4조원(3개월 -22.2%)도 크게 줄어 개인 레버리지 자금이 빠지고 있다.",
-   "외국인 순매수 -50.2조원으로 빠짐 쪽이며, 60일 코스피 외국인 순매도가 46조4,927억원이다.",
-   "흐름 점수 -0.17(하위 42%)·회사채 스프레드 0.68%p(3개월 -2bp)는 보통이라 중기는 신중으로 둔다."
+   "투자자예탁금은 88.6조원으로 3개월 새 -12.3% 줄었다. 과거 하위 3분의 1 구간 다음 3개월 코스피 평균 초과수익은 -1.9%였다. 이 근거로 baseline 우호보다 낮게 본다.",
+   "신용융자도 25.5조원으로 3개월 새 -21.4% 줄어 개인 레버리지 자금이 빠졌다.",
+   "외국인 순매수는 -50.2조원이고, 코스피 60일 외국인 순매도는 46조원대다.",
+   "원/달러 1335원(3개월 -2%)과 회사채 스프레드 0.68%p(3개월 -2bp)는 보통 이상이다. 흐름 점수 -0.14는 5년 중 하위 42%로 중간권이다."
   ]
  },
- "nextCheck": "미국 PCE 결과와 1월 FOMC 인상 확률, 코스피 5,198·나스닥 24,504 지지 유지 여부, 예탁금·신용융자 추이를 확인한다.",
+ "nextCheck": "코스피 5,198 지지 여부와 예탁금 흐름, 1/8 고용보고서, 1/13 CPI, 1/26~27 FOMC를 본다.",
  "sources": [
-  "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-tuesday-12-22-2026/",
-  "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
-  "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
-  "https://www.etoday.co.kr/news/view/2664701"
+  "https://www.tokenpost.com/news/investing/81425",
+  "https://babypips.com/news/daily-financial-forex-market-recap-2026-12-23",
+  "https://swingfolio.com/daily/us/2026-12-23/afternoon",
+  "https://hcjournal.com/kospi-close-20261223/"
  ],
  "policyNews": {
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "us": {
    "stance": "매파",
-   "note": "연준은 12/9 FOMC에서 12-0 만장일치로 25bp 올려 4.00~4.25%로 정했고 2027년 두 차례 추가 인상을 시사했다. 윌리엄스 뉴욕연은 총재가 추가 인상을 촉구했고 월러·무살렘은 여러 번의 추가 인상을 선호한다.",
+   "note": "연준은 12/9 FOMC에서 만장일치로 25bp 올려 4.00~4.25%로 정했고, 점도표는 2027년 2회 이상 추가 인상을 시사했다. 윌리엄스 뉴욕연은 총재는 내년 추가 긴축이 적절하다고 했고, 해먹 클리블랜드 연은 총재는 인플레이션을 2%로 되돌려야 한다면서도 추가 인상을 미리 약속하는 데는 신중했다.",
    "sources": [
     "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
-    "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
-    "https://www.foxbusiness.com/economy/federal-reserve-interest-rate-decision-december-9-2026"
+    "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points",
+    "https://www.ey.com/en_us/insights/strategy/macroeconomics/fomc-meeting",
+    "https://www.bloomberg.com/news/articles/2026-12-15/fed-s-williams-says-more-tightening-needed-to-curb-inflation"
    ]
   },
   "korea": {
    "stance": "매파",
-   "note": "신현송 총재는 12/15 물가안정목표 점검 설명회에서 물가가 상당 기간 목표를 웃돌 것으로 보고 내년 물가 전망을 2.3%에서 2.4%로 올렸으며, 물가 안정 확신이 들 때까지 대응한다고 밝혔다. 기준금리는 11/26 올린 3.25%다.",
+   "note": "신현송 총재는 12/11 '주요국과 반드시 같은 속도로 금리를 올릴 필요는 없다'며 연속 인상으로 정책 재량을 확보했다고 밝혔다. 이는 긴축 속도 조절 시사로 해석됐다. 기준금리 3.25%에서 시장은 1년 안 인상 약 1.4회분을 반영하고 있다.",
    "sources": [
-    "https://www.segye.com/newsView/20261215511213",
-    "https://m.news.nate.com/view/20261216n01593",
-    "https://www.fnnews.com/news/202611261218165676"
+    "https://www.newspim.com/news/view/20261211000994",
+    "https://biz.newdaily.co.kr/site/data/html/2026/12/11/2026121150280.html"
    ]
   }
  }
