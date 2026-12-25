@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-25T00:38:14.260Z",
+  "at": "2026-12-25T14:42:24.638Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,20 +18,20 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-12-25T00:42:21.963Z",
+  "at": "2026-12-25T14:44:06.384Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 101,
   "fetched": 101,
-  "called": 77,
-  "lines": 67,
+  "called": 68,
+  "lines": 64,
   "usage": {
-   "calls": 77,
-   "input": 121009,
-   "output": 4595,
+   "calls": 68,
+   "input": 109797,
+   "output": 3951,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.014
+   "usd": 0.013
   }
  },
  "daily": {
@@ -44,7 +44,7 @@ window.AI_STATUS = {
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-25T00:42:21.840Z",
+   "at": "2026-12-25T14:44:06.255Z",
    "basis": {
     "kr": "2026-12-24",
     "us": "2026-12-24"
@@ -72,10 +72,10 @@ window.AI_STATUS = {
      }
     },
     "topPicks": {
-     "sig": "주식 수를 연 2.9% 줄이고 배당을 이어가는 주주환원에 증권사 예상 이#19fdm8u",
+     "sig": "주식 수를 연 2.9% 줄이고 배당을 이어가는 주주환원에 증권사 예상 이#1b9e9rt",
      "basis": {
       "kr": "2026-12-24",
-      "us": "2026-12-23"
+      "us": "2026-12-24"
      }
     }
    }
@@ -104,6 +104,8 @@ window.AI_STATUS = {
    "searches": 6,
    "usd": 1.516
   },
-  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes"
+  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes",
+  "checkedAt": "2026-12-25T14:44:06.254Z",
+  "skipped": "오늘(2026-12-24) 몫이 이미 최신 — AI 작성분 유지"
  }
 };

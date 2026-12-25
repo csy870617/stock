@@ -4,7 +4,7 @@
 window.CANDIDATES = {
  "asOf": "2026-12-25",
  "T": "2026-12-24",
- "screenAsOf": "2026-12-24",
+ "screenAsOf": "2026-12-25",
  "screenFresh": true,
  "beta": {
   "korea": 0.81,
@@ -316,7 +316,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.4% · FCF/시총 0.5% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.4% · FCF/시총 0.5% — 둘 중 하나가 문턱(6% · 7.5%) 이상이어야 한다",
        "fresh": false
       }
      ],
@@ -332,7 +332,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.8% · FCF/시총 5.8% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.8% · FCF/시총 5.8% — 둘 중 하나가 문턱(6% · 7.5%) 이상이어야 한다",
        "fresh": false
       }
      ],
@@ -348,7 +348,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.9% · FCF/시총 3.8% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.9% · FCF/시총 3.8% — 둘 중 하나가 문턱(6% · 7.5%) 이상이어야 한다",
        "fresh": false
       }
      ],
@@ -615,7 +615,7 @@ window.CANDIDATES = {
    ]
   },
   "us|core": {
-   "eligible": 59,
+   "eligible": 58,
    "defects": [
     {
      "ticker": "GOOGL",
@@ -644,6 +644,7 @@ window.CANDIDATES = {
      "note": "3분기 데이터센터 수요로 사상 최대 실적이지만 3년 평균 ROIC 자료가 없어 우량 정체성을 판정할 수 없고 시총 순위가 상위 120 경계다. 성장 주제에 더 맞다.",
      "asOf": "2026-11-15",
      "why": "매출 성장 10.3% · 주식 수 연 -2.1%",
+     "near": "정체성 조건 미달: 시총 순위 121위 — 상위 120 안이어야 한다",
      "url": "https://m.stock.naver.com/worldstock/stock/ETN/total"
     },
     {
@@ -712,11 +713,11 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/IBKR.O/total"
     },
     {
-     "ticker": "PLTR",
-     "name": "Palantir Technologies",
+     "ticker": "BRK.A",
+     "name": "Berkshire Hathaway Class A",
      "status": "검증 대기",
-     "why": "매출 성장 56.2% · 주식 수 연 4.7%",
-     "url": "https://m.stock.naver.com/worldstock/stock/PLTR.O/total"
+     "why": "매출 성장 -1%",
+     "url": "https://m.stock.naver.com/worldstock/stock/BRKa/total"
     }
    ]
   },
@@ -789,18 +790,18 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/AMD.O/total"
     },
     {
-     "ticker": "GEV",
-     "name": "GE Vernova",
-     "status": "검증 대기",
-     "why": "3년 매출 연평균 8.7% · FCF 마진 9.7% · 3년 평균 ROIC 18.2%",
-     "url": "https://m.stock.naver.com/worldstock/stock/GEV/total"
-    },
-    {
      "ticker": "ETN",
      "name": "Eaton",
      "status": "검증 대기",
      "why": "3년 매출 연평균 9.8% · FCF 마진 12.9%",
      "url": "https://m.stock.naver.com/worldstock/stock/ETN/total"
+    },
+    {
+     "ticker": "GEV",
+     "name": "GE Vernova",
+     "status": "검증 대기",
+     "why": "3년 매출 연평균 8.7% · FCF 마진 9.7% · 3년 평균 ROIC 18.2%",
+     "url": "https://m.stock.naver.com/worldstock/stock/GEV/total"
     },
     {
      "ticker": "DELL",
@@ -840,7 +841,7 @@ window.CANDIDATES = {
    ]
   },
   "us|value": {
-   "eligible": 80,
+   "eligible": 79,
    "defects": [
     {
      "ticker": "GM",
@@ -896,7 +897,7 @@ window.CANDIDATES = {
      "status": "검증 통과",
      "note": "1분기(FY27) 매출 30% 증가(추가 1주 제외 26%)·비GAAP EPS 66% 증가, 연간 매출·EPS 가이던스 상향. 하반기 성장 둔화 전망과 잉여현금흐름 감소·매출총이익률 하락이 리스크다.",
      "asOf": "2026-11-04",
-     "why": "EBIT/EV 4.3% · FCF/시총 4.7% · 매출 성장 5.4%",
+     "why": "EBIT/EV 4.2% · FCF/시총 4.6% · 매출 성장 5.4%",
      "url": "https://m.stock.naver.com/worldstock/stock/NTAP.O/total"
     },
     {
@@ -905,7 +906,7 @@ window.CANDIDATES = {
      "status": "보류",
      "note": "2분기 조정 EPS 5% 증가·연간 EPS 가이던스 유지. 동일점 매출 증가가 거의 멈춰 연간 동일점 매출 가이던스를 낮췄다 — 다음 분기 동일점 매출 회복 확인 필요.",
      "asOf": "2026-11-04",
-     "why": "EBIT/EV 3.5% · FCF/시총 8.7% · 매출 성장 0.4%",
+     "why": "EBIT/EV 3.5% · FCF/시총 8.6% · 매출 성장 0.4%",
      "url": "https://m.stock.naver.com/worldstock/stock/KR/total"
     },
     {
@@ -919,7 +920,7 @@ window.CANDIDATES = {
      "ticker": "ROST",
      "name": "Ross Stores",
      "status": "검증 대기",
-     "why": "EBIT/EV 4.6% · FCF/시총 3.5% · 매출 성장 7.7%",
+     "why": "EBIT/EV 4.6% · FCF/시총 3.6% · 매출 성장 7.7%",
      "url": "https://m.stock.naver.com/worldstock/stock/ROST.O/total"
     },
     {
@@ -933,14 +934,14 @@ window.CANDIDATES = {
      "ticker": "AZO",
      "name": "AutoZone",
      "status": "검증 대기",
-     "why": "EBIT/EV 6.5% · FCF/시총 3.8% · 매출 성장 2.4%",
+     "why": "EBIT/EV 6.3% · FCF/시총 3.7% · 매출 성장 2.4%",
      "url": "https://m.stock.naver.com/worldstock/stock/AZO/total"
     },
     {
      "ticker": "ADSK",
      "name": "Autodesk",
      "status": "검증 대기",
-     "why": "EBIT/EV 3.5% · FCF/시총 5.4% · 매출 성장 17.5%",
+     "why": "EBIT/EV 3.5% · FCF/시총 5.3% · 매출 성장 17.5%",
      "url": "https://m.stock.naver.com/worldstock/stock/ADSK.O/total"
     },
     {
@@ -951,13 +952,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/XYZ/total"
     },
     {
-     "ticker": "AIG",
-     "name": "American International",
-     "status": "검증 대기",
-     "why": "매출 성장 -1.7%",
-     "url": "https://m.stock.naver.com/worldstock/stock/AIG/total"
-    },
-    {
      "ticker": "BNY",
      "name": "Bank of New York Mellon",
      "status": "검증 대기",
@@ -965,23 +959,30 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/BNY/total"
     },
     {
+     "ticker": "AIG",
+     "name": "American International",
+     "status": "검증 대기",
+     "why": "매출 성장 -1.7%",
+     "url": "https://m.stock.naver.com/worldstock/stock/AIG/total"
+    },
+    {
      "ticker": "CVS",
      "name": "CVS Health",
      "status": "검증 대기",
-     "why": "EBIT/EV 3% · FCF/시총 7.7% · 매출 성장 7.8%",
+     "why": "EBIT/EV 3% · FCF/시총 7.6% · 매출 성장 7.8%",
      "url": "https://m.stock.naver.com/worldstock/stock/CVS/total"
     },
     {
      "ticker": "MET",
      "name": "MetLife",
      "status": "검증 대기",
-     "why": "EBIT/EV 19.1% · 매출 성장 8.5%",
+     "why": "EBIT/EV 18.8% · 매출 성장 8.5%",
      "url": "https://m.stock.naver.com/worldstock/stock/MET/total"
     }
    ]
   },
   "us|dividend": {
-   "eligible": 81,
+   "eligible": 82,
    "defects": [
     {
      "ticker": "KO",
@@ -1036,7 +1037,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 487위 — 상위 450 안이어야 한다",
+       "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 488위 — 상위 450 안이어야 한다",
        "fresh": false
       }
      ],
@@ -1119,13 +1120,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/VALE.K/total"
     },
     {
-     "ticker": "AIG",
-     "name": "American International",
-     "status": "검증 대기",
-     "why": "배당 비감소 9년 · 배당성향 31.5% · 배당 2.6%",
-     "url": "https://m.stock.naver.com/worldstock/stock/AIG/total"
-    },
-    {
      "ticker": "TM",
      "name": "TOYOTA MOTOR CORPORATION",
      "status": "검증 대기",
@@ -1133,18 +1127,25 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/TM/total"
     },
     {
+     "ticker": "AIG",
+     "name": "American International",
+     "status": "검증 대기",
+     "why": "배당 비감소 9년 · 배당성향 31.5% · 배당 2.6%",
+     "url": "https://m.stock.naver.com/worldstock/stock/AIG/total"
+    },
+    {
+     "ticker": "BNS",
+     "name": "The Bank of Nova Scotia",
+     "status": "검증 대기",
+     "why": "배당 비감소 0년 · 배당성향 20.1% · 배당 4%",
+     "url": "https://m.stock.naver.com/worldstock/stock/BNS/total"
+    },
+    {
      "ticker": "AEP",
      "name": "American Electric Power",
      "status": "검증 대기",
      "why": "배당 비감소 9년 · 배당성향 56.1% · 배당 3.1%",
      "url": "https://m.stock.naver.com/worldstock/stock/AEP.O/total"
-    },
-    {
-     "ticker": "WMB",
-     "name": "The Williams Companies",
-     "status": "검증 대기",
-     "why": "배당 비감소 9년 · 배당성향 93.3% · 배당 2.8%",
-     "url": "https://m.stock.naver.com/worldstock/stock/WMB/total"
     }
    ]
   }
