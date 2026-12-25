@@ -122,17 +122,17 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-09-15",
-    "rate": 4.76,
-    "stepBp": 0,
-    "cumBp": 61.7,
+    "rate": 4.77,
+    "stepBp": 1,
+    "cumBp": 62.7,
     "outcomes": [
      {
-      "n": 2,
-      "p": 53
+      "n": 3,
+      "p": 51
      },
      {
-      "n": 3,
-      "p": 47
+      "n": 2,
+      "p": 49
      }
     ]
    }
