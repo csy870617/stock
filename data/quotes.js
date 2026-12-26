@@ -5,7 +5,7 @@
 //   price·date 는 조회 시각의 현재가(장중이면 장중가), close·closeDate 는 마지막으로 끝난 정규장 종가(스냅샷 기록용)
 // indices: 성과 기준 지수(kospi ^KS11·sp500 ^GSPC·rsp RSP) — 같은 형식, snapshot.js 가 종목 종가와 짝지어 기록
 window.STOCK_QUOTES = {
- "generatedAt": "2026-12-25",
+ "generatedAt": "2026-12-26",
  "quotes": {
   "103590": {
    "price": 62400,
@@ -723,7 +723,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.4,
    "close": 5246.43,
    "closeDate": "2026-12-24",
-   "at": "2026-12-25T14:45:35Z"
+   "at": "2026-12-26T00:18:24Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -732,7 +732,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.7,
    "close": 7430.93,
    "closeDate": "2026-12-24",
-   "at": "2026-12-25T14:45:35Z"
+   "at": "2026-12-26T00:18:24Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -741,7 +741,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.8,
    "close": 217.85,
    "closeDate": "2026-12-24",
-   "at": "2026-12-25T14:45:35Z"
+   "at": "2026-12-26T00:18:24Z"
   }
  }
 };
