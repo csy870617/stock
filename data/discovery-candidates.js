@@ -2,8 +2,8 @@
 // groups["<country>|<theme>"] = {rule 하드 조건, weights 점수 가중, eligible 적격 수, incumbents 현 편성(점수 낮은 순·같은 잣대), candidates 상위 후보}
 // 수치 단위: 성장률·upside·마진·배당성향 %, ROE·ROA·opm %, debt 부채비율 %, per·pbr 배, divY %. 시세·재무는 생성 시점 네이버 값.
 window.DISCOVERY_CANDIDATES = {
- "asOf": "2026-12-25",
- "builtAt": "2026-12-25T14:42:09.885Z",
+ "asOf": "2026-12-27",
+ "builtAt": "2026-12-27T09:18:56.461Z",
  "source": "네이버 증권 시가총액 순위·재무(연간·분기)·컨센서스 — scripts/screen-discovery.js",
  "universe": {
   "korea": 400,
@@ -112,14 +112,7 @@ window.DISCOVERY_CANDIDATES = {
    "PBA Pembina Pipeline Corporation #450"
   ],
   "korea": [
-   "028300 HLB #119",
-   "145020 휴젤 #167",
-   "141080 리가켐바이오 #170",
-   "058610 에스피지 #173",
-   "214450 파마리서치 #174",
-   "001720 신영증권 #179",
-   "140410 메지온 #180",
-   "336260 두산퓨얼셀 #202"
+   "001720 신영증권 #179"
   ]
  },
  "personal": {
@@ -5529,10 +5522,10 @@ window.DISCOVERY_CANDIDATES = {
     "iss": 0.25
    },
    "eligible": 48,
-   "filtered": 18,
+   "filtered": 19,
    "gateThresholds": {
     "ebitevP70": 6,
-    "fcfpP70": 7.5
+    "fcfpP70": 7.4
    },
    "filterCuts": {
     "agTop": 28
@@ -5768,7 +5761,7 @@ window.DISCOVERY_CANDIDATES = {
      "tier": 3,
      "passesRule": false,
      "fails": [
-      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.9% · FCF/시총 3.8% — 둘 중 하나가 문턱(6% · 7.5%) 이상이어야 한다"
+      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.9% · FCF/시총 3.8% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다"
      ],
      "failKeys": [
       "gate"
@@ -5999,7 +5992,7 @@ window.DISCOVERY_CANDIDATES = {
      "tier": 3,
      "passesRule": false,
      "fails": [
-      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.4% · FCF/시총 0.5% — 둘 중 하나가 문턱(6% · 7.5%) 이상이어야 한다"
+      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.4% · FCF/시총 0.5% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다"
      ],
      "failKeys": [
       "gate"
@@ -6061,7 +6054,7 @@ window.DISCOVERY_CANDIDATES = {
      "tier": 2,
      "passesRule": false,
      "fails": [
-      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.8% · FCF/시총 5.8% — 둘 중 하나가 문턱(6% · 7.5%) 이상이어야 한다"
+      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.8% · FCF/시총 5.8% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다"
      ],
      "failKeys": [
       "gate"
@@ -7518,7 +7511,7 @@ window.DISCOVERY_CANDIDATES = {
       "fcfp": 4.3
      },
      "fails": [
-      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.4% · FCF/시총 4.3% — 둘 중 하나가 문턱(6% · 7.5%) 이상이어야 한다"
+      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.4% · FCF/시총 4.3% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다"
      ]
     },
     {
@@ -7975,7 +7968,7 @@ window.DISCOVERY_CANDIDATES = {
       "fcfp": 6.6
      },
      "fails": [
-      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 4.1% · FCF/시총 6.6% — 둘 중 하나가 문턱(6% · 7.5%) 이상이어야 한다"
+      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 4.1% · FCF/시총 6.6% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다"
      ]
     },
     {
@@ -8147,7 +8140,7 @@ window.DISCOVERY_CANDIDATES = {
       "fcfp": 4.2
      },
      "fails": [
-      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.6% · FCF/시총 4.2% — 둘 중 하나가 문턱(6% · 7.5%) 이상이어야 한다"
+      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.6% · FCF/시총 4.2% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다"
      ]
     },
     {
@@ -8204,7 +8197,7 @@ window.DISCOVERY_CANDIDATES = {
       "fcfp": 5.3
      },
      "fails": [
-      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.3% · FCF/시총 5.3% — 둘 중 하나가 문턱(6% · 7.5%) 이상이어야 한다"
+      "정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 5.3% · FCF/시총 5.3% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다"
      ]
     },
     {
@@ -12438,7 +12431,7 @@ window.DISCOVERY_CANDIDATES = {
      "debt": null,
      "per": 35.9,
      "cnsPer": null,
-     "pbr": 23.2,
+     "pbr": 23.3,
      "divY": 0.68,
      "payout": 26.6,
      "industry": "반도체 장비 및 테스트"
@@ -15340,7 +15333,7 @@ window.DISCOVERY_CANDIDATES = {
      "debt": null,
      "per": 35.9,
      "cnsPer": null,
-     "pbr": 23.2,
+     "pbr": 23.3,
      "divY": 0.68,
      "payout": 26.6,
      "industry": "반도체 장비 및 테스트"
@@ -20485,7 +20478,7 @@ window.DISCOVERY_CANDIDATES = {
      "upside": 19.1,
      "tp": 95.87,
      "tpDate": "2026-12-17",
-     "recomm": 3.4,
+     "recomm": 3.36,
      "revG": -5.5,
      "revE": null,
      "qRevYoY": -1.6,

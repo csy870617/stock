@@ -965,31 +965,29 @@
       },
       "267270": {
         "verdict": "형식",
-        "note": "5거래일 -14.9% 급락(시장 중앙값 -2.3%)의 원인은 규제·소송·증자 등 회사 고유 악재가 보도되지 않아 지켜본다. 11월 24일 대표이사가 자사주 630주를 장내 매수했고 3분기 영업이익은 합산 전년 대비 23.9% 늘었다.",
-        "asOf": "2026-11-25",
+        "note": "주제 기준 미달(저평가 정체성 — EBIT/EV 3.4%·FCF/시총 0.5%)은 합병 회계 왜곡이다 — 스크린 재무는 합병 전 존속법인 단독 2025 결산인데 시총은 2026-01 HD현대인프라코어 흡수합병 뒤 주식 수(결산 때의 약 2.7배)로 잰다. 3분기 매출·영업이익은 합병 전 합산 대비 +6.1%·+23.9%이고, 합병이 반영된 2026 결산이 들어가는 2027-03 스크린에서 다시 본다.",
+        "asOf": "2026-12-27",
         "flags": [
           "theme",
           "drop"
         ],
-        "by": "ai",
         "sources": [
           "https://www.huffingtonpost.kr/article/262329",
-          "https://www.anewsa.com/detail.php?number=3220458",
           "https://news.jkn.co.kr/post/1109522"
         ]
       },
       "001120": {
         "verdict": "형식",
-        "note": "시총 순위 247위 — 상위 200 미달은 4월 뒤 주가 하락(약 −34%)에서 생긴 경계 이탈이다. 3분기 영업이익 +120.8%, 1~3분기 누적이 이미 지난해 연간을 넘어 사업은 좋아졌다. EBIT/EV 가 문턱과 같아 다음 스크린에서 다시 본다.",
-        "asOf": "2026-11-15",
+        "note": "주제 기준 미달(시총 순위 257위 — 상위 200 안이어야 한다)은 주가 하락에서 생긴 경계 이탈이고 EBIT/EV 6.7%·FCF/시총 8.4%로 저평가 정체성은 통과한다. 3분기 영업이익 +120.8%로 1~3분기 누적이 지난해 연간을 넘었다. 12/22·12/24 증권사들이 4분기 자원 부문 부진과 2027년 소폭 감익을 전망해 이익 개선 조건 미달로 이어지는지 감시한다.",
+        "asOf": "2026-12-27",
         "flags": [
           "theme",
           "earn",
           "drop"
         ],
         "sources": [
-          "https://inews24.com/view/2022615",
-          "https://dealsite.co.kr/articles/172053"
+          "https://www.fnnews.com/news/202612220942228060",
+          "https://www.etoday.co.kr/news/view/2664904"
         ]
       },
       "000270": {
@@ -1021,18 +1019,16 @@
         "triedAt": "2026-10-30"
       },
       "018260": {
-        "verdict": "형식",
-        "note": "5거래일 급락 — 11/23 트럼프 대통령의 미국 기업 해외 데이터센터 과세 발언과 미 상원의 데이터센터 전력망 비용 부담법 통과로 AI 인프라 투자 부담 우려가 번져 LG CNS·NHN 과 함께 하루 15% 넘게 내린 업종 충격이다. 3분기 매출은 11% 넘게 늘었고 회사 가이던스 변화는 없다. 주제 기준 미달(EBIT/EV·FCF/시총)은 그대로 주가 몫의 형식이다.",
-        "asOf": "2026-11-23",
+        "verdict": "실질",
+        "note": "주제 기준 미달(저평가 정체성 — EBIT/EV 3.9%·FCF/시총 3.8%, 문턱 6%·7.4%)은 경계 이탈이 아니다 — 다시 들려면 주가가 35~49% 내려야 할 만큼 멀어졌다. 12월 AI 보안·국가 AI 컴퓨팅센터 기대로 한 달 새 약 52% 올라 AI 인프라 테마로 재평가됐고, 2026년 추정 영업이익이 전년보다 줄어 2026 결산이 들어가면 EBIT/EV 는 더 낮아진다. 사업 악화는 아니지만(3분기 매출 +11.2%) 저평가 주제의 정체성이 사라져 주제 이탈 결격으로 본다.",
+        "asOf": "2026-12-27",
+        "since": "2026-12-27",
         "flags": [
-          "earn",
-          "theme",
-          "drop"
+          "theme"
         ],
         "sources": [
-          "https://www.fnnews.com/news/202611231803580599",
-          "https://www.ajunews.com/view/20261123094714133",
-          "https://www.widedaily.com/news/articleView.html?idxno=304382"
+          "https://www.hankyung.com/article/2026120995996",
+          "https://view.asiae.co.kr/en/article/2026122316395385174"
         ]
       },
       "086790": {
@@ -1045,14 +1041,13 @@
       },
       "066570": {
         "verdict": "형식",
-        "note": "EBIT/EV 6.1%·FCF/시총 6.3%로 문턱(6.2%·6.5%)에 각각 0.1%p·0.2%p 못 미쳤다 — 주가 상승에 따른 경계 이탈이고 3분기 영업이익은 전년 대비 13.5% 늘어 실적은 유지됐다.",
-        "asOf": "2026-12-18",
+        "note": "주제 기준 미달(저평가 정체성 — EBIT/EV 5.8%·FCF/시총 5.8%, 문턱 6%·7.4%)은 EBIT/EV 가 문턱에 0.2%p 모자란 경계 이탈이다. 11/20~12/24 주가 약 +36%에서 생겼고, 3분기 영업이익 +13.5%·4분기 흑자 전환 전망·자사주 소각(결산 뒤 주식 수 −5.2%)으로 사업은 나빠지지 않았다.",
+        "asOf": "2026-12-27",
         "flags": [
           "theme"
         ],
-        "by": "ai",
         "sources": [
-          "https://www.lge.co.kr/story/newsroom/236203",
+          "https://news.bizwatch.co.kr/article/industry/2026/12/24/0028",
           "https://zdnet.co.kr/view/?no=20261009222654"
         ]
       }
@@ -1310,16 +1305,16 @@
         "asOf": "2026-11-25"
       },
       "META": {
-        "verdict": "형식",
-        "note": "10/26 약 350억 달러 증자(Class A 보통주 약 225억·의무전환 우선주 약 125억 달러 — 보통주 몫은 시총의 약 1.3%)를 했고, 비의결권 Class C 주식 1:1 배당이 2027-01-19 발효된 뒤 약 600억 달러 시장 매각(ATM)을 계획한다(주주 소송 진행). 광고 매출 +26%로 논거는 그대로다 — ATM 뒤 연간 주식 수가 5% 넘게 늘거나 소송으로 지배구조 결함이 확정되면 실질로 다시 본다.",
-        "asOf": "2026-12-13",
+        "verdict": "없음",
+        "note": "11/23 공시로 회사는 델라웨어 형평법원 주주 소송(공판 2027-04)이 끝날 때까지 Class C 주식 배당과 그 뒤 약 600억 달러 시장 매각을 하지 않기로 해 단기 희석 위험이 줄었다. 10/26 증자의 보통주 몫은 시총의 약 1.3%로 희석 문턱 아래이고, 3분기 매출 +26%로 논거는 그대로다. 소송 결과와 발행 재개를 감시한다.",
+        "asOf": "2026-12-27",
         "flags": [
           "earn",
           "drop"
         ],
         "sources": [
-          "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026068935/meta-20261102.htm",
-          "https://www.bloomberg.com/news/articles/2026-10-21/meta-boosts-bet-on-ai-with-new-spending-outlook-stock-offering"
+          "https://stockanalysis.com/news/meta-pauses-class-c-shares-lawsuit/",
+          "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026075541/meta-20261118.htm"
         ]
       },
       "VRT": {
@@ -1451,16 +1446,15 @@
       },
       "CI": {
         "verdict": "형식",
-        "note": "추세 붕괴는 11/16 CMS 부정 방지 규칙안(CRUSH — 메디케어 어드밴티지·메디케이드 관리의료 감독 강화)과 대형 보험사 분할 요구가 겹친 관리의료 업종 동반 매도(S&P 500 6거래일 연속 하락 속)다. 3분기 조정 EPS 가 예상을 웃돌아 11/5 연간 가이던스를 올린 뒤 바뀐 실적·가이던스가 없고 11/19 RBC 가 목표가를 올렸다. 규칙안 확정 범위와 PBM 규제 논의는 감시한다.",
-        "asOf": "2026-11-19",
+        "note": "추세 붕괴(단·중·장기 적극매도)가 11월부터 이어지지만 회사 고유 악재는 확인되지 않았다 — 12/11 8-K 에서 2026년 조정 EPS 가이던스 최소 30.60달러를 다시 확인했고, 12월 새 PBM 입법이나 CRUSH 규칙 확정은 없다(의견 마감 1/19). 관리의료 업종 동반 매도로 형식을 유지하되, 2/4 4분기 발표의 2027 가이던스가 이익 성장 목표를 낮추거나 CRUSH 최종안이 사업을 직접 겨냥하면 실질로 다시 본다.",
+        "asOf": "2026-12-27",
         "flags": [
           "trend",
           "earn"
         ],
         "sources": [
-          "https://uk.investing.com/news/stock-market-news/why-is-cigna-stock-sliding-today-93CH-4994166",
-          "https://www.fiercehealthcare.com/regulatory/cms-proposes-sweeping-medicare-integrity-rule-it-says-will-save-90b",
-          "https://www.marketbeat.com/instant-alerts/analyst-cigna-group-nyse-ci-stock-price-expected-to-rise-royal-bank-of-canada-analyst-says-2026-11-19/"
+          "https://www.sec.gov/Archives/edgar/data/0001739940/000114036126047735/ci-20261211.htm",
+          "https://ca.investing.com/news/stock-market-news/cigna-stock-hits-52week-low-at-25785-usd-93CH-5012616"
         ]
       }
     },
@@ -1501,16 +1495,14 @@
       },
       "MTB": {
         "verdict": "형식",
-        "note": "시총 순위가 상위 450 밖(452위)으로 밀렸다 — 기준선과 2계단 차이로 주가 변동에 따른 경계 이탈이다. 최근 분기 매출 -0.5%·순이익 -2.9%로 사업 악화 신호는 없고 11월 배당 20% 인상도 이어졌다.",
-        "asOf": "2026-12-02",
+        "note": "시총 순위 488위 — 상위 450 미달은 지역은행 업종 주가 하락(11/6 뒤 약 −13%, PNC 동반)에서 생긴 경계 이탈이다. 3분기 희석 EPS 5.04달러(전년 4.82달러)·순이자이익 +2%로 사업 악화는 없고 11월 분기 배당을 20% 올렸다. 단·중기 신호가 매도라 장기마저 매도로 바뀌면 추세 붕괴다.",
+        "asOf": "2026-12-27",
         "flags": [
           "theme"
         ],
-        "by": "ai",
         "sources": [
-          "https://www.investing.com/equities/m-t-bank-corp",
-          "https://kalkine.com/news/dividend/mt-bank-nysemtb-stock-20-dividend-increase-to-usd-180-ahead-of-the-december-1-ex-date",
-          "https://www.securities.io/m-and-t-bank-corporation-raises-quarterly-dividend-20-to-1-80/"
+          "https://stockanalysis.com/stocks/mtb/",
+          "https://www.foxbusiness.com/quote?stockTicker=MTB"
         ]
       },
       "LMT": {
