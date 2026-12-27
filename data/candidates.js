@@ -162,11 +162,6 @@ window.CANDIDATES = {
        "k": "theme",
        "msg": "주제 기준 미달 — 정체성 조건 미달: 시총 순위 172위 — 상위 150 안이어야 한다",
        "fresh": false
-      },
-      {
-       "k": "drop",
-       "msg": "5거래일 -8.5%(시장 중앙값 3.7%) 급락 — 원인 확인",
-       "fresh": false
       }
      ],
      "note": "시총 순위 경계 이탈(형식)은 그대로다. 12월 셋째 주 급락은 반도체 업종 ETF 1주 −4%(다른 업종 대부분 상승)와 같은 방향의 업종 약세이고, 회사 고유 악재 공시·보도는 확인되지 않았다 — 3분기 매출 +11%·영업이익 +25%로 사업은 이어졌다.",
@@ -219,7 +214,6 @@ window.CANDIDATES = {
      "note": "성장 정체성·현금흐름은 충족하나 삼성그룹 상한(5) 초과로 편입 불가 — 삼성 계열 편성이 줄면 첫 후보. 편입 전 엔진 신호 3종 확인 필요. (HD현대중공업 추세 붕괴 대체 1순위)",
      "asOf": "2026-10-26",
      "why": "3년 매출 연평균 21.5% · FCF 마진 12.6% · 3년 평균 ROIC 6.1%",
-     "cap": "삼성그룹 상한",
      "url": "https://m.stock.naver.com/domestic/stock/010140/total"
     },
     {
@@ -285,23 +279,6 @@ window.CANDIDATES = {
    "eligible": 48,
    "defects": [
     {
-     "ticker": "018260",
-     "name": "삼성에스디에스",
-     "state": "결격",
-     "flags": [
-      {
-       "k": "theme",
-       "msg": "주제 기준 미달 — 정체성 조건 미달(EBIT/EV·FCF 수익률 상위 30%): EBIT/EV 3.9% · FCF/시총 3.8% — 둘 중 하나가 문턱(6% · 7.4%) 이상이어야 한다",
-       "fresh": false
-      }
-     ],
-     "note": "주제 기준 미달(저평가 정체성 — EBIT/EV 3.9%·FCF/시총 3.8%, 문턱 6%·7.4%)은 경계 이탈이 아니다 — 다시 들려면 주가가 35~49% 내려야 할 만큼 멀어졌다. 12월 AI 보안·국가 AI 컴퓨팅센터 기대로 한 달 새 약 52% 올라 AI 인프라 테마로 재평가됐고, 2026년 추정 영업이익이 전년보다 줄어 2026 결산이 들어가면 EBIT/EV 는 더 낮아진다. 사업 악화는 아니지만(3분기 매출 +11.2%) 저평가 주제의 정체성이 사라져 주제 이탈 결격으로 본다.",
-     "judged": "2026-12-27",
-     "verdict": "실질",
-     "since": "2026-12-27",
-     "age": 0
-    },
-    {
      "ticker": "000270",
      "name": "기아",
      "state": "감시",
@@ -359,6 +336,24 @@ window.CANDIDATES = {
    ],
    "list": [
     {
+     "ticker": "181710",
+     "name": "NHN",
+     "status": "보류",
+     "note": "3분기 매출 +21.2%·영업이익 +112.6%로 강하지만 정체성 근거인 FCF/시총이 2027년 말까지의 대규모 AI 데이터센터 투자로 깨질 수 있다. 3년 평균 ROIC 가 낮다.",
+     "asOf": "2026-12-27",
+     "why": "EBIT/EV 4.8% · FCF/시총 12.6% · 매출 성장 2.4%",
+     "url": "https://m.stock.naver.com/domestic/stock/181710/total"
+    },
+    {
+     "ticker": "004170",
+     "name": "신세계",
+     "status": "보류",
+     "note": "3분기 영업이익 +64.7%로 3분기 최대지만 11월 증권사 목표가가 일제히 내려갔고 12/8에도 추가 하향이 나왔다. 12월 백화점 매출 감소와 외국인 매출 증가율 둔화 — 4분기 감익이 아닌지 확인 뒤 재검토. EBIT/EV 는 문턱 경계, FCF/시총은 넉넉하다.",
+     "asOf": "2026-12-27",
+     "why": "EBIT/EV 6% · FCF/시총 18.4% · 매출 성장 5.5%",
+     "url": "https://m.stock.naver.com/domestic/stock/004170/total"
+    },
+    {
      "ticker": "002790",
      "name": "아모레퍼시픽홀딩스",
      "status": "보류",
@@ -378,22 +373,22 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/domestic/stock/007070/total"
     },
     {
-     "ticker": "000990",
-     "name": "DB하이텍",
-     "status": "보류",
-     "note": "3분기 매출 +14%·영업이익 +7%로 개선 중이지만 3년 매출 연평균 −5.8%에 이익 변동이 커 이익 안정성을 보는 저평가 점수와 맞지 않는 경기순환 파운드리다. 3분기 순이익 −75.2%(자회사·외환·투자 손실).",
-     "asOf": "2026-12-05",
-     "why": "EBIT/EV 7.6% · FCF/시총 6.5% · 매출 성장 23.5%",
-     "url": "https://m.stock.naver.com/domestic/stock/000990/total"
-    },
-    {
      "ticker": "014680",
      "name": "한솔케미칼",
      "status": "보류",
-     "note": "FCF/시총이 저평가 문턱에 못 미치고 최근 분기 영업이익이 −0.6%로 정체다. 2분기엔 반도체 소재 수익성 하락·QD 소재 판매 감소로 컨센서스를 밑돌았다.",
-     "asOf": "2026-12-05",
+     "note": "EBIT/EV 로 정체성은 통과하지만 FCF/시총은 문턱 미달이고 최근 분기 영업이익 −0.6%로 정체다. 3분기 실적 기사와 그 뒤 목표가 리포트를 찾지 못했다.",
+     "asOf": "2026-12-27",
      "why": "EBIT/EV 6.9% · FCF/시총 5.9% · 매출 성장 13.9%",
      "url": "https://m.stock.naver.com/domestic/stock/014680/total"
+    },
+    {
+     "ticker": "082740",
+     "name": "한화엔진",
+     "status": "보류",
+     "note": "저평가 정체성은 FCF/시총으로만 통과하고(조선 기자재 선수금 효과 가능) 무배당·이익 변동이 커 이익 안정성 점수와 맞지 않는다. 3분기 컨센서스 하회 뒤 목표가 30% 넘게 하향.",
+     "asOf": "2026-12-27",
+     "why": "EBIT/EV 5.1% · FCF/시총 12% · 매출 성장 14%",
+     "url": "https://m.stock.naver.com/domestic/stock/082740/total"
     },
     {
      "ticker": "033780",
@@ -401,13 +396,6 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "EBIT/EV 7.3% · FCF/시총 -0.3% · 매출 성장 11.4%",
      "url": "https://m.stock.naver.com/domestic/stock/033780/total"
-    },
-    {
-     "ticker": "181710",
-     "name": "NHN",
-     "status": "검증 대기",
-     "why": "EBIT/EV 4.8% · FCF/시총 12.6% · 매출 성장 2.4%",
-     "url": "https://m.stock.naver.com/domestic/stock/181710/total"
     },
     {
      "ticker": "021240",
@@ -424,13 +412,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/domestic/stock/012750/total"
     },
     {
-     "ticker": "006260",
-     "name": "LS",
-     "status": "검증 대기",
-     "why": "EBIT/EV 6.1% · FCF/시총 -12.7% · 매출 성장 15.7%",
-     "url": "https://m.stock.naver.com/domestic/stock/006260/total"
-    },
-    {
      "ticker": "024110",
      "name": "기업은행",
      "status": "검증 대기",
@@ -443,15 +424,16 @@ window.CANDIDATES = {
      "name": "삼성중공업",
      "status": "검증 대기",
      "why": "EBIT/EV 5.3% · FCF/시총 9.6% · 매출 성장 7.5%",
-     "cap": "삼성그룹 상한",
      "url": "https://m.stock.naver.com/domestic/stock/010140/total"
     },
     {
-     "ticker": "082740",
-     "name": "한화엔진",
+     "ticker": "001720",
+     "name": "신영증권",
      "status": "검증 대기",
-     "why": "EBIT/EV 5.1% · FCF/시총 12% · 매출 성장 14%",
-     "url": "https://m.stock.naver.com/domestic/stock/082740/total"
+     "why": "매출 성장 28.6%",
+     "nofx": 1,
+     "cap": "금융 상한",
+     "url": "https://m.stock.naver.com/domestic/stock/001720/total"
     }
    ]
   },
@@ -1193,12 +1175,6 @@ window.CANDIDATES = {
     "gate": "12nl81n"
    }
   },
-  "korea|value|018260": {
-   "scheme": "keys",
-   "theme": {
-    "gate": "-"
-   }
-  },
   "us|value|GM": {
    "scheme": "keys",
    "theme": {
@@ -1258,9 +1234,9 @@ window.CANDIDATES = {
  },
  "summary": {
   "review": 0,
-  "defect": 1,
+  "defect": 0,
   "watch": 24,
-  "untried": 1,
+  "untried": 0,
   "dup": 0,
   "long": 0
  }
