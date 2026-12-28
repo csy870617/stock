@@ -5,371 +5,378 @@
 //   price·date 는 조회 시각의 현재가(장중이면 장중가), close·closeDate 는 마지막으로 끝난 정규장 종가(스냅샷 기록용)
 // indices: 성과 기준 지수(kospi ^KS11·sp500 ^GSPC·rsp RSP) — 같은 형식, snapshot.js 가 종목 종가와 짝지어 기록
 window.STOCK_QUOTES = {
- "generatedAt": "2026-12-27",
+ "generatedAt": "2026-12-28",
  "quotes": {
   "103590": {
-   "price": 62400,
-   "date": "2026-12-24",
-   "changePct": 0,
-   "close": 62400,
-   "closeDate": "2026-12-24"
+   "price": 62100,
+   "date": "2026-12-28",
+   "changePct": -0.5,
+   "close": 62100,
+   "closeDate": "2026-12-28"
   },
   "105560": {
    "price": 143500,
-   "date": "2026-12-24",
-   "changePct": 0.6,
+   "date": "2026-12-28",
+   "changePct": 0,
    "close": 143500,
-   "closeDate": "2026-12-24"
+   "closeDate": "2026-12-28"
   },
   "139130": {
-   "price": 16320,
-   "date": "2026-12-24",
-   "changePct": 1.4,
-   "close": 16320,
-   "closeDate": "2026-12-24"
+   "price": 16070,
+   "date": "2026-12-28",
+   "changePct": -1.5,
+   "close": 16070,
+   "closeDate": "2026-12-28"
   },
   "175330": {
-   "price": 24200,
-   "date": "2026-12-24",
-   "changePct": 1,
-   "close": 24200,
-   "closeDate": "2026-12-24"
+   "price": 23750,
+   "date": "2026-12-28",
+   "changePct": -1.9,
+   "close": 23750,
+   "closeDate": "2026-12-28"
   },
   "192820": {
-   "price": 344000,
-   "date": "2026-12-24",
-   "changePct": -2.1,
-   "close": 344000,
-   "closeDate": "2026-12-24"
+   "price": 335500,
+   "date": "2026-12-28",
+   "changePct": -2.5,
+   "close": 335500,
+   "closeDate": "2026-12-28"
   },
   "207940": {
-   "price": 1426000,
-   "date": "2026-12-24",
-   "changePct": -1,
-   "close": 1426000,
-   "closeDate": "2026-12-24"
+   "price": 1464000,
+   "date": "2026-12-28",
+   "changePct": 2.7,
+   "close": 1464000,
+   "closeDate": "2026-12-28"
   },
   "232140": {
-   "price": 16540,
-   "date": "2026-12-24",
-   "changePct": 2,
-   "close": 16540,
-   "closeDate": "2026-12-24"
+   "price": 16420,
+   "date": "2026-12-28",
+   "changePct": -0.7,
+   "close": 16420,
+   "closeDate": "2026-12-28"
   },
   "241560": {
-   "price": 48600,
-   "date": "2026-12-24",
-   "changePct": 0.4,
-   "close": 48600,
-   "closeDate": "2026-12-24"
+   "price": 48300,
+   "date": "2026-12-28",
+   "changePct": -0.6,
+   "close": 48300,
+   "closeDate": "2026-12-28"
   },
   "267250": {
-   "price": 155500,
-   "date": "2026-12-24",
-   "changePct": 1.7,
-   "close": 155500,
-   "closeDate": "2026-12-24"
+   "price": 152300,
+   "date": "2026-12-28",
+   "changePct": -2.1,
+   "close": 152300,
+   "closeDate": "2026-12-28"
   },
   "267260": {
-   "price": 552000,
-   "date": "2026-12-24",
-   "changePct": 0.4,
-   "close": 552000,
-   "closeDate": "2026-12-24"
+   "price": 541000,
+   "date": "2026-12-28",
+   "changePct": -2,
+   "close": 541000,
+   "closeDate": "2026-12-28"
   },
   "267270": {
-   "price": 88700,
-   "date": "2026-12-24",
-   "changePct": -0.6,
-   "close": 88700,
-   "closeDate": "2026-12-24"
+   "price": 84900,
+   "date": "2026-12-28",
+   "changePct": -4.3,
+   "close": 84900,
+   "closeDate": "2026-12-28"
   },
   "271560": {
-   "price": 116300,
-   "date": "2026-12-24",
-   "changePct": -1,
-   "close": 116300,
-   "closeDate": "2026-12-24"
+   "price": 117600,
+   "date": "2026-12-28",
+   "changePct": 1.1,
+   "close": 117600,
+   "closeDate": "2026-12-28"
   },
   "298040": {
-   "price": 2196000,
-   "date": "2026-12-24",
-   "changePct": -0.6,
-   "close": 2196000,
-   "closeDate": "2026-12-24"
+   "price": 2167000,
+   "date": "2026-12-28",
+   "changePct": -1.3,
+   "close": 2167000,
+   "closeDate": "2026-12-28"
   },
   "316140": {
    "price": 30200,
-   "date": "2026-12-24",
-   "changePct": 0.5,
+   "date": "2026-12-28",
+   "changePct": 0,
    "close": 30200,
-   "closeDate": "2026-12-24"
+   "closeDate": "2026-12-28"
   },
   "323410": {
-   "price": 21800,
-   "date": "2026-12-24",
-   "changePct": -0.2,
-   "close": 21800,
-   "closeDate": "2026-12-24"
+   "price": 21700,
+   "date": "2026-12-28",
+   "changePct": -0.5,
+   "close": 21700,
+   "closeDate": "2026-12-28"
   },
   "356860": {
-   "price": 44800,
-   "date": "2026-12-24",
-   "changePct": 1.8,
-   "close": 44800,
-   "closeDate": "2026-12-24"
+   "price": 42600,
+   "date": "2026-12-28",
+   "changePct": -4.9,
+   "close": 42600,
+   "closeDate": "2026-12-28"
   },
   "361610": {
-   "price": 10790,
-   "date": "2026-12-24",
-   "changePct": -1.4,
-   "close": 10790,
-   "closeDate": "2026-12-24"
+   "price": 10720,
+   "date": "2026-12-28",
+   "changePct": -0.6,
+   "close": 10720,
+   "closeDate": "2026-12-28"
   },
   "402340": {
-   "price": 714000,
-   "date": "2026-12-24",
-   "changePct": 2.9,
-   "close": 714000,
-   "closeDate": "2026-12-24"
+   "price": 690000,
+   "date": "2026-12-28",
+   "changePct": -3.4,
+   "close": 690000,
+   "closeDate": "2026-12-28"
   },
   "005930": {
-   "price": 183700,
-   "date": "2026-12-24",
-   "changePct": 1.6,
-   "close": 183700,
-   "closeDate": "2026-12-24"
+   "price": 178700,
+   "date": "2026-12-28",
+   "changePct": -2.7,
+   "close": 178700,
+   "closeDate": "2026-12-28"
   },
   "055550": {
-   "price": 86000,
-   "date": "2026-12-24",
-   "changePct": 0.4,
-   "close": 86000,
-   "closeDate": "2026-12-24"
+   "price": 86100,
+   "date": "2026-12-28",
+   "changePct": 0.1,
+   "close": 86100,
+   "closeDate": "2026-12-28"
   },
   "000810": {
-   "price": 598000,
-   "date": "2026-12-24",
-   "changePct": -0.2,
-   "close": 598000,
-   "closeDate": "2026-12-24"
+   "price": 603000,
+   "date": "2026-12-28",
+   "changePct": 0.8,
+   "close": 603000,
+   "closeDate": "2026-12-28"
   },
   "012450": {
-   "price": 737000,
-   "date": "2026-12-24",
-   "changePct": -0.7,
-   "close": 737000,
-   "closeDate": "2026-12-24"
+   "price": 735000,
+   "date": "2026-12-28",
+   "changePct": -0.3,
+   "close": 735000,
+   "closeDate": "2026-12-28"
   },
   "009540": {
-   "price": 271500,
-   "date": "2026-12-24",
-   "changePct": -0.7,
-   "close": 271500,
-   "closeDate": "2026-12-24"
+   "price": 267000,
+   "date": "2026-12-28",
+   "changePct": -1.7,
+   "close": 267000,
+   "closeDate": "2026-12-28"
   },
   "068270": {
-   "price": 212000,
-   "date": "2026-12-24",
-   "changePct": -1.9,
-   "close": 212000,
-   "closeDate": "2026-12-24"
+   "price": 222000,
+   "date": "2026-12-28",
+   "changePct": 4.7,
+   "close": 222000,
+   "closeDate": "2026-12-28"
   },
   "000270": {
-   "price": 111500,
-   "date": "2026-12-24",
-   "changePct": 1.5,
-   "close": 111500,
-   "closeDate": "2026-12-24"
+   "price": 108900,
+   "date": "2026-12-28",
+   "changePct": -2.3,
+   "close": 108900,
+   "closeDate": "2026-12-28"
   },
   "032640": {
-   "price": 15060,
-   "date": "2026-12-24",
-   "changePct": 0.5,
-   "close": 15060,
-   "closeDate": "2026-12-24"
+   "price": 15050,
+   "date": "2026-12-28",
+   "changePct": -0.1,
+   "close": 15050,
+   "closeDate": "2026-12-28"
   },
   "029780": {
-   "price": 44450,
-   "date": "2026-12-24",
-   "changePct": -0.9,
-   "close": 44450,
-   "closeDate": "2026-12-24"
+   "price": 44400,
+   "date": "2026-12-28",
+   "changePct": -0.1,
+   "close": 44400,
+   "closeDate": "2026-12-28"
   },
   "035900": {
-   "price": 46950,
-   "date": "2026-12-24",
-   "changePct": -0.3,
-   "close": 46950,
-   "closeDate": "2026-12-24"
+   "price": 48350,
+   "date": "2026-12-28",
+   "changePct": 3,
+   "close": 48350,
+   "closeDate": "2026-12-28"
   },
   "036570": {
-   "price": 183300,
-   "date": "2026-12-24",
-   "changePct": -0.8,
-   "close": 183300,
-   "closeDate": "2026-12-24"
+   "price": 184300,
+   "date": "2026-12-28",
+   "changePct": 0.5,
+   "close": 184300,
+   "closeDate": "2026-12-28"
   },
   "035720": {
-   "price": 30900,
-   "date": "2026-12-24",
-   "changePct": 0.7,
-   "close": 30900,
-   "closeDate": "2026-12-24"
+   "price": 30750,
+   "date": "2026-12-28",
+   "changePct": -0.5,
+   "close": 30750,
+   "closeDate": "2026-12-28"
   },
   "001040": {
-   "price": 124400,
-   "date": "2026-12-24",
-   "changePct": -0.1,
-   "close": 124400,
-   "closeDate": "2026-12-24"
+   "price": 123100,
+   "date": "2026-12-28",
+   "changePct": -1,
+   "close": 123100,
+   "closeDate": "2026-12-28"
   },
   "012750": {
-   "price": 99500,
-   "date": "2026-12-24",
-   "changePct": 0.2,
-   "close": 99500,
-   "closeDate": "2026-12-24"
+   "price": 98000,
+   "date": "2026-12-28",
+   "changePct": -1.5,
+   "close": 98000,
+   "closeDate": "2026-12-28"
   },
   "000660": {
-   "price": 1178000,
-   "date": "2026-12-24",
-   "changePct": 0.1,
-   "close": 1178000,
-   "closeDate": "2026-12-24"
+   "price": 1134000,
+   "date": "2026-12-28",
+   "changePct": -3.7,
+   "close": 1134000,
+   "closeDate": "2026-12-28"
   },
   "086790": {
-   "price": 113600,
-   "date": "2026-12-24",
-   "changePct": 0.7,
-   "close": 113600,
-   "closeDate": "2026-12-24"
+   "price": 113000,
+   "date": "2026-12-28",
+   "changePct": -0.5,
+   "close": 113000,
+   "closeDate": "2026-12-28"
   },
   "001120": {
-   "price": 34000,
-   "date": "2026-12-24",
-   "changePct": 0,
-   "close": 34000,
-   "closeDate": "2026-12-24"
+   "price": 33850,
+   "date": "2026-12-28",
+   "changePct": -0.4,
+   "close": 33850,
+   "closeDate": "2026-12-28"
   },
   "005830": {
-   "price": 175000,
-   "date": "2026-12-24",
-   "changePct": -0.8,
-   "close": 175000,
-   "closeDate": "2026-12-24"
+   "price": 178300,
+   "date": "2026-12-28",
+   "changePct": 1.9,
+   "close": 178300,
+   "closeDate": "2026-12-28"
   },
   "066570": {
-   "price": 177800,
-   "date": "2026-12-24",
-   "changePct": 5.5,
-   "close": 177800,
-   "closeDate": "2026-12-24"
+   "price": 170000,
+   "date": "2026-12-28",
+   "changePct": -4.4,
+   "close": 170000,
+   "closeDate": "2026-12-28"
   },
   "086280": {
-   "price": 235000,
-   "date": "2026-12-24",
-   "changePct": 1.5,
-   "close": 235000,
-   "closeDate": "2026-12-24"
+   "price": 223500,
+   "date": "2026-12-28",
+   "changePct": -4.9,
+   "close": 223500,
+   "closeDate": "2026-12-28"
   },
   "005850": {
-   "price": 52700,
-   "date": "2026-12-24",
-   "changePct": 0.8,
-   "close": 52700,
-   "closeDate": "2026-12-24"
+   "price": 51500,
+   "date": "2026-12-28",
+   "changePct": -2.3,
+   "close": 51500,
+   "closeDate": "2026-12-28"
   },
   "005490": {
-   "price": 278000,
-   "date": "2026-12-24",
+   "price": 277000,
+   "date": "2026-12-28",
    "changePct": -0.4,
-   "close": 278000,
-   "closeDate": "2026-12-24"
+   "close": 277000,
+   "closeDate": "2026-12-28"
   },
   "035420": {
-   "price": 158500,
-   "date": "2026-12-24",
-   "changePct": 1.1,
-   "close": 158500,
-   "closeDate": "2026-12-24"
+   "price": 154600,
+   "date": "2026-12-28",
+   "changePct": -2.5,
+   "close": 154600,
+   "closeDate": "2026-12-28"
   },
   "010120": {
-   "price": 156100,
-   "date": "2026-12-24",
-   "changePct": 0.3,
-   "close": 156100,
-   "closeDate": "2026-12-24"
+   "price": 153200,
+   "date": "2026-12-28",
+   "changePct": -1.9,
+   "close": 153200,
+   "closeDate": "2026-12-28"
   },
   "030200": {
-   "price": 47650,
-   "date": "2026-12-24",
-   "changePct": 0.7,
-   "close": 47650,
-   "closeDate": "2026-12-24"
+   "price": 47450,
+   "date": "2026-12-28",
+   "changePct": -0.4,
+   "close": 47450,
+   "closeDate": "2026-12-28"
   },
   "012330": {
-   "price": 460500,
-   "date": "2026-12-24",
-   "changePct": 3.6,
-   "close": 460500,
-   "closeDate": "2026-12-24"
+   "price": 450500,
+   "date": "2026-12-28",
+   "changePct": -2.2,
+   "close": 450500,
+   "closeDate": "2026-12-28"
   },
   "047050": {
    "price": 53300,
-   "date": "2026-12-24",
-   "changePct": -2.6,
+   "date": "2026-12-28",
+   "changePct": 0,
    "close": 53300,
-   "closeDate": "2026-12-24"
+   "closeDate": "2026-12-28"
   },
   "042700": {
-   "price": 165100,
-   "date": "2026-12-24",
-   "changePct": -1.8,
-   "close": 165100,
-   "closeDate": "2026-12-24"
+   "price": 158300,
+   "date": "2026-12-28",
+   "changePct": -4.1,
+   "close": 158300,
+   "closeDate": "2026-12-28"
   },
   "064400": {
-   "price": 104800,
-   "date": "2026-12-24",
-   "changePct": 7,
-   "close": 104800,
-   "closeDate": "2026-12-24"
+   "price": 106100,
+   "date": "2026-12-28",
+   "changePct": 1.2,
+   "close": 106100,
+   "closeDate": "2026-12-28"
   },
   "095340": {
-   "price": 109800,
-   "date": "2026-12-24",
-   "changePct": -0.7,
-   "close": 109800,
-   "closeDate": "2026-12-24"
+   "price": 106900,
+   "date": "2026-12-28",
+   "changePct": -2.6,
+   "close": 106900,
+   "closeDate": "2026-12-28"
   },
   "009450": {
-   "price": 66100,
-   "date": "2026-12-24",
-   "changePct": -0.2,
-   "close": 66100,
-   "closeDate": "2026-12-24"
+   "price": 65900,
+   "date": "2026-12-28",
+   "changePct": -0.3,
+   "close": 65900,
+   "closeDate": "2026-12-28"
   },
   "096770": {
-   "price": 92300,
-   "date": "2026-12-24",
-   "changePct": -1.5,
-   "close": 92300,
-   "closeDate": "2026-12-24"
+   "price": 91900,
+   "date": "2026-12-28",
+   "changePct": -0.4,
+   "close": 91900,
+   "closeDate": "2026-12-28"
   },
   "016360": {
-   "price": 81700,
-   "date": "2026-12-24",
-   "changePct": 1.4,
-   "close": 81700,
-   "closeDate": "2026-12-24"
+   "price": 80000,
+   "date": "2026-12-28",
+   "changePct": -2.1,
+   "close": 80000,
+   "closeDate": "2026-12-28"
   },
   "000990": {
-   "price": 76100,
-   "date": "2026-12-24",
-   "changePct": 0.3,
-   "close": 76100,
-   "closeDate": "2026-12-24"
+   "price": 73400,
+   "date": "2026-12-28",
+   "changePct": -3.5,
+   "close": 73400,
+   "closeDate": "2026-12-28"
+  },
+  "000640": {
+   "price": 114500,
+   "date": "2026-12-28",
+   "changePct": 1.1,
+   "close": 114500,
+   "closeDate": "2026-12-28"
   },
   "MSFT": {
    "price": 466.63,
@@ -718,12 +725,12 @@ window.STOCK_QUOTES = {
  "indices": {
   "kospi": {
    "symbol": "^KS11",
-   "price": 5246.43,
-   "date": "2026-12-24",
-   "changePct": 0.4,
-   "close": 5246.43,
-   "closeDate": "2026-12-24",
-   "at": "2026-12-27T09:32:16Z"
+   "price": 5139.09,
+   "date": "2026-12-28",
+   "changePct": -2,
+   "close": 5139.09,
+   "closeDate": "2026-12-28",
+   "at": "2026-12-28T09:22:23Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -732,7 +739,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.7,
    "close": 7430.93,
    "closeDate": "2026-12-24",
-   "at": "2026-12-27T09:32:16Z"
+   "at": "2026-12-28T09:22:23Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -741,7 +748,7 @@ window.STOCK_QUOTES = {
    "changePct": 0.8,
    "close": 217.85,
    "closeDate": "2026-12-24",
-   "at": "2026-12-27T09:32:16Z"
+   "at": "2026-12-28T09:22:23Z"
   }
  }
 };
