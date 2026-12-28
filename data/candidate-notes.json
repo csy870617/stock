@@ -1280,17 +1280,17 @@
         ]
       },
       "MU": {
-        "verdict": "없음",
-        "note": "5거래일 하락은 12/18 실적 다음 날 성장 둔화 가이던스 반응과 12/22 반도체 업종 전반 매도(마벨·AMD·인텔·엔비디아 동반 하락)다. FY27 1분기 매출·EPS 가이던스 상단 초과, 2분기 가이던스 전분기보다 높음 — 역성장·가이던스 하향 없음.",
-        "asOf": "2026-12-24",
+        "verdict": "형식",
+        "note": "목표가 하향 신호는 12월 증권사들이 메모리 사이클 정점·공급 증가 우려로 적용 배수를 낮춘 결과다(번스타인·웰스파고 하향, 스티펠·도이치·BofA·모건스탠리 목표가 인하 — 대부분 매수 의견 유지). 같은 기간 1Q FY27 매출이 가이던스 상단을 넘었고 2Q 매출 가이던스도 1분기보다 높아 실적 논거는 훼손되지 않았다. 2Q 가이던스 하향이나 HBM 가격 하락이 확인되면 실질로 다시 본다.",
+        "asOf": "2026-12-28",
         "flags": [
+          "drop",
           "earn",
-          "drop"
+          "tpcut"
         ],
         "sources": [
-          "https://www.fool.com/investing/2026/12/18/why-micron-stock-is-down-today/",
-          "https://www.tradingkey.com/news/market-movers/262358069-market-movers-mu-20261222",
-          "https://www.stocktitan.net/news/MU/micron-technology-inc-reports-record-results-for-the-first-quarter-qjlfmydl3gzl.html"
+          "https://finance.yahoo.com/markets/stocks/articles/wall-street-tells-investors-less-132037363.html",
+          "https://finance.yahoo.com/news/micron-technology-mu-mystery-why-195105440.html"
         ]
       },
       "ANET": {

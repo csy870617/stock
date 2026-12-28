@@ -727,6 +727,26 @@ window.CANDIDATES = {
    "eligible": 69,
    "defects": [
     {
+     "ticker": "MU",
+     "name": "마이크론 테크놀로지",
+     "state": "감시",
+     "flags": [
+      {
+       "k": "drop",
+       "msg": "5거래일 -11.6%(시장 중앙값 3.6%) 급락 — 원인 확인",
+       "fresh": false
+      },
+      {
+       "k": "tpcut",
+       "msg": "컨센서스 목표가 14일 새 -10.5% 하향 — 논거 확인",
+       "fresh": false
+      }
+     ],
+     "note": "목표가 하향 신호는 12월 증권사들이 메모리 사이클 정점·공급 증가 우려로 적용 배수를 낮춘 결과다(번스타인·웰스파고 하향, 스티펠·도이치·BofA·모건스탠리 목표가 인하 — 대부분 매수 의견 유지). 같은 기간 1Q FY27 매출이 가이던스 상단을 넘었고 2Q 매출 가이던스도 1분기보다 높아 실적 논거는 훼손되지 않았다. 2Q 가이던스 하향이나 HBM 가격 하락이 확인되면 실질로 다시 본다.",
+     "judged": "2026-12-28",
+     "verdict": "형식"
+    },
+    {
      "ticker": "AMAT",
      "name": "Applied Materials",
      "state": "감시",
@@ -1255,7 +1275,7 @@ window.CANDIDATES = {
  "summary": {
   "review": 0,
   "defect": 0,
-  "watch": 25,
+  "watch": 26,
   "untried": 0,
   "dup": 0,
   "long": 0
