@@ -3,7 +3,7 @@
 // 세션 판정은 data/candidate-notes.json(CLAUDE.md §3-7) — 이 파일을 직접 고치지 않는다.
 window.CANDIDATES = {
  "asOf": "2026-12-29",
- "T": "2026-12-28",
+ "T": "2026-12-29",
  "screenAsOf": "2026-12-28",
  "screenFresh": true,
  "beta": {
@@ -30,7 +30,7 @@ window.CANDIDATES = {
      "flags": [
       {
        "k": "drop",
-       "msg": "5거래일 -11%(시장 중앙값 3.5%) 급락 — 원인 확인",
+       "msg": "5거래일 -8.8%(시장 중앙값 3.3%) 급락 — 원인 확인",
        "fresh": false
       }
      ],
@@ -180,7 +180,7 @@ window.CANDIDATES = {
       },
       {
        "k": "drop",
-       "msg": "5거래일 -9.9%(시장 중앙값 3.5%) 급락 — 원인 확인",
+       "msg": "5거래일 -11.2%(시장 중앙값 3.3%) 급락 — 원인 확인",
        "fresh": false
       }
      ],

@@ -9,7 +9,7 @@ window.LIQUIDITY_AUTO = {
   "curve": "0.73",
   "vix": "15.4",
   "hyg20": "0.7",
-  "dxy": "106.1",
+  "dxy": "106.4",
   "usdkrw": "1333"
  },
  "us": {
@@ -25,19 +25,19 @@ window.LIQUIDITY_AUTO = {
   ]
  },
  "korea": {
-  "shortTerm": "우호",
+  "shortTerm": "신중",
   "midTerm": "신중",
-  "shortScore": 0.68,
+  "shortScore": 0.2,
   "midScore": -0.3,
   "drivers": [
-   "코스피 모멘텀(20d) (+2)",
    "글로벌 변동성 VIX (+1)",
    "글로벌 신용(20d) (+1)",
-   "달러 추세 (−1)"
+   "달러 추세 (−1)",
+   "원/달러 추세 (·0)"
   ]
  },
  "fed": {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "current": 4.138,
   "meetings": [
    {
@@ -74,40 +74,40 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-04-28",
-    "rate": 4.63,
-    "stepBp": 9.2,
-    "cumBp": 49.2,
+    "rate": 4.635,
+    "stepBp": 9.7,
+    "cumBp": 49.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 97
+      "p": 99
      },
      {
       "n": 1,
-      "p": 3
+      "p": 1
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.737,
-    "stepBp": 10.7,
-    "cumBp": 60,
+    "rate": 4.728,
+    "stepBp": 9.3,
+    "cumBp": 59,
     "outcomes": [
      {
       "n": 2,
-      "p": 60
+      "p": 64
      },
      {
       "n": 3,
-      "p": 40
+      "p": 36
      }
     ]
    },
    {
     "date": "2027-07-28",
     "rate": 4.77,
-    "stepBp": 3.3,
+    "stepBp": 4.2,
     "cumBp": 63.2,
     "outcomes": [
      {
@@ -122,17 +122,17 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-09-15",
-    "rate": 4.77,
-    "stepBp": 0,
-    "cumBp": 63.2,
+    "rate": 4.78,
+    "stepBp": 1,
+    "cumBp": 64.2,
     "outcomes": [
      {
       "n": 3,
-      "p": 53
+      "p": 57
      },
      {
       "n": 2,
-      "p": 47
+      "p": 43
      }
     ]
    }
@@ -145,8 +145,8 @@ window.LIQUIDITY_AUTO = {
   "call": 3.248,
   "cd91": 3.42,
   "y1": 3.626,
-  "y2": 3.596,
-  "y3": 3.51,
+  "y2": 3.618,
+  "y3": 3.511,
   "exp3m": {
    "rate": 3.24,
    "chg": -0.01,
