@@ -729,6 +729,11 @@ window.CANDIDATES = {
      "state": "감시",
      "flags": [
       {
+       "k": "drop",
+       "msg": "5거래일 -11%(시장 중앙값 1.8%) 급락 — 원인 확인",
+       "fresh": false
+      },
+      {
        "k": "tpcut",
        "msg": "컨센서스 목표가 14일 새 -10.5% 하향 — 논거 확인",
        "fresh": false
