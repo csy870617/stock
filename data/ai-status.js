@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-28T17:18:01.962Z",
+  "at": "2026-12-29T03:06:40.460Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,57 +18,57 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-12-28T17:19:47.830Z",
+  "at": "2026-12-29T03:10:47.049Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 102,
   "fetched": 102,
-  "called": 86,
-  "lines": 49,
+  "called": 73,
+  "lines": 60,
   "usage": {
-   "calls": 86,
-   "input": 129352,
-   "output": 5497,
+   "calls": 73,
+   "input": 119526,
+   "output": 5186,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.016
+   "usd": 0.015
   }
  },
  "daily": {
-  "at": "2026-12-25T00:39:48.946Z",
-  "T": "2026-12-24",
+  "at": "2026-12-29T03:08:17.761Z",
+  "T": "2026-12-28",
   "basis": {
-   "kr": "2026-12-24",
-   "us": "2026-12-24"
+   "kr": "2026-12-28",
+   "us": "2026-12-28"
   },
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-28T17:19:47.729Z",
+   "at": "2026-12-29T03:10:46.968Z",
    "basis": {
     "kr": "2026-12-28",
-    "us": "2026-12-24"
+    "us": "2026-12-28"
    },
    "items": {
     "market": {
-     "sig": "한국은 미국의 반도체 장비 수출통제 법안 우려에 코스피가 2% 넘게 내렸#x0r59y",
+     "sig": "반도체 수출통제 우려가 두 나라 증시를 함께 눌렀다. 코스피는 삼성전자·#1laza6q",
      "basis": {
       "kr": "2026-12-28",
-      "us": "2026-12-24"
+      "us": "2026-12-28"
      }
     },
     "liquidity": {
-     "sig": "미국은 돈이 빠지는 국면에 신용 경고 2/4와 1월 금리 인상 기대가 겹#voku1b",
+     "sig": "두 나라 모두 돈이 빠지는 쪽이다 — 미국은 신용 경고 2/4와 1월 금#3qjleu",
      "basis": {
       "kr": "2026-12-28",
-      "us": "2026-12-24"
+      "us": "2026-12-28"
      }
     },
     "indexNotes": {
-     "sig": "하락세다. 미국 반도체 장비 수출통제 법안 우려로 2.05% 내려 일봉 #5nwgj4",
+     "sig": "하락세 — 일봉 구름 아래·전환<기준이고 거래가 몰린 가격 5,666 위#1ap497o",
      "basis": {
       "kr": "2026-12-28",
-      "us": "2026-12-24"
+      "us": "2026-12-28"
      }
     },
     "topPicks": {
@@ -81,8 +81,8 @@ window.AI_STATUS = {
    }
   },
   "inputs": {
-   "market": "4j1a0f",
-   "indexNotes": "govant"
+   "market": "38apui",
+   "indexNotes": "1oti1hy"
   },
   "wrote": [
    "liquidity",
@@ -90,22 +90,20 @@ window.AI_STATUS = {
    "market"
   ],
   "sig": {
-   "liquidity": "미국은 돈이 빠지는 국면에 신용 경고 2/4와 1월 금리 인상 기대가 겹#yj2j2r",
-   "indexNotes": "횡보다. 일봉 구름 아래이고 RSI 50.6, MACD는 시그널을 웃돈다#1075e9r",
-   "market": "미·중 무역휴전 6개월 연장에 미국·한국 증시가 함께 올랐지만, 온도 차#1alsfsg",
+   "liquidity": "두 나라 모두 돈이 빠지는 쪽이다 — 미국은 신용 경고 2/4와 1월 금#3qjleu",
+   "indexNotes": "하락세 — 일봉 구름 아래·전환<기준이고 거래가 몰린 가격 5,666 위#1ap497o",
+   "market": "반도체 수출통제 우려가 두 나라 증시를 함께 눌렀다. 코스피는 삼성전자·#1laza6q",
    "topPicks": "건강 조건을 통과했고 3년 매출 연평균 20.7% 성장으로 성장 점수가 #2s5452"
   },
   "sources": 40,
   "usage": {
    "calls": 2,
-   "input": 299999,
-   "output": 15825,
+   "input": 271043,
+   "output": 14042,
    "cacheRead": 0,
    "searches": 6,
-   "usd": 1.516
+   "usd": 1.365
   },
-  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes",
-  "checkedAt": "2026-12-28T17:19:47.729Z",
-  "skipped": "오늘(2026-12-28) 몫이 이미 최신 — 루틴 세션이 작성"
+  "note": "새 종가로 세션 문장 갱신: market, liquidity, indexNotes"
  }
 };
