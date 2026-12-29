@@ -2,7 +2,7 @@
 // 앱 'AI 연결' 창이 '매일 자동 분석' 칸에 보여 준다. 비용은 토큰 기준 추정(웹 검색은 횟수만 — 검색당 요금 별도).
 window.AI_STATUS = {
  "defects": {
-  "at": "2026-12-29T07:11:03.494Z",
+  "at": "2026-12-29T17:13:35.328Z",
   "model": "claude-sonnet-5-5",
   "ok": true,
   "pending": 0,
@@ -18,20 +18,20 @@ window.AI_STATUS = {
   }
  },
  "news": {
-  "at": "2026-12-29T07:15:44.352Z",
+  "at": "2026-12-29T17:15:21.628Z",
   "model": "claude-haiku-5-5",
   "ok": true,
   "stocks": 102,
   "fetched": 102,
-  "called": 51,
-  "lines": 59,
+  "called": 74,
+  "lines": 64,
   "usage": {
-   "calls": 51,
-   "input": 94978,
-   "output": 3215,
+   "calls": 74,
+   "input": 115882,
+   "output": 4442,
    "cacheRead": 0,
    "searches": 0,
-   "usd": 0.011
+   "usd": 0.014
   }
  },
  "daily": {
@@ -44,28 +44,28 @@ window.AI_STATUS = {
   "model": "claude-opus-5-5",
   "ok": true,
   "seen": {
-   "at": "2026-12-29T07:15:44.240Z",
+   "at": "2026-12-29T17:15:21.504Z",
    "basis": {
     "kr": "2026-12-29",
     "us": "2026-12-28"
    },
    "items": {
     "market": {
-     "sig": "미국 증시는 쿠바 공습과 1월 1일 대중 반도체 수출규제 시행을 앞둔 경#1jlorrm",
+     "sig": "미국 증시는 쿠바 공습과 1월 1일 대중 반도체 수출규제 시행을 앞둔 경#1t93g5j",
      "basis": {
       "kr": "2026-12-29",
       "us": "2026-12-28"
      }
     },
     "liquidity": {
-     "sig": "미국은 신용 경고 2/4와 1월 금리 인상 기대, 한국은 예탁금·신용융자#leai5p",
+     "sig": "미국은 신용 경고 2/4와 1월 금리 인상 기대, 한국은 예탁금·신용융자#hl0qzn",
      "basis": {
       "kr": "2026-12-29",
       "us": "2026-12-28"
      }
     },
     "indexNotes": {
-     "sig": "횡보 — 일봉 구름 아래·전환선<기준선이나 MACD가 시그널을 상회하고 #zioevw",
+     "sig": "횡보 — 일봉 구름 아래·전환선<기준선이나 MACD가 시그널을 상회하고 #19ndpgd",
      "basis": {
       "kr": "2026-12-29",
       "us": "2026-12-28"
@@ -104,6 +104,8 @@ window.AI_STATUS = {
    "cacheRead": 0,
    "searches": 6,
    "usd": 2.35
-  }
+  },
+  "checkedAt": "2026-12-29T17:15:21.504Z",
+  "skipped": "오늘(2026-12-29) 몫이 이미 최신 — AI 작성분 유지"
  }
 };
