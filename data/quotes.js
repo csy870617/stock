@@ -379,345 +379,345 @@ window.STOCK_QUOTES = {
    "closeDate": "2026-12-30"
   },
   "MSFT": {
-   "price": 461.84,
-   "date": "2026-12-29",
-   "changePct": -0.4,
+   "price": 462.16,
+   "date": "2026-12-30",
+   "changePct": 0.1,
    "close": 461.84,
    "closeDate": "2026-12-29"
   },
   "V": {
-   "price": 446.89,
-   "date": "2026-12-29",
-   "changePct": 0,
+   "price": 448.427,
+   "date": "2026-12-30",
+   "changePct": 0.3,
    "close": 446.89,
    "closeDate": "2026-12-29"
   },
   "MA": {
-   "price": 683.18,
-   "date": "2026-12-29",
+   "price": 684.73,
+   "date": "2026-12-30",
    "changePct": 0.2,
    "close": 683.18,
    "closeDate": "2026-12-29"
   },
   "GOOGL": {
-   "price": 285.55,
-   "date": "2026-12-29",
-   "changePct": -1.6,
+   "price": 284.102,
+   "date": "2026-12-30",
+   "changePct": -0.5,
    "close": 285.55,
    "closeDate": "2026-12-29"
   },
   "META": {
-   "price": 722.07,
-   "date": "2026-12-29",
+   "price": 715.185,
+   "date": "2026-12-30",
    "changePct": -1,
    "close": 722.07,
    "closeDate": "2026-12-29"
   },
   "AVGO": {
-   "price": 397.98,
-   "date": "2026-12-29",
-   "changePct": -1.5,
+   "price": 398.92,
+   "date": "2026-12-30",
+   "changePct": 0.2,
    "close": 397.98,
    "closeDate": "2026-12-29"
   },
   "TSM": {
-   "price": 342.59,
-   "date": "2026-12-29",
-   "changePct": -1.6,
+   "price": 346.32,
+   "date": "2026-12-30",
+   "changePct": 1.1,
    "close": 342.59,
    "closeDate": "2026-12-29"
   },
   "GM": {
-   "price": 90.62,
-   "date": "2026-12-29",
-   "changePct": -0.2,
+   "price": 90.97,
+   "date": "2026-12-30",
+   "changePct": 0.4,
    "close": 90.62,
    "closeDate": "2026-12-29"
   },
   "VZ": {
-   "price": 51.45,
-   "date": "2026-12-29",
-   "changePct": 0.2,
+   "price": 51.5,
+   "date": "2026-12-30",
+   "changePct": 0.1,
    "close": 51.45,
    "closeDate": "2026-12-29"
   },
   "C": {
-   "price": 111.68,
-   "date": "2026-12-29",
+   "price": 111.3,
+   "date": "2026-12-30",
    "changePct": -0.3,
    "close": 111.68,
    "closeDate": "2026-12-29"
   },
   "DUK": {
-   "price": 128.91,
-   "date": "2026-12-29",
-   "changePct": -0.1,
+   "price": 128.925,
+   "date": "2026-12-30",
+   "changePct": 0,
    "close": 128.91,
    "closeDate": "2026-12-29"
   },
   "KO": {
-   "price": 94.7,
-   "date": "2026-12-29",
-   "changePct": -0.2,
+   "price": 94.87,
+   "date": "2026-12-30",
+   "changePct": 0.2,
    "close": 94.7,
    "closeDate": "2026-12-29"
   },
   "JNJ": {
-   "price": 259.8,
-   "date": "2026-12-29",
-   "changePct": 0.3,
+   "price": 261.15,
+   "date": "2026-12-30",
+   "changePct": 0.5,
    "close": 259.8,
    "closeDate": "2026-12-29"
   },
   "LLY": {
-   "price": 1350.39,
-   "date": "2026-12-29",
-   "changePct": 0.3,
+   "price": 1358.9,
+   "date": "2026-12-30",
+   "changePct": 0.6,
    "close": 1350.39,
    "closeDate": "2026-12-29"
   },
   "CI": {
-   "price": 266.4,
-   "date": "2026-12-29",
-   "changePct": 0.4,
+   "price": 267.18,
+   "date": "2026-12-30",
+   "changePct": 0.3,
    "close": 266.4,
    "closeDate": "2026-12-29"
   },
   "TSLA": {
-   "price": 384.24,
-   "date": "2026-12-29",
-   "changePct": -0.4,
+   "price": 388.595,
+   "date": "2026-12-30",
+   "changePct": 1.1,
    "close": 384.24,
    "closeDate": "2026-12-29"
   },
   "AAPL": {
-   "price": 343.4,
-   "date": "2026-12-29",
-   "changePct": -0.1,
+   "price": 342.79,
+   "date": "2026-12-30",
+   "changePct": -0.2,
    "close": 343.4,
    "closeDate": "2026-12-29"
   },
   "MU": {
-   "price": 712.35,
-   "date": "2026-12-29",
-   "changePct": -4.5,
+   "price": 709.96,
+   "date": "2026-12-30",
+   "changePct": -0.3,
    "close": 712.35,
    "closeDate": "2026-12-29"
   },
   "MDT": {
-   "price": 93.36,
-   "date": "2026-12-29",
-   "changePct": -0.2,
+   "price": 93.99,
+   "date": "2026-12-30",
+   "changePct": 0.7,
    "close": 93.36,
    "closeDate": "2026-12-29"
   },
   "IREN": {
-   "price": 14.12,
-   "date": "2026-12-29",
-   "changePct": 1.1,
+   "price": 13.745,
+   "date": "2026-12-30",
+   "changePct": -2.7,
    "close": 14.12,
    "closeDate": "2026-12-29"
   },
   "DVN": {
-   "price": 44.12,
-   "date": "2026-12-29",
-   "changePct": 1.6,
+   "price": 43.79,
+   "date": "2026-12-30",
+   "changePct": -0.7,
    "close": 44.12,
    "closeDate": "2026-12-29"
   },
   "GS": {
-   "price": 813.62,
-   "date": "2026-12-29",
-   "changePct": -0.5,
+   "price": 811.768,
+   "date": "2026-12-30",
+   "changePct": -0.2,
    "close": 813.62,
    "closeDate": "2026-12-29"
   },
   "AMP": {
-   "price": 479.48,
-   "date": "2026-12-29",
-   "changePct": -0.6,
+   "price": 479.72,
+   "date": "2026-12-30",
+   "changePct": 0.1,
    "close": 479.48,
    "closeDate": "2026-12-29"
   },
   "PNC": {
-   "price": 203.3,
-   "date": "2026-12-29",
-   "changePct": 0.1,
+   "price": 202.955,
+   "date": "2026-12-30",
+   "changePct": -0.2,
    "close": 203.3,
    "closeDate": "2026-12-29"
   },
   "MTB": {
-   "price": 191.4,
-   "date": "2026-12-29",
-   "changePct": -0.2,
+   "price": 190.695,
+   "date": "2026-12-30",
+   "changePct": -0.4,
    "close": 191.4,
    "closeDate": "2026-12-29"
   },
   "SO": {
-   "price": 94.09,
-   "date": "2026-12-29",
-   "changePct": -0.4,
+   "price": 94.07,
+   "date": "2026-12-30",
+   "changePct": 0,
    "close": 94.09,
    "closeDate": "2026-12-29"
   },
   "WEC": {
-   "price": 117.61,
-   "date": "2026-12-29",
+   "price": 117.42,
+   "date": "2026-12-30",
    "changePct": -0.2,
    "close": 117.61,
    "closeDate": "2026-12-29"
   },
   "TJX": {
-   "price": 141.18,
-   "date": "2026-12-29",
-   "changePct": 0.3,
+   "price": 141.41,
+   "date": "2026-12-30",
+   "changePct": 0.2,
    "close": 141.18,
    "closeDate": "2026-12-29"
   },
   "ANET": {
-   "price": 232.72,
-   "date": "2026-12-29",
-   "changePct": -0.8,
+   "price": 235.305,
+   "date": "2026-12-30",
+   "changePct": 1.1,
    "close": 232.72,
    "closeDate": "2026-12-29"
   },
   "GD": {
-   "price": 380.47,
-   "date": "2026-12-29",
-   "changePct": 0,
+   "price": 381.967,
+   "date": "2026-12-30",
+   "changePct": 0.4,
    "close": 380.47,
    "closeDate": "2026-12-29"
   },
   "LMT": {
-   "price": 627.32,
-   "date": "2026-12-29",
-   "changePct": 0.6,
+   "price": 630.4,
+   "date": "2026-12-30",
+   "changePct": 0.5,
    "close": 627.32,
    "closeDate": "2026-12-29"
   },
   "CB": {
-   "price": 365.1,
-   "date": "2026-12-29",
-   "changePct": 0.4,
+   "price": 366.27,
+   "date": "2026-12-30",
+   "changePct": 0.3,
    "close": 365.1,
    "closeDate": "2026-12-29"
   },
   "BRK.B": {
-   "price": 590.88,
-   "date": "2026-12-29",
+   "price": 592.745,
+   "date": "2026-12-30",
    "changePct": 0.3,
    "close": 590.88,
    "closeDate": "2026-12-29"
   },
   "RSG": {
-   "price": 251.84,
-   "date": "2026-12-29",
-   "changePct": 0.4,
+   "price": 251.77,
+   "date": "2026-12-30",
+   "changePct": 0,
    "close": 251.84,
    "closeDate": "2026-12-29"
   },
   "CTAS": {
-   "price": 231.82,
-   "date": "2026-12-29",
-   "changePct": 1,
+   "price": 230.92,
+   "date": "2026-12-30",
+   "changePct": -0.4,
    "close": 231.82,
    "closeDate": "2026-12-29"
   },
   "ADP": {
-   "price": 321.36,
-   "date": "2026-12-29",
-   "changePct": 0.7,
+   "price": 322.3,
+   "date": "2026-12-30",
+   "changePct": 0.3,
    "close": 321.36,
    "closeDate": "2026-12-29"
   },
   "FAST": {
-   "price": 52.4,
-   "date": "2026-12-29",
-   "changePct": -0.2,
+   "price": 52.145,
+   "date": "2026-12-30",
+   "changePct": -0.5,
    "close": 52.4,
    "closeDate": "2026-12-29"
   },
   "VRT": {
-   "price": 183.45,
-   "date": "2026-12-29",
-   "changePct": -2.2,
+   "price": 183.015,
+   "date": "2026-12-30",
+   "changePct": -0.2,
    "close": 183.45,
    "closeDate": "2026-12-29"
   },
   "CSCO": {
-   "price": 134.95,
-   "date": "2026-12-29",
-   "changePct": 2.1,
+   "price": 137.035,
+   "date": "2026-12-30",
+   "changePct": 1.5,
    "close": 134.95,
    "closeDate": "2026-12-29"
   },
   "TEL": {
-   "price": 219.37,
-   "date": "2026-12-29",
-   "changePct": -0.9,
+   "price": 219.365,
+   "date": "2026-12-30",
+   "changePct": 0,
    "close": 219.37,
    "closeDate": "2026-12-29"
   },
   "RMD": {
-   "price": 239.62,
-   "date": "2026-12-29",
-   "changePct": -0.7,
+   "price": 239.4,
+   "date": "2026-12-30",
+   "changePct": -0.1,
    "close": 239.62,
    "closeDate": "2026-12-29"
   },
   "DG": {
-   "price": 143.97,
-   "date": "2026-12-29",
-   "changePct": -0.3,
+   "price": 143.96,
+   "date": "2026-12-30",
+   "changePct": 0,
    "close": 143.97,
    "closeDate": "2026-12-29"
   },
   "ABNB": {
-   "price": 182.12,
-   "date": "2026-12-29",
-   "changePct": -0.2,
+   "price": 182.48,
+   "date": "2026-12-30",
+   "changePct": 0.2,
    "close": 182.12,
    "closeDate": "2026-12-29"
   },
   "AMAT": {
-   "price": 298.04,
-   "date": "2026-12-29",
-   "changePct": -2,
+   "price": 294.92,
+   "date": "2026-12-30",
+   "changePct": -1,
    "close": 298.04,
    "closeDate": "2026-12-29"
   },
   "WM": {
-   "price": 243.42,
-   "date": "2026-12-29",
-   "changePct": 0.2,
+   "price": 243.44,
+   "date": "2026-12-30",
+   "changePct": 0,
    "close": 243.42,
    "closeDate": "2026-12-29"
   },
   "LYV": {
-   "price": 194.38,
-   "date": "2026-12-29",
-   "changePct": -0.5,
+   "price": 194.505,
+   "date": "2026-12-30",
+   "changePct": 0.1,
    "close": 194.38,
    "closeDate": "2026-12-29"
   },
   "MEDP": {
-   "price": 646.88,
-   "date": "2026-12-29",
-   "changePct": 0.1,
+   "price": 648.05,
+   "date": "2026-12-30",
+   "changePct": 0.2,
    "close": 646.88,
    "closeDate": "2026-12-29"
   },
   "T": {
    "price": 24.41,
-   "date": "2026-12-29",
-   "changePct": -0.3,
+   "date": "2026-12-30",
+   "changePct": 0,
    "close": 24.41,
    "closeDate": "2026-12-29"
   },
   "SSNC": {
-   "price": 81.83,
-   "date": "2026-12-29",
-   "changePct": 0.1,
+   "price": 82.03,
+   "date": "2026-12-30",
+   "changePct": 0.2,
    "close": 81.83,
    "closeDate": "2026-12-29"
   }
@@ -730,25 +730,25 @@ window.STOCK_QUOTES = {
    "changePct": -1.2,
    "close": 5177.8,
    "closeDate": "2026-12-30",
-   "at": "2026-12-30T09:12:34Z"
+   "at": "2026-12-30T14:39:57Z"
   },
   "sp500": {
    "symbol": "^GSPC",
-   "price": 7393.4,
-   "date": "2026-12-29",
-   "changePct": -0.3,
-   "close": 7393.4,
+   "price": 7394.7,
+   "date": "2026-12-30",
+   "changePct": 0,
+   "close": 7393.3999,
    "closeDate": "2026-12-29",
-   "at": "2026-12-30T09:12:34Z"
+   "at": "2026-12-30T14:39:57Z"
   },
   "rsp": {
    "symbol": "RSP",
-   "price": 217.38,
-   "date": "2026-12-29",
-   "changePct": -0.2,
+   "price": 217.55,
+   "date": "2026-12-30",
+   "changePct": 0.1,
    "close": 217.38,
    "closeDate": "2026-12-29",
-   "at": "2026-12-30T09:12:34Z"
+   "at": "2026-12-30T14:39:57Z"
   }
  }
 };

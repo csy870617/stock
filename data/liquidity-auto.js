@@ -38,53 +38,53 @@ window.LIQUIDITY_AUTO = {
  },
  "fed": {
   "asOf": "2026-12-30",
-  "current": 4.138,
+  "current": 4.143,
   "meetings": [
    {
     "date": "2027-01-27",
     "rate": 4.35,
-    "stepBp": 21.2,
-    "cumBp": 21.2,
+    "stepBp": 20.7,
+    "cumBp": 20.7,
     "outcomes": [
      {
       "n": 1,
-      "p": 85
+      "p": 83
      },
      {
       "n": 0,
-      "p": 15
+      "p": 17
      }
     ]
    },
    {
     "date": "2027-03-17",
-    "rate": 4.549,
-    "stepBp": 19.9,
-    "cumBp": 41.2,
+    "rate": 4.538,
+    "stepBp": 18.8,
+    "cumBp": 39.5,
     "outcomes": [
      {
       "n": 2,
-      "p": 65
+      "p": 58
      },
      {
       "n": 1,
-      "p": 35
+      "p": 42
      }
     ]
    },
    {
     "date": "2027-04-28",
     "rate": 4.63,
-    "stepBp": 8.1,
-    "cumBp": 49.2,
+    "stepBp": 9.2,
+    "cumBp": 48.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 97
+      "p": 95
      },
      {
       "n": 1,
-      "p": 3
+      "p": 5
      }
     ]
    },
@@ -92,15 +92,15 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-06-09",
     "rate": 4.73,
     "stepBp": 10,
-    "cumBp": 59.2,
+    "cumBp": 58.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 63
+      "p": 65
      },
      {
       "n": 3,
-      "p": 37
+      "p": 35
      }
     ]
    },
@@ -108,15 +108,15 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-07-28",
     "rate": 4.755,
     "stepBp": 2.5,
-    "cumBp": 61.7,
+    "cumBp": 61.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 53
+      "p": 55
      },
      {
       "n": 3,
-      "p": 47
+      "p": 45
      }
     ]
    },
@@ -124,14 +124,14 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-09-15",
     "rate": 4.765,
     "stepBp": 1,
-    "cumBp": 62.7,
+    "cumBp": 62.2,
     "outcomes": [
      {
-      "n": 3,
+      "n": 2,
       "p": 51
      },
      {
-      "n": 2,
+      "n": 3,
       "p": 49
      }
     ]
@@ -140,7 +140,7 @@ window.LIQUIDITY_AUTO = {
   "source": "CBOT 연방기금금리 선물(ZQ, 야후) — 월물 가격으로 회의별 기대 금리를 푼 값(CME FedWatch 방식)"
  },
  "bok": {
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "base": 3.25,
   "call": 3.252,
   "cd91": 3.41,
