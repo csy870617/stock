@@ -23,9 +23,9 @@ window.COVERAGE_STATUS = {
   {
    "key": "indexNotes",
    "label": "지수 대응",
-   "done": 0,
+   "done": 8,
    "total": 8,
-   "ok": false
+   "ok": true
   },
   {
    "key": "topPicks",
@@ -122,7 +122,7 @@ window.COVERAGE_STATUS = {
    "ok": true
   }
  ],
- "ok": false,
+ "ok": true,
  "overdue": [],
- "dataHash": "358f0a1f5d1e"
+ "dataHash": "df8a9215e0b3"
 };
