@@ -5,7 +5,7 @@
 //   루틴이 조용히 실패하거나 순서를 건너뛰면 그날 화면이 비거나 하루 늦었다(10/20 '데이터 신선도' 사례).
 //   refresh-quotes Action 이 시세·지표를 만든 직후 이 스크립트가 같은 숫자로 쓰면 세션 없이도 매 거래일 채워진다.
 //
-// 흐름: ①research — 웹 검색(Opus 5.5, 최대 6회)으로 최근 미·한 증시 원인·연준/한은 발언·이번 주 일정을 메모로
+// 흐름: ①research — 웹 검색(Opus 5.6, 최대 6회)으로 최근 미·한 증시 원인·연준/한은 발언·이번 주 일정을 메모로
 //       ②compose — 검색 없이 데이터(지수·유동성 baseline·금리 경로·편성 표) + 메모 → 정해진 JSON
 //       ③검사 — 매매 지시 문구·Top Pick 규칙(lib-picks 순위 1~3위 그대로 — 건강 관문·점수(주주환원·자본효율 절반 + 성장 절반, 2026-11-26~), 2026-10-27~ · 가격 의존 수치 금지)·출처 번호
 //       ④반영 — recommendations.js(시황·Top Pick, update-reco.js 가드레일 통과) · liquidity.js · index-notes.js · ai-status.js
@@ -718,7 +718,8 @@ async function main() {
     process.exitCode = 1;
   } finally {
     if (!DRY) {
-      status.usage = L.roundUsage(usage);
+      status.usage = L.roundUsage(usage); status.model = L.usedModel(model);
+      if (L.downNote(model)) note.push(L.downNote(model));
       if (note.length) status.note = note.join(" · ");
       // 실패해도 지난 성공 기록(지문·종가 기준)은 남긴다 — 다음 실행이 'AI 작성분'을 알아보고 같은 종가로 다시 시도하게
       if (!status.ok && st.daily) {

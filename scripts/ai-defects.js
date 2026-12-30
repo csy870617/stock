@@ -6,7 +6,7 @@
 //   앱의 '점검' 표시가 그날 판정으로 바뀌고, 세션은 실질 결격의 교체(§5)에 검색 예산을 쓴다.
 //   교체(add/remove)는 하지 않는다 — 되돌리기 어려운 결정이라 세션 몫으로 남긴다.
 //
-// 흐름(종목마다): research(Sonnet 5.5, 웹 검색 최대 3회) → compose(JSON {verdict, note, sources}) → 검사 → 기록
+// 흐름(종목마다): research(Sonnet 5.6, 웹 검색 최대 3회) → compose(JSON {verdict, note, sources}) → 검사 → 기록
 //   기록: defects[그룹][티커] = {verdict, note, asOf, flags(지금 뜬 신호 전부), by:"ai", sources} — 기존 triedAt 은 유지.
 //   지수 대표 대형주(prot)는 '보호'를 유지하고 메모만 갱신한다. 추세 붕괴·주제 기준 미달(자동 결격)은 '없음'을 줄 수 없다.
 //
@@ -104,7 +104,7 @@ async function judge(cl, model, item, S) {
   const urls = r.urls.slice(0, 20);
   const prompt = base + "\n\n[조사 메모]\n" + (r.text || "(조사 결과 없음)") + "\n\n[출처 목록]\n" +
     (urls.length ? urls.map((u, i) => (i + 1) + ". " + u.url + (u.title ? " — " + u.title : "")).join("\n") : "(없음)");
-  let c1 = await L.compose(cl, { model, system: COMPOSE_SYSTEM, prompt, schema: SCHEMA, effort: "medium", maxTokens: 8000 });
+  let c1 = await L.compose(cl, { model, system: COMPOSE_SYSTEM, prompt, schema: SCHEMA, effort: "medium", maxTokens: 16000 });
   let usage = L.mergeUsage(r.usage, c1.usage), out = c1.data;
   const problems = (o) => {
     const p = [];
@@ -133,7 +133,7 @@ async function judge(cl, model, item, S) {
   };
   let pr = problems(out);
   if (pr.length) {
-    const c2 = await L.compose(cl, { model, system: COMPOSE_SYSTEM, schema: SCHEMA, effort: "medium", maxTokens: 8000,
+    const c2 = await L.compose(cl, { model, system: COMPOSE_SYSTEM, schema: SCHEMA, effort: "medium", maxTokens: 16000,
       prompt: prompt + "\n\n[직전 출력]\n" + JSON.stringify(out) + "\n[문제 — 고쳐서 다시]\n- " + pr.join("\n- ") });
     usage = L.mergeUsage(usage, c2.usage); out = c2.data; pr = problems(out);
   }
@@ -229,7 +229,8 @@ async function main() {
     rerunCheck();
   }
   status.judged = cache.items.length;
-  status.usage = L.roundUsage(usage);
+  status.usage = L.roundUsage(usage); status.model = L.usedModel(model);
+  if (L.downNote(model)) status.note = L.downNote(model);
   if (errors.length) { status.error = errors.slice(0, 3).join(" · "); status.ok = cache.items.length > 0; }
   L.writeStatus("defects", status);
   console.log("ai-defects: 판정 " + status.judged + "건 · 사용량 " + JSON.stringify(status.usage));

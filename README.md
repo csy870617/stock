@@ -258,8 +258,8 @@ CORS 로 막히므로, **본인 전용 Cloudflare Worker**(무료)를 프록시�
 
 키를 등록하면 `refresh-quotes` Action 이 평일 아침·저녁 시세 갱신 직후 Claude 로:
 
-- **시황·거시 유동성·연준/한은 판단·지수 대응·오늘의 Top Pick 이유** 를 같은 날 데이터로 씁니다(`scripts/ai-daily.js`, Opus 5.5 + 웹 검색 최대 6회 — Top Pick 종목은 `pick-score.js` 순위 1~3위 그대로). 루틴 세션이 같은 날 쓴 문장은 덮지 않습니다 — 다만 그 뒤 미국 장이 끝나 새 종가가 나왔는데 아무도 고치지 않았으면, 저녁 실행이 시황·유동성·지수 대응을 새 종가로 다시 씁니다(Top Pick 은 세션 것 유지).
-- **결격 '점검 필요' 종목**을 웹 검색으로 실질·형식·없음 판정합니다(`scripts/ai-defects.js`, Sonnet 5.5). 종목 교체는 하지 않습니다.
+- **시황·거시 유동성·연준/한은 판단·지수 대응·오늘의 Top Pick 이유** 를 같은 날 데이터로 씁니다(`scripts/ai-daily.js`, Opus 5.6 + 웹 검색 최대 6회 — Top Pick 종목은 `pick-score.js` 순위 1~3위 그대로). 루틴 세션이 같은 날 쓴 문장은 덮지 않습니다 — 다만 그 뒤 미국 장이 끝나 새 종가가 나왔는데 아무도 고치지 않았으면, 저녁 실행이 시황·유동성·지수 대응을 새 종가로 다시 씁니다(Top Pick 은 세션 것 유지).
+- **결격 '점검 필요' 종목**을 웹 검색으로 실질·형식·없음 판정합니다(`scripts/ai-defects.js`, Sonnet 5.6). 종목 교체는 하지 않습니다.
 - 종목마다 **최근 뉴스 한 줄**을 붙입니다(`scripts/ai-news.js`, 무료 헤드라인 + Haiku 5.5).
 
 등록: GitHub 저장소 → **Settings → Secrets and variables → Actions → New repository secret** → 이름 `ANTHROPIC_API_KEY`, 값은 [console.anthropic.com](https://console.anthropic.com/settings/keys) 에서 만든 키.
@@ -272,7 +272,7 @@ CORS 로 막히므로, **본인 전용 Cloudflare Worker**(무료)를 프록시�
 그 화면의 데이터(카드·실적·신호·뉴스·유동성)를 맥락으로 바로 물어볼 수 있습니다.
 
 - 키는 **그 브라우저에만** 저장되고(끄면 탭을 닫을 때 지움) `api.anthropic.com` 으로만 전송됩니다. 서버 키와 별개입니다.
-- 모델(Opus 5.5·Sonnet 5.5·Haiku 5.5)과 웹 검색 사용 여부를 고를 수 있고, 답변마다 토큰·추정 비용이 표시됩니다.
+- 모델(Fable 5.2·Opus 5.6·Sonnet 5.6·Haiku 5.5)과 웹 검색 사용 여부를 고를 수 있고, 답변마다 토큰·추정 비용이 표시됩니다.
 - Console 의 **Limits** 에서 월 지출 한도를 걸어 두길 권합니다. 같은 기기를 쓰는 사람은 그 키로 질문할 수 있습니다.
 
 ## 데이터 정확성

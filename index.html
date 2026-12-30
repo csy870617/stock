@@ -8514,7 +8514,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
         "<li>이름 <code>ANTHROPIC_API_KEY</code>, 값에 키를 붙여 넣고 저장</li>" +
         "<li>다음 자동 실행(한국·미국 장 마감 직후)부터 작동 — Actions 탭에서 'Refresh quotes'를 수동 실행해도 된다</li></ol>" +
         '<div class="ai-row"><a class="btn" href="https://github.com/csy870617/stock/settings/secrets/actions/new" target="_blank" rel="noopener">' + ICON.ext + " GitHub 키 등록 열기</a></div>" +
-        '<p class="ai-help">키는 이 앱·채팅에 붙여 넣지 말고 GitHub 화면에만 입력. 예상 비용 하루 2~4달러 안팎(시황 분석 Opus 5.5 하루 최대 2회 약 1.5달러씩 + 결격 판정·종목 뉴스 — 실측 기준, 토큰·검색 사용량에 따라 다름). 연결 뒤엔 이 창에 실행마다 추정치가 보인다.</p></div>';
+        '<p class="ai-help">키는 이 앱·채팅에 붙여 넣지 말고 GitHub 화면에만 입력. 예상 비용 하루 2~4달러 안팎(시황 분석 Opus 5.6 하루 최대 2회 약 1.5달러씩 + 결격 판정·종목 뉴스 — 실측 기준, 토큰·검색 사용량에 따라 다름). 연결 뒤엔 이 창에 실행마다 추정치가 보인다.</p></div>';
     }
     var rows = [];
     if (d && d.at) rows.push(["시황·Top Pick", d.ok ? fmtWhen(d.at) + " · " + ((d.wrote || []).map(function (k) { return AI_WROTE[k] || k; }).join("·") || "변경 없음") + (d.usage ? " · " + usd(d.usage) : "")

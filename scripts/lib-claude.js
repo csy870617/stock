@@ -16,19 +16,40 @@ const CACHE_DIR = process.env.AI_CACHE_DIR || path.join(ROOT, ".ai-cache");
 
 // 모델 — 기본값은 작업 성격에 맞춰 고른다(환경변수로 바꿀 수 있다)
 const MODELS = {
-  daily: process.env.AI_MODEL_DAILY || "claude-opus-5-5",      // 시황·유동성·지수 대응·Top Pick — 판단의 질이 중요
-  defects: process.env.AI_MODEL_DEFECTS || "claude-sonnet-5-5", // 결격 점검 판정 — 종목당 짧은 조사
+  daily: process.env.AI_MODEL_DAILY || "claude-opus-5-6",      // 시황·유동성·지수 대응·Top Pick — 판단의 질이 중요
+  defects: process.env.AI_MODEL_DEFECTS || "claude-sonnet-5-6", // 결격 점검 판정 — 종목당 짧은 조사
   news: process.env.AI_MODEL_NEWS || "claude-haiku-5-5",        // 뉴스 한 줄 요약 — 100종목 이상, 검색 없음
 };
-// 100만 토큰당 달러(입력·출력·캐시 읽기, 2026-10 공시가) — ai-status.js 의 비용 추정용
+// 100만 토큰당 달러(입력·출력·캐시 읽기, 2026-12 공시가) — ai-status.js 의 비용 추정용
 const PRICE = {
+  "claude-opus-5-6": { in: 4, out: 20, cacheRead: 0.2 },
+  "claude-sonnet-5-6": { in: 2, out: 10, cacheRead: 0.1 },
   "claude-opus-5-5": { in: 4, out: 20, cacheRead: 0.2 },
-  "claude-sonnet-5-5": { in: 2, out: 10, cacheRead: 0.2 },
+  "claude-sonnet-5-5": { in: 2, out: 10, cacheRead: 0.1 },
   "claude-haiku-5-5": { in: 0.1, out: 0.5, cacheRead: 0.01 },
 };
-// 거절(refusal) 시 서버가 다른 모델로 다시 돌려 주는 기능 — Opus·Sonnet 5.5 만(Haiku 는 없음)
-const FALLBACK_OK = new Set(["claude-opus-5-5", "claude-sonnet-5-5"]);
+// 거절(refusal) 시 서버가 다른 모델로 다시 돌려 주는 기능 — Opus·Sonnet 만(Haiku 는 없음)
+const FALLBACK_OK = new Set(["claude-opus-5-6", "claude-sonnet-5-6", "claude-opus-5-5", "claude-sonnet-5-5"]);
 const FALLBACK_BETA = "server-side-fallback-2026-07-01";
+
+// 새 모델이 이 키로 안 되면(400·403·404 — Opus 5.6 은 데이터 30일 보관이 꺼진 계정에서 거절된다) 그 실행 동안 직전 모델로 이어 간다.
+//   새 모델을 못 쓴다고 매일 분석이 통째로 멈추지 않게(2026-12-30). 실제로 쓴 모델은 usedModel(), 사유는 downNote() → ai-status.js.
+const PREV = { "claude-opus-5-6": "claude-opus-5-5", "claude-sonnet-5-6": "claude-sonnet-5-5" };
+const DOWN = {};
+const usedModel = (m) => (DOWN[m] ? PREV[m] : m);
+const downNote = (m) => (DOWN[m] ? m + " 거절 → " + PREV[m] + " 로 작성(" + DOWN[m] + ")" : "");
+async function withPrev(model, run) {
+  if (DOWN[model]) return run(PREV[model]);
+  try { return await run(model); }
+  catch (e) {
+    if (!PREV[model] || !e || ![400, 403, 404].includes(e.status)) throw e;
+    let r;
+    try { r = await run(PREV[model]); } catch (_e) { throw e; }   // 직전 모델도 안 되면 모델 탓이 아니다 — 처음 오류를 알린다
+    DOWN[model] = describeError(e);
+    console.log("lib-claude: " + downNote(model));
+    return r;
+  }
+}
 
 let SDK;
 function sdk() {
@@ -56,7 +77,7 @@ function withFallback(model, params) {
 function newUsage() { return { calls: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, searches: 0, usd: 0 }; }
 function addUsage(acc, model, u) {
   if (!u) return acc;
-  const p = PRICE[model] || PRICE["claude-opus-5-5"];
+  const p = PRICE[model] || PRICE["claude-opus-5-6"];
   const inp = u.input_tokens || 0, out = u.output_tokens || 0, cr = u.cache_read_input_tokens || 0, cw = u.cache_creation_input_tokens || 0;
   acc.calls++; acc.input += inp; acc.output += out; acc.cacheRead += cr; acc.cacheWrite += cw;
   acc.searches += (u.server_tool_use && u.server_tool_use.web_search_requests) || 0;
@@ -114,7 +135,8 @@ function collectUrls(blocks) {
 }
 
 // 웹 검색으로 조사 → {text, urls[{url,title}], usage}
-async function research(cl, { model, system, prompt, maxSearches = 5, effort = "medium", maxTokens = 32000 }) {
+const research = (cl, o) => withPrev(o.model, (m) => research1(cl, Object.assign({}, o, { model: m })));
+async function research1(cl, { model, system, prompt, maxSearches = 5, effort = "medium", maxTokens = 32000 }) {
   const usage = newUsage();
   const base = withFallback(model, { model, max_tokens: maxTokens, system, tools: [webSearchTool(model, maxSearches)], output_config: { effort } });
   let messages = [{ role: "user", content: prompt }];
@@ -136,15 +158,22 @@ async function research(cl, { model, system, prompt, maxSearches = 5, effort = "
 }
 
 // 데이터 + 메모 → JSON(정해진 스키마) → {data, usage}
-async function compose(cl, { model, system, prompt, schema, effort = "high", maxTokens = 24000 }) {
+const compose = (cl, o) => withPrev(o.model, (m) => compose1(cl, Object.assign({}, o, { model: m })));
+async function compose1(cl, { model, system, prompt, schema, effort = "high", maxTokens = 32000 }) {
   const usage = newUsage();
   const params = withFallback(model, {
     model, max_tokens: maxTokens, system,
     messages: [{ role: "user", content: prompt }],
     output_config: { effort, format: { type: "json_schema", schema } },
   });
-  const msg = await cl.beta.messages.stream(params).finalMessage();
-  addUsage(usage, model, msg.usage);
+  let msg;
+  // 5.6 은 스키마에 못 맞추면 200 + schema_enforcement_failed 로 끝난다 — 잘린 JSON 이라 버리고 한 번만 다시 보낸다
+  for (let i = 0; i < 2; i++) {
+    msg = await cl.beta.messages.stream(params).finalMessage();
+    addUsage(usage, model, msg.usage);
+    if (msg.stop_reason !== "schema_enforcement_failed") break;
+  }
+  if (msg.stop_reason === "schema_enforcement_failed") throw new AiError("schema", "출력이 정해진 형식에 맞지 않음(2회)");
   if (msg.stop_reason === "refusal") throw new AiError("refusal", "모델이 요청을 거절함(" + ((msg.stop_details && msg.stop_details.category) || "분류 없음") + ")");
   if (msg.stop_reason === "max_tokens") throw new AiError("max_tokens", "출력이 max_tokens 에서 잘림");
   const text = (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
@@ -218,6 +247,6 @@ const sameSig = (a, b) => !!a && !!b && (a === b || (String(a).indexOf("#") < 0 
 const DIRECTIVE = /(?:매수|매도|추격\s*매수|분할\s*매수|저가\s*매수|비중\s*(?:확대|축소)|손절|진입|청산|물타기)\s*(?:하라|하세요|하십시오|할\s*것을\s*권|를\s*권|을\s*권|권고|권유|추천합니다|가\s*유효|이\s*유효|전략이\s*유효|할\s*기회|기회다|기회로\s*삼)|지금\s*(?:사|팔)(?:라|세요|야\s*한다)/;
 
 module.exports = {
-  ROOT, DATA, CACHE_DIR, MODELS, PRICE, client, research, compose, newUsage, addUsage, mergeUsage, roundUsage,
+  ROOT, DATA, CACHE_DIR, MODELS, PRICE, usedModel, downNote, client, research, compose, newUsage, addUsage, mergeUsage, roundUsage,
   AiError, describeError, loadWin, readCache, writeCache, readStatus, writeStatus, sigOf, fpOf, aiParts, aiSig, sameSig, DIRECTIVE, collectUrls,
 };

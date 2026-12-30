@@ -207,7 +207,7 @@ jobs:
         run: npm ci --no-audit --no-fund
         continue-on-error: true
 
-      # 결격 '점검 필요' 종목만 웹 검색으로 판정(Sonnet 5.5, 종목당 검색 ≤3) → candidate-notes.json(by:"ai") → candidates.js 재생성
+      # 결격 '점검 필요' 종목만 웹 검색으로 판정(Sonnet 5.6, 종목당 검색 ≤3) → candidate-notes.json(by:"ai") → candidates.js 재생성
       - name: AI defect verdicts (점검 필요 → candidate-notes.json)
         if: env.HAS_AI_KEY == 'true'
         run: node scripts/ai-defects.js
@@ -233,7 +233,7 @@ jobs:
         run: node scripts/pick-score.js --emit
         continue-on-error: true
 
-      # 시황·유동성·연준/한은 판단·지수 대응·Top Pick 이유(Opus 5.5, 검색 ≤6) — 오늘(T) 몫이 비었거나 AI 가 쓴 것에 새 종가가 생겼을 때만.
+      # 시황·유동성·연준/한은 판단·지수 대응·Top Pick 이유(Opus 5.6, 검색 ≤6) — 오늘(T) 몫이 비었거나 AI 가 쓴 것에 새 종가가 생겼을 때만.
       # 세션이 같은 날 쓴 문장은 덮지 않는다(--if-stale).
       - name: AI daily analysis (시황·유동성·지수 대응·Top Pick)
         if: env.HAS_AI_KEY == 'true'
