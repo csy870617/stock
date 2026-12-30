@@ -8091,12 +8091,16 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     KEY: "mystock.ai.key", MODEL: "mystock.ai.model", WEB: "mystock.ai.web", USE: "mystock.ai.usage",
     SDK_URL: "./vendor/anthropic-sdk-0.131.0.min.js",
     MODELS: [
-      { id: "claude-opus-5-5", label: "Opus 5.5", note: "가장 정확 — 질문당 대략 3~10센트" },
-      { id: "claude-sonnet-5-5", label: "Sonnet 5.5", note: "빠르고 저렴 — 대략 2~5센트" },
+      { id: "claude-fable-5-2", label: "Fable 5.2", note: "가장 똑똑함, 느릴 수 있음 — 질문당 대략 6~20센트" },
+      { id: "claude-opus-5-6", label: "Opus 5.6", note: "기본 — 정확함, 대략 3~10센트" },
+      { id: "claude-sonnet-5-6", label: "Sonnet 5.6", note: "빠르고 저렴 — 대략 2~5센트" },
       { id: "claude-haiku-5-5", label: "Haiku 5.5", note: "가장 저렴 — 1센트 안팎" }
     ],
+    DEF: "claude-opus-5-6",   // 고르지 않았을 때 — 맨 위(Fable)는 값이 두 배라 기본으로 두지 않는다
+    // 목록에서 빠진 예전 모델을 골라 둔 기기는 같은 값의 후속 모델로 옮긴다(2026-12-30)
+    NEXT: { "claude-opus-5-5": "claude-opus-5-6", "claude-sonnet-5-5": "claude-sonnet-5-6" },
     // 100만 토큰당 달러(입력·출력·캐시 읽기) — 답변 아래 비용 추정용
-    PRICE: { "claude-opus-5-5": [4, 20, 0.2], "claude-sonnet-5-5": [2, 10, 0.2], "claude-haiku-5-5": [0.1, 0.5, 0.01] },
+    PRICE: { "claude-fable-5-2": [8, 40, 0.2], "claude-opus-5-6": [4, 20, 0.2], "claude-sonnet-5-6": [2, 10, 0.1], "claude-haiku-5-5": [0.1, 0.5, 0.01] },
     convos: {}, drafts: {}, info: {}, sdkP: null, mod: null, client: null, test: null, paintQ: {}
   };
   var AI_SYSTEM = [
@@ -8119,8 +8123,13 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     AI.client = null;
     syncAiDot();
   }
-  function aiModel() { var m = lsGet(AI.MODEL); return AI.MODELS.some(function (x) { return x.id === m; }) ? m : AI.MODELS[0].id; }
-  function aiModelLabel(id) { var m = AI.MODELS.filter(function (x) { return x.id === id; })[0]; return m ? m.label : id; }
+  function aiModel() { var m = lsGet(AI.MODEL); m = AI.NEXT[m] || m; return AI.MODELS.some(function (x) { return x.id === m; }) ? m : AI.DEF; }
+  // 목록에 없는 모델(서버 자동 분석이 쓰는 것 등)도 id 에서 이름을 만든다 — claude-opus-5-5 → Opus 5.5
+  function aiModelLabel(id) {
+    var m = AI.MODELS.filter(function (x) { return x.id === id; })[0]; if (m) return m.label;
+    var p = /^claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?(?:-\d{8})?$/.exec(id || "");
+    return p ? p[1].charAt(0).toUpperCase() + p[1].slice(1) + " " + p[2] + (p[3] ? "." + p[3] : "") : id;
+  }
   function aiWeb() { return lsGet(AI.WEB) !== "0"; }
   function syncAiDot() { var d = document.getElementById("aiDot"); if (d) d.hidden = !aiKey(); }
   function loadSdk() {
@@ -8152,6 +8161,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
     if (st === 529 || st === 503 || st === 500) return "Claude 서버 혼잡 — 잠시 후 다시 시도.";
     if (st === 400) {
       if (/credit balance|billing/i.test(msg)) return "계정 잔액 부족 — console.anthropic.com 결제(Plans & Billing) 확인.";
+      if (/retention/i.test(msg)) return "이 계정의 데이터 보관 설정으로는 못 쓰는 모델(Fable·Opus 는 30일 보관 필요) — 'AI 연결'에서 Sonnet 5.6 선택.";
       if (/web_search|web search/i.test(msg)) return "웹 검색을 쓸 수 없는 설정 — 'AI 연결'에서 웹 검색을 끄거나 Console 에서 웹 검색 허용.";
       return "요청 오류 — " + msg.replace(/^\d+\s*/, "").slice(0, 160);
     }
@@ -8166,7 +8176,7 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
   }
   function aiAddUsage(model, u, turn) {
     if (!u) return;
-    var p = AI.PRICE[model] || AI.PRICE["claude-opus-5-5"];
+    var p = AI.PRICE[model] || AI.PRICE[AI.DEF];
     var usd = ((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1] + (u.cache_read_input_tokens || 0) * p[2] + (u.cache_creation_input_tokens || 0) * p[0] * 1.25) / 1e6;
     var srch = (u.server_tool_use && u.server_tool_use.web_search_requests) || 0;
     turn.tin = (turn.tin || 0) + (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
@@ -8448,10 +8458,13 @@ document.body.classList.add("ready");   // 자료 스크립트를 다 받았다 
       .then(function () { turn.busy = false; cv.busy = false; cv.stream = null; paintChat(ctx); });
   }
   function aiRun(cl, cv, turn, ctx, model, web, depth) {
-    var p = { model: model, max_tokens: 8000, system: AI_SYSTEM, messages: cv.api.slice(), output_config: { effort: "medium" }, cache_control: { type: "ephemeral" } };
-    if (web) p.tools = [{ type: /^claude-(opus|sonnet)-5/.test(model) ? "web_search_20260209" : "web_search_20250305", name: "web_search", max_uses: 3 }];
-    // 안전 분류기가 거절하면 서버가 다른 모델로 다시 돌린다(Opus·Sonnet 5.5 — Haiku 는 해당 없음)
-    if (/^claude-(opus|sonnet)-5-5$/.test(model)) { p.betas = ["server-side-fallback-2026-07-01"]; p.fallbacks = "default"; }
+    // max_tokens 엔 생각(항상 켜짐)도 들어간다. 대화 중에 웹 검색을 켜고 끄거나 모델을 바꾸면 도구 목록이 달라져 앞 답변의 생각 블록이
+    //   안 맞는데, 5.6·Fable 5.2 는 그대로 두면 400 으로 거절한다 — 안 맞는 생각만 빼고 이어 가게 한다(drop_block)
+    var p = { model: model, max_tokens: 16000, system: AI_SYSTEM, messages: cv.api.slice(), output_config: { effort: "medium" }, cache_control: { type: "ephemeral" },
+      thinking: { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } }, betas: ["thinking-binding-controls-2026-08-01"] };
+    if (web) p.tools = [{ type: /^claude-(fable|opus|sonnet)-5/.test(model) ? "web_search_20260209" : "web_search_20250305", name: "web_search", max_uses: 3 }];
+    // 안전 분류기가 거절하면 서버가 다른 모델로 다시 돌린다(Haiku 는 해당 없음)
+    if (/^claude-(fable|opus|sonnet)-/.test(model)) { p.betas.push("server-side-fallback-2026-07-01"); p.fallbacks = "default"; }
     var stream = cl.beta.messages.stream(p);
     cv.stream = stream;
     stream.on("text", function (d) { turn.a += d; turn.phase = "답변 쓰는 중"; paintChat(ctx); });
