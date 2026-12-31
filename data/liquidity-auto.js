@@ -38,11 +38,11 @@ window.LIQUIDITY_AUTO = {
  },
  "fed": {
   "asOf": "2026-12-31",
-  "current": 4.138,
+  "current": 4.143,
   "meetings": [
    {
     "date": "2027-01-27",
-    "rate": 4.35,
+    "rate": 4.355,
     "stepBp": 21.2,
     "cumBp": 21.2,
     "outcomes": [
@@ -58,7 +58,7 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-03-17",
-    "rate": 4.549,
+    "rate": 4.554,
     "stepBp": 19.9,
     "cumBp": 41.2,
     "outcomes": [
@@ -74,65 +74,65 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-04-28",
-    "rate": 4.64,
-    "stepBp": 9.1,
-    "cumBp": 50.2,
+    "rate": 4.65,
+    "stepBp": 9.6,
+    "cumBp": 50.7,
     "outcomes": [
      {
       "n": 2,
-      "p": 99
+      "p": 97
      },
      {
       "n": 3,
-      "p": 1
+      "p": 3
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.74,
-    "stepBp": 10,
-    "cumBp": 60.2,
+    "rate": 4.757,
+    "stepBp": 10.7,
+    "cumBp": 61.5,
     "outcomes": [
      {
       "n": 2,
-      "p": 59
+      "p": 54
      },
      {
       "n": 3,
-      "p": 41
+      "p": 46
      }
     ]
    },
    {
     "date": "2027-07-28",
-    "rate": 4.775,
-    "stepBp": 3.5,
-    "cumBp": 63.7,
+    "rate": 4.8,
+    "stepBp": 4.3,
+    "cumBp": 65.7,
     "outcomes": [
      {
       "n": 3,
-      "p": 55
+      "p": 63
      },
      {
       "n": 2,
-      "p": 45
+      "p": 37
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.785,
+    "rate": 4.81,
     "stepBp": 1,
-    "cumBp": 64.7,
+    "cumBp": 66.7,
     "outcomes": [
      {
       "n": 3,
-      "p": 59
+      "p": 67
      },
      {
       "n": 2,
-      "p": 41
+      "p": 33
      }
     ]
    }
@@ -140,13 +140,13 @@ window.LIQUIDITY_AUTO = {
   "source": "CBOT 연방기금금리 선물(ZQ, 야후) — 월물 가격으로 회의별 기대 금리를 푼 값(CME FedWatch 방식)"
  },
  "bok": {
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "base": 3.25,
   "call": 3.225,
   "cd91": 3.41,
   "y1": 3.627,
-  "y2": 3.621,
-  "y3": 3.511,
+  "y2": 3.613,
+  "y3": 3.51,
   "exp3m": {
    "rate": 3.23,
    "chg": -0.02,
