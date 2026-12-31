@@ -9,7 +9,7 @@ window.LIQUIDITY_AUTO = {
   "curve": "0.75",
   "vix": "16.8",
   "hyg20": "0.3",
-  "dxy": "106.8",
+  "dxy": "107.0",
   "usdkrw": "1331"
  },
  "us": {
@@ -74,56 +74,24 @@ window.LIQUIDITY_AUTO = {
    },
    {
     "date": "2027-04-28",
-    "rate": 4.63,
-    "stepBp": 8.1,
-    "cumBp": 49.2,
+    "rate": 4.64,
+    "stepBp": 9.1,
+    "cumBp": 50.2,
     "outcomes": [
      {
       "n": 2,
-      "p": 97
+      "p": 99
      },
      {
-      "n": 1,
-      "p": 3
+      "n": 3,
+      "p": 1
      }
     ]
    },
    {
     "date": "2027-06-09",
-    "rate": 4.73,
-    "stepBp": 10,
-    "cumBp": 59.2,
-    "outcomes": [
-     {
-      "n": 2,
-      "p": 63
-     },
-     {
-      "n": 3,
-      "p": 37
-     }
-    ]
-   },
-   {
-    "date": "2027-07-28",
-    "rate": 4.76,
-    "stepBp": 3,
-    "cumBp": 62.2,
-    "outcomes": [
-     {
-      "n": 2,
-      "p": 51
-     },
-     {
-      "n": 3,
-      "p": 49
-     }
-    ]
-   },
-   {
-    "date": "2027-09-15",
     "rate": 4.74,
-    "stepBp": -2,
+    "stepBp": 10,
     "cumBp": 60.2,
     "outcomes": [
      {
@@ -135,6 +103,38 @@ window.LIQUIDITY_AUTO = {
       "p": 41
      }
     ]
+   },
+   {
+    "date": "2027-07-28",
+    "rate": 4.775,
+    "stepBp": 3.5,
+    "cumBp": 63.7,
+    "outcomes": [
+     {
+      "n": 3,
+      "p": 55
+     },
+     {
+      "n": 2,
+      "p": 45
+     }
+    ]
+   },
+   {
+    "date": "2027-09-15",
+    "rate": 4.785,
+    "stepBp": 1,
+    "cumBp": 64.7,
+    "outcomes": [
+     {
+      "n": 3,
+      "p": 59
+     },
+     {
+      "n": 2,
+      "p": 41
+     }
+    ]
    }
   ],
   "source": "CBOT 연방기금금리 선물(ZQ, 야후) — 월물 가격으로 회의별 기대 금리를 푼 값(CME FedWatch 방식)"
@@ -142,7 +142,7 @@ window.LIQUIDITY_AUTO = {
  "bok": {
   "asOf": "2026-12-30",
   "base": 3.25,
-  "call": 3.252,
+  "call": 3.225,
   "cd91": 3.41,
   "y1": 3.627,
   "y2": 3.621,
