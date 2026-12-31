@@ -2,7 +2,7 @@
 // 앱 상단 '데이터 신선도' 패널이 읽는다. 직접 수정하지 말 것.
 window.COVERAGE_STATUS = {
  "asOf": "2026-12-31",
- "T": "2026-12-30",
+ "T": "2026-12-31",
  "total": 105,
  "cycleDays": 7,
  "daily": [
@@ -23,16 +23,16 @@ window.COVERAGE_STATUS = {
   {
    "key": "indexNotes",
    "label": "지수 대응",
-   "done": 8,
+   "done": 0,
    "total": 8,
-   "ok": true
+   "ok": false
   },
   {
    "key": "topPicks",
    "label": "Top Pick",
-   "done": 6,
+   "done": 0,
    "total": 6,
-   "ok": true
+   "ok": false
   },
   {
    "key": "liquidity",
@@ -122,7 +122,7 @@ window.COVERAGE_STATUS = {
    "ok": true
   }
  ],
- "ok": true,
+ "ok": false,
  "overdue": [],
- "dataHash": "10cd6ed22e62"
+ "dataHash": "c72610917caa"
 };
