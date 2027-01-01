@@ -2,7 +2,7 @@
 // Yahoo 시장지표(금리·일드커브·VIX·HY신용·달러·원달러·코스피)의 가중 합성 → 5단계.
 // 온디맨드 유동성(data/liquidity.js)이 있으면 그것을 우선 표시하고, 이 baseline 을 함께 보여준다.
 window.LIQUIDITY_AUTO = {
- "asOf": "2026-12-31",
+ "asOf": "2027-01-01",
  "note": "Yahoo 시장지표 기반 자동 baseline(금리·일드커브·VIX·HY신용·달러·원달러·코스피). 거시 이벤트·내러티브는 미반영 — 온디맨드 유동성이 보정.",
  "inputs": {
   "us10y": "5.20",
@@ -10,7 +10,7 @@ window.LIQUIDITY_AUTO = {
   "vix": "17.7",
   "hyg20": "-0.4",
   "dxy": "107.0",
-  "usdkrw": "1331"
+  "usdkrw": "1334"
  },
  "us": {
   "shortTerm": "신중",
@@ -38,21 +38,21 @@ window.LIQUIDITY_AUTO = {
  },
  "fed": {
   "asOf": "2026-12-31",
-  "current": 4.136,
+  "current": 4.142,
   "meetings": [
    {
     "date": "2027-01-27",
     "rate": 4.36,
-    "stepBp": 22.4,
-    "cumBp": 22.4,
+    "stepBp": 21.8,
+    "cumBp": 21.8,
     "outcomes": [
      {
       "n": 1,
-      "p": 90
+      "p": 87
      },
      {
       "n": 0,
-      "p": 10
+      "p": 13
      }
     ]
    },
@@ -60,15 +60,15 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-03-17",
     "rate": 4.57,
     "stepBp": 21,
-    "cumBp": 43.4,
+    "cumBp": 42.9,
     "outcomes": [
      {
       "n": 2,
-      "p": 74
+      "p": 72
      },
      {
       "n": 1,
-      "p": 26
+      "p": 28
      }
     ]
    },
@@ -76,15 +76,15 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-04-28",
     "rate": 4.69,
     "stepBp": 12,
-    "cumBp": 55.4,
+    "cumBp": 54.8,
     "outcomes": [
      {
       "n": 2,
-      "p": 78
+      "p": 81
      },
      {
       "n": 3,
-      "p": 22
+      "p": 19
      }
     ]
    },
@@ -92,15 +92,15 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-06-09",
     "rate": 4.811,
     "stepBp": 12.1,
-    "cumBp": 67.5,
+    "cumBp": 67,
     "outcomes": [
      {
       "n": 3,
-      "p": 70
+      "p": 68
      },
      {
       "n": 2,
-      "p": 30
+      "p": 32
      }
     ]
    },
@@ -108,31 +108,47 @@ window.LIQUIDITY_AUTO = {
     "date": "2027-07-28",
     "rate": 4.865,
     "stepBp": 5.4,
-    "cumBp": 72.9,
+    "cumBp": 72.3,
     "outcomes": [
      {
       "n": 3,
-      "p": 92
+      "p": 89
      },
      {
       "n": 2,
-      "p": 8
+      "p": 11
      }
     ]
    },
    {
     "date": "2027-09-15",
-    "rate": 4.875,
-    "stepBp": 1,
-    "cumBp": 73.9,
+    "rate": 4.885,
+    "stepBp": 2,
+    "cumBp": 74.3,
     "outcomes": [
      {
       "n": 3,
-      "p": 96
+      "p": 97
      },
      {
       "n": 2,
-      "p": 4
+      "p": 3
+     }
+    ]
+   },
+   {
+    "date": "2027-10-27",
+    "rate": 4.86,
+    "stepBp": -2.5,
+    "cumBp": 71.8,
+    "outcomes": [
+     {
+      "n": 3,
+      "p": 87
+     },
+     {
+      "n": 2,
+      "p": 13
      }
     ]
    }

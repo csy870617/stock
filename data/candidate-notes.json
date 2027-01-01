@@ -1280,18 +1280,20 @@
         ]
       },
       "MU": {
-        "verdict": "형식",
-        "note": "목표가 하향 신호는 12월 증권사들이 메모리 사이클 정점·공급 증가 우려로 적용 배수를 낮춘 결과다(번스타인·웰스파고 하향, 스티펠·도이치·BofA·모건스탠리 목표가 인하 — 대부분 매수 의견 유지). 같은 기간 1Q FY27 매출이 가이던스 상단을 넘었고 2Q 매출 가이던스도 1분기보다 높아 실적 논거는 훼손되지 않았다. 2Q 가이던스 하향이나 HBM 가격 하락이 확인되면 실질로 다시 본다.",
-        "asOf": "2026-12-28",
+        "verdict": "실질",
+        "note": "자산 급증·이익 변동이 주제 안 상위 10%다. 총자산이 한 분기에 35% 늘고, 가격 급등 속에 FY26 매출이 373.8억→1331.9억달러로 뛰어 꾸준한 성장 주제를 벗어난다.",
+        "asOf": "2027-01-01",
         "flags": [
-          "drop",
-          "earn",
+          "theme",
           "tpcut"
         ],
+        "by": "ai",
         "sources": [
-          "https://finance.yahoo.com/markets/stocks/articles/wall-street-tells-investors-less-132037363.html",
-          "https://finance.yahoo.com/news/micron-technology-mu-mystery-why-195105440.html"
-        ]
+          "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+          "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+          "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000044/mu-20261203.htm"
+        ],
+        "since": "2027-01-01"
       },
       "ANET": {
         "verdict": "없음",
