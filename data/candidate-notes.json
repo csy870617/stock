@@ -584,6 +584,11 @@
         "status": "기각",
         "note": "성장 주제와 맞지 않음",
         "asOf": "2026-10-12"
+      },
+      "MRVL": {
+        "status": "기각",
+        "note": "2026-11 루멘텀 전액 주식 인수 발표(기존 주주 지분 약 67%) — 마감되면 주식 수 약 50% 증가·자산 급증으로 성장 주제 건전성 필터에 걸린다. Celestial AI 인수 성과 연동 추가 주식도 남아 있다.",
+        "asOf": "2027-01-01"
       }
     },
     "us|value": {
@@ -1278,22 +1283,6 @@
           "https://www.benzinga.com/markets/asia/26/11/63470648/taiwan-stocks-worst-week-since-1990-16nm-export-rules-tsmc",
           "https://www.investing.com/news/stock-market-news/asia-stocks-slide-to-7mth-low-with-skorea-taiwan-worst-hit-by-ai-rout-5040572"
         ]
-      },
-      "MU": {
-        "verdict": "실질",
-        "note": "자산 급증·이익 변동이 주제 안 상위 10%다. 총자산이 한 분기에 35% 늘고, 가격 급등 속에 FY26 매출이 373.8억→1331.9억달러로 뛰어 꾸준한 성장 주제를 벗어난다.",
-        "asOf": "2027-01-01",
-        "flags": [
-          "theme",
-          "tpcut"
-        ],
-        "by": "ai",
-        "sources": [
-          "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm",
-          "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm",
-          "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000044/mu-20261203.htm"
-        ],
-        "since": "2027-01-01"
       },
       "ANET": {
         "verdict": "없음",

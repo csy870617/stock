@@ -713,29 +713,6 @@ window.CANDIDATES = {
    "eligible": 71,
    "defects": [
     {
-     "ticker": "MU",
-     "name": "마이크론 테크놀로지",
-     "state": "결격",
-     "flags": [
-      {
-       "k": "theme",
-       "msg": "주제 기준 미달 — 자산 급증(주제 안 상위 10%), 이익 변동 큼(주제 안 상위 10%)",
-       "fresh": false
-      },
-      {
-       "k": "tpcut",
-       "msg": "컨센서스 목표가 14일 새 -10.5% 하향 — 논거 확인",
-       "fresh": false
-      }
-     ],
-     "note": "자산 급증·이익 변동이 주제 안 상위 10%다. 총자산이 한 분기에 35% 늘고, 가격 급등 속에 FY26 매출이 373.8억→1331.9억달러로 뛰어 꾸준한 성장 주제를 벗어난다.",
-     "judged": "2027-01-01",
-     "verdict": "실질",
-     "by": "ai",
-     "since": "2027-01-01",
-     "age": 0
-    },
-    {
      "ticker": "AMAT",
      "name": "Applied Materials",
      "state": "감시",
@@ -779,13 +756,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/TT/total"
     },
     {
-     "ticker": "AMD",
-     "name": "Advanced Micro Devices",
-     "status": "검증 대기",
-     "why": "3년 매출 연평균 13.6% · FCF 마진 19.4% · 3년 평균 ROIC 2.8%",
-     "url": "https://m.stock.naver.com/worldstock/stock/AMD.O/total"
-    },
-    {
      "ticker": "ETN",
      "name": "Eaton",
      "status": "검증 대기",
@@ -814,13 +784,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/DELL.K/total"
     },
     {
-     "ticker": "MRVL",
-     "name": "Marvell Technology",
-     "status": "검증 대기",
-     "why": "3년 매출 연평균 11.4% · FCF 마진 17% · 3년 평균 ROIC 0.1%",
-     "url": "https://m.stock.naver.com/worldstock/stock/MRVL.O/total"
-    },
-    {
      "ticker": "TDG",
      "name": "TransDigm Incorporated",
      "status": "검증 대기",
@@ -833,6 +796,20 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "3년 매출 연평균 6.4% · FCF 마진 22.6% · 3년 평균 ROIC 11.9%",
      "url": "https://m.stock.naver.com/worldstock/stock/AME/total"
+    },
+    {
+     "ticker": "ADI",
+     "name": "Analog Devices",
+     "status": "검증 대기",
+     "why": "3년 매출 연평균 -2.8% · FCF 마진 38.8% · 3년 평균 ROIC 5.7%",
+     "url": "https://m.stock.naver.com/worldstock/stock/ADI.O/total"
+    },
+    {
+     "ticker": "STX",
+     "name": "Seagate Technology",
+     "status": "검증 대기",
+     "why": "3년 매출 연평균 -5.2% · FCF 마진 9% · 3년 평균 ROIC 29.1%",
+     "url": "https://m.stock.naver.com/worldstock/stock/STX.O/total"
     }
    ]
   },
@@ -1198,17 +1175,6 @@ window.CANDIDATES = {
     "gate": "12nl81n"
    }
   },
-  "us|growth|MU": {
-   "scheme": "keys",
-   "theme": {
-    "ex:agTop": "2026-12-31",
-    "ex:sroaTop": "2026-12-31"
-   },
-   "vf": {
-    "ex:agTop": "sfrdqe",
-    "ex:sroaTop": "sfrdqe"
-   }
-  },
   "us|value|GM": {
    "scheme": "keys",
    "theme": {
@@ -1268,9 +1234,9 @@ window.CANDIDATES = {
  },
  "summary": {
   "review": 0,
-  "defect": 1,
+  "defect": 0,
   "watch": 25,
-  "untried": 1,
+  "untried": 0,
   "dup": 0,
   "long": 0
  }

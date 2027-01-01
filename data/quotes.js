@@ -497,13 +497,6 @@ window.STOCK_QUOTES = {
    "close": 337.33,
    "closeDate": "2026-12-31"
   },
-  "MU": {
-   "price": 680.03,
-   "date": "2026-12-31",
-   "changePct": -2.6,
-   "close": 680.03,
-   "closeDate": "2026-12-31"
-  },
   "MDT": {
    "price": 92.6,
    "date": "2026-12-31",
@@ -720,6 +713,13 @@ window.STOCK_QUOTES = {
    "changePct": -0.6,
    "close": 80.92,
    "closeDate": "2026-12-31"
+  },
+  "AMD": {
+   "price": 466.37,
+   "date": "2026-12-31",
+   "changePct": -1.4,
+   "close": 466.37,
+   "closeDate": "2026-12-31"
   }
  },
  "indices": {
@@ -730,7 +730,7 @@ window.STOCK_QUOTES = {
    "changePct": -1.2,
    "close": 5177.8,
    "closeDate": "2026-12-30",
-   "at": "2027-01-01T06:56:18Z"
+   "at": "2027-01-01T09:20:35Z"
   },
   "sp500": {
    "symbol": "^GSPC",
@@ -739,7 +739,7 @@ window.STOCK_QUOTES = {
    "changePct": -0.9,
    "close": 7265.61,
    "closeDate": "2026-12-31",
-   "at": "2027-01-01T06:56:18Z"
+   "at": "2027-01-01T09:20:35Z"
   },
   "rsp": {
    "symbol": "RSP",
@@ -748,7 +748,7 @@ window.STOCK_QUOTES = {
    "changePct": -1,
    "close": 213.32,
    "closeDate": "2026-12-31",
-   "at": "2027-01-01T06:56:18Z"
+   "at": "2027-01-01T09:20:35Z"
   }
  }
 };
