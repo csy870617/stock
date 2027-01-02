@@ -4,7 +4,7 @@
 window.CANDIDATES = {
  "asOf": "2027-01-02",
  "T": "2026-12-31",
- "screenAsOf": "2027-01-01",
+ "screenAsOf": "2027-01-02",
  "screenFresh": true,
  "beta": {
   "korea": 0.81,
@@ -602,7 +602,7 @@ window.CANDIDATES = {
    ]
   },
   "us|core": {
-   "eligible": 59,
+   "eligible": 58,
    "defects": [
     {
      "ticker": "GOOGL",
@@ -680,13 +680,6 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/MS/total"
     },
     {
-     "ticker": "HD",
-     "name": "Home Depot",
-     "status": "검증 대기",
-     "why": "3년 평균 ROIC 31.9% · 매출 성장 3.2% · 주식 수 연 0.2%",
-     "url": "https://m.stock.naver.com/worldstock/stock/HD/total"
-    },
-    {
      "ticker": "COP",
      "name": "ConocoPhillips",
      "status": "검증 대기",
@@ -699,6 +692,13 @@ window.CANDIDATES = {
      "status": "검증 대기",
      "why": "매출 성장 23.4% · 주식 수 연 1.8%",
      "url": "https://m.stock.naver.com/worldstock/stock/IBKR.O/total"
+    },
+    {
+     "ticker": "PLTR",
+     "name": "Palantir Technologies",
+     "status": "검증 대기",
+     "why": "매출 성장 56.2% · 주식 수 연 4.7%",
+     "url": "https://m.stock.naver.com/worldstock/stock/PLTR.O/total"
     },
     {
      "ticker": "BRK.A",
@@ -814,7 +814,7 @@ window.CANDIDATES = {
    ]
   },
   "us|value": {
-   "eligible": 79,
+   "eligible": 77,
    "defects": [
     {
      "ticker": "GM",
@@ -955,7 +955,7 @@ window.CANDIDATES = {
    ]
   },
   "us|dividend": {
-   "eligible": 83,
+   "eligible": 82,
    "defects": [
     {
      "ticker": "KO",
@@ -1106,18 +1106,18 @@ window.CANDIDATES = {
      "url": "https://m.stock.naver.com/worldstock/stock/TM/total"
     },
     {
-     "ticker": "WMB",
-     "name": "The Williams Companies",
-     "status": "검증 대기",
-     "why": "배당 비감소 9년 · 배당성향 93.3% · 배당 2.8%",
-     "url": "https://m.stock.naver.com/worldstock/stock/WMB/total"
-    },
-    {
      "ticker": "AEP",
      "name": "American Electric Power",
      "status": "검증 대기",
      "why": "배당 비감소 9년 · 배당성향 56.1% · 배당 3.1%",
      "url": "https://m.stock.naver.com/worldstock/stock/AEP.O/total"
+    },
+    {
+     "ticker": "WMB",
+     "name": "The Williams Companies",
+     "status": "검증 대기",
+     "why": "배당 비감소 9년 · 배당성향 93.3% · 배당 2.8%",
+     "url": "https://m.stock.naver.com/worldstock/stock/WMB/total"
     }
    ]
   }
